@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наталья Жура — вайб-кодинг, ИИ-агенты, дашборды и финмодели для бизнеса</title>
+    <meta name="description" content="Быстрая разработка сайтов, эскизов, дашбордов, финансовых моделей, Telegram-ботов и ИИ-решений для управленческого учета и бюджетирования. Официальная работа по НПД (самозанятый).">
+    
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Подключение шрифтов Inter и JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.08);
+        }
+        /* Плавное появление модального окна */
+        .modal-backdrop {
+            transition: opacity 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- ===================================================================== -->
+    <!-- КОНФИГУРАЦИЯ САЙТА (ОТРЕДАКТИРУЙТЕ ДАННЫЕ ПОД СЕБЯ ПЕРЕД ЗАГРУЗКОЙ)    -->
+    <!-- ===================================================================== -->
+    <script>
+        const CONFIG = {
+            // Имя и роль в шапке
+            name: 'Наталья Жура',
+            role: 'Вайб-кодинг • Финансы и ИИ-автоматизация',
+            
+            // Ваш ник в Telegram БЕЗ символа @
+            telegram: 'NataliaZhura',
+            
+            // Замените на вашу актуальную электронную почту
+            email: 'natalia.zhura@example.com',
+            
+            // Положите ваше фото в ту же папку, что и index.html, и назовите его photo.jpg
+            // Если файла пока нет, автоматически отобразится аккуратный портретный плейсхолдер
+            photoUrl: 'photo.jpg',
+            
+            // Данные самозанятого (НПД) для футера и юридических документов (152-ФЗ / 422-ФЗ)
+            legalName: 'Жура Наталья',
+            inn: '000000000000', // Укажите ваш 12-значный ИНН самозанятого
+            city: 'Российская Федерация'
+        };
+    </script>
+
+    <!-- Шапка сайта -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-mono font-semibold text-sm group-hover:bg-indigo-600 transition-colors">
+                    НЖ
+                </div>
+                <div>
+                    <span id="header-name" class="font-semibold text-slate-900 tracking-tight block leading-none">Наталья Жура</span>
+                    <span id="header-role" class="text-[11px] font-mono text-slate-500 block mt-1">Вайб-кодинг • Финансы и ИИ-автоматизация</span>
+                </div>
+            </a>
+
+            <!-- Навигация для десктопа -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#services" class="hover:text-slate-900 transition-colors">Услуги</a>
+                <a href="#pricing" class="hover:text-slate-900 transition-colors">Прайс-лист</a>
+                <a href="#advantage" class="hover:text-slate-900 transition-colors">Об эксперте</a>
+                <a href="#order" class="hover:text-slate-900 transition-colors">Заказать</a>
+            </nav>
+
+            <!-- Кнопка связи в шапке -->
+            <a id="header-tg-btn" href="#order" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors shadow-sm">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                <span>Telegram</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. ПЕРВЫЙ ЭКРАН (HERO) -->
+        <section class="pt-12 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Левая колонка: Оффер и кнопки -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/90 text-emerald-800 text-xs font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Работаю официально как самозанятый (НПД) • Выдаю чеки для ООО и ИП</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-[1.15]">
+                        Быстрая разработка цифровых продуктов, финмоделей и ИИ-решений для бизнеса
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        Собираю сайты, интерактивные дашборды, финансовые модели и ИИ-агентов в 3-5 раз быстрее классической разработки. Глубокая экспертиза в экономике, управленческом учете и бюджетировании.
+                    </p>
+
+                    <!-- Кнопки действия -->
+                    <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+                        <a href="#order" class="inline-flex items-center justify-center gap-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-6 py-3.5 rounded-xl shadow-sm transition-all text-base">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                            <span>Написать в Telegram</span>
+                        </a>
+                        <a href="#order" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 font-medium px-6 py-3.5 rounded-xl border border-slate-200 transition-colors text-base">
+                            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                            </svg>
+                            <span>Отправить на почту</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Карточка с фото и фактами -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm">
+                        <!-- Контейнер под фото с автоматическим fallback при отсутствии photo.jpg -->
+                        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-gradient-to-br from-slate-100 to-indigo-50 border border-slate-200/70 flex items-center justify-center">
+                            <img id="expert-photo" src="photo.jpg" alt="Наталья Жура — эксперт по вайб-кодингу, финмоделям и ИИ-решениям" class="w-full h-full object-cover object-top">
+                            
+                            <!-- Fallback-заглушка (показывается, если photo.jpg еще не добавлен в папку) -->
+                            <div id="photo-fallback" class="hidden flex-col items-center justify-center text-center p-6">
+                                <div class="w-20 h-20 rounded-full bg-indigo-600 text-white flex items-center justify-center font-mono text-2xl font-bold shadow-sm mb-3">
+                                    НЖ
+                                </div>
+                                <div class="text-sm font-semibold text-slate-900">Наталья Жура</div>
+                                <div class="text-xs text-slate-500 mt-1 max-w-[220px]">
+                                    Положите файл <code class="font-mono bg-slate-200/70 px-1 rounded">photo.jpg</code> в папку с сайтом для отображения фото
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ключевые факты -->
+                        <div class="mt-6 space-y-3">
+                            <div class="flex items-center gap-3 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 font-mono text-xs font-bold">01</span>
+                                <span><strong>16+ лет</strong> в финансах и экономике</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-mono text-xs font-bold">02</span>
+                                <span>Запуск рабочих прототипов <strong>от 1-2 дней</strong></span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-mono text-xs font-bold">03</span>
+                                <span>Официальные закрывающие чеки <strong>(НПД)</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. УСЛУГИ (4 КАРТОЧКИ) -->
+        <section id="services" class="py-16 sm:py-20 bg-white border-y border-slate-200/80 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="max-w-2xl">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Направления работы</h2>
+                    <p class="mt-3 text-slate-600">
+                        Решаю задачи бизнеса на стыке современных ИИ-инструментов и практического финансового менеджмента.
+                    </p>
+                </div>
+
+                <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Карточка 1 -->
+                    <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/90 flex flex-col justify-between card-hover">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">1. Сайты и прототипы (вайб-кодинг)</h3>
+                            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                От быстрых кликабельных эскизов за 1-2 дня для проверки гипотезы до полноценных лендингов, интерактивных калькуляторов окупаемости и веб-сервисов под ключ.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-mono text-slate-500">
+                            <span>Срок: от 1-2 дней</span>
+                            <span class="text-indigo-700 font-semibold">от 10 000 ₽</span>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2 -->
+                    <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/90 flex flex-col justify-between card-hover">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">2. Финансы, дашборды и бюджеты</h3>
+                            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                Интерактивные финансовые модели вместо хрупких таблиц, наглядные дашборды управленческой отчетности (P&amp;L, Cash Flow), ИИ-аналитика план-факт отклонений и бюджетирования.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-mono text-slate-500">
+                            <span>Срок: от 5 дней</span>
+                            <span class="text-emerald-700 font-semibold">от 45 000 ₽</span>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 3 -->
+                    <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/90 flex flex-col justify-between card-hover">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">3. Telegram-боты и ИИ-ассистенты</h3>
+                            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                Умные боты для поддержки и квалификации клиентов, корпоративные помощники по базе знаний и внутренним регламентам компании, автоматический сбор регулярных отчетов.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-mono text-slate-500">
+                            <span>Срок: 3-5 дней</span>
+                            <span class="text-blue-700 font-semibold">от 25 000 ₽</span>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 4 -->
+                    <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200/90 flex flex-col justify-between card-hover">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">4. ИИ-агенты для бизнес-процессов</h3>
+                            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                Связка языковых моделей с вашими таблицами, документами и внешними сервисами. ИИ-агенты сами проверяют первичные данные, формируют сводки и снимают рутину с команды.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-mono text-slate-500">
+                            <span>Срок: 5-7 дней</span>
+                            <span class="text-amber-700 font-semibold">от 45 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ПРАЙС-ЛИСТ (ОРИЕНТИРОВОЧНАЯ СТОИМОСТЬ) -->
+        <section id="pricing" class="py-16 sm:py-20 px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="max-w-2xl">
+                    <span class="font-mono text-xs uppercase tracking-wider text-indigo-600 font-semibold">Прозрачная оценка</span>
+                    <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Прайс-лист (ориентировочная стоимость)</h2>
+                    <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                        Выберите подходящий формат задачи — услуга автоматически подставится в форму заказа внизу страницы.
+                    </p>
+                </div>
+
+                <!-- Таблица / Список услуг -->
+                <div class="mt-8 bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden divide-y divide-slate-200/80">
+                    
+                    <!-- Позиция 1 -->
+                    <div class="p-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+                        <div class="pr-2">
+                            <div class="font-semibold text-slate-900 text-base">Эскизы и кликабельные прототипы сайтов</div>
+                            <div class="text-xs font-mono text-slate-500 mt-1">Срок реализации: 1-2 дня • Быстрая визуализация концепции и структуры</div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                            <span class="font-mono font-bold text-slate-900 text-base sm:text-lg">от 10 000 ₽</span>
+                            <button type="button" onclick="selectService('Эскизы и кликабельные прототипы сайтов (от 10 000 ₽)')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-sm font-medium transition-colors">
+                                Выбрать
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Позиция 2 -->
+                    <div class="p-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+                        <div class="pr-2">
+                            <div class="font-semibold text-slate-900 text-base">Одностраничные сайты, лендинги и веб-калькуляторы</div>
+                            <div class="text-xs font-mono text-slate-500 mt-1">Срок реализации: 2-4 дня • Адаптивный сайт услуг или расчетный инструмент</div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                            <span class="font-mono font-bold text-slate-900 text-base sm:text-lg">от 20 000 ₽</span>
+                            <button type="button" onclick="selectService('Одностраничные сайты, лендинги и веб-калькуляторы (от 20 000 ₽)')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-sm font-medium transition-colors">
+                                Выбрать
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Позиция 3 -->
+                    <div class="p-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+                        <div class="pr-2">
+                            <div class="font-semibold text-slate-900 text-base">Многостраничные сайты и веб-сервисы</div>
+                            <div class="text-xs font-mono text-slate-500 mt-1">Срок реализации: от 5 дней • Сложная логика, личные кабинеты, интеграции</div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                            <span class="font-mono font-bold text-slate-900 text-base sm:text-lg">от 40 000 ₽</span>
+                            <button type="button" onclick="selectService('Многостраничные сайты и веб-сервисы (от 40 000 ₽)')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-sm font-medium transition-colors">
+                                Выбрать
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Позиция 4 -->
+                    <div class="p-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+                        <div class="pr-2">
+                            <div class="font-semibold text-slate-900 text-base">Telegram-боты и ИИ-ассистенты по базе знаний</div>
+                            <div class="text-xs font-mono text-slate-500 mt-1">Срок реализации: 3-5 дней • Ответы по регламентам, прием заявок, консультации</div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                            <span class="font-mono font-bold text-slate-900 text-base sm:text-lg">от 25 000 ₽</span>
+                            <button type="button" onclick="selectService('Telegram-боты и ИИ-ассистенты по базе знаний (от 25 000 ₽)')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-sm font-medium transition-colors">
+                                Выбрать
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Позиция 5 -->
+                    <div class="p-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+                        <div class="pr-2">
+                            <div class="font-semibold text-slate-900 text-base">ИИ-агенты с интеграцией в таблицы и процессы</div>
+                            <div class="text-xs font-mono text-slate-500 mt-1">Срок реализации: 5-7 дней • Автоматизация рутины, связка с Google Таблицами / CRM</div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                            <span class="font-mono font-bold text-slate-900 text-base sm:text-lg">от 45 000 ₽</span>
+                            <button type="button" onclick="selectService('ИИ-агенты с интеграцией в таблицы и процессы (от 45 000 ₽)')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-sm font-medium transition-colors">
+                                Выбрать
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Позиция 6 -->
+                    <div class="p-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+                        <div class="pr-2">
+                            <div class="font-semibold text-slate-900 text-base">Финансовые модели и интерактивные дашборды</div>
+                            <div class="text-xs font-mono text-slate-500 mt-1">Срок реализации: 5-10 дней • Юнит-экономика, P&amp;L, Cash Flow, визуализация KPI</div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                            <span class="font-mono font-bold text-slate-900 text-base sm:text-lg">от 45 000 ₽</span>
+                            <button type="button" onclick="selectService('Финансовые модели и интерактивные дашборды (от 45 000 ₽)')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-sm font-medium transition-colors">
+                                Выбрать
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Позиция 7 -->
+                    <div class="p-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors">
+                        <div class="pr-2">
+                            <div class="font-semibold text-slate-900 text-base">ИИ-решения для управленческой отчетности и бюджетов</div>
+                            <div class="text-xs font-mono text-slate-500 mt-1">Срок реализации: от 7 дней • Сводка данных, поиск отклонений, ИИ-анализ бюджетов</div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                            <span class="font-mono font-bold text-slate-900 text-base sm:text-lg">от 65 000 ₽</span>
+                            <button type="button" onclick="selectService('ИИ-решения для управленческой отчетности и бюджетов (от 65 000 ₽)')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-sm font-medium transition-colors">
+                                Выбрать
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Пояснение про самозанятого и чеки -->
+                <div class="mt-5 p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 flex items-start gap-3.5 text-sm text-emerald-950 leading-relaxed">
+                    <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <p>
+                        Итоговая стоимость фиксируется после короткого 15-минутного обсуждения задачи. Работаю по договору / оферте как плательщик налога на профессиональный доход (самозанятый) — формирую официальный чек в приложении <strong>«Мой налог»</strong> для бухгалтерии юрлиц и ИП.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ПОЧЕМУ СО МНОЙ УДОБНО РАБОТАТЬ (ЭКСПЕРТИЗА) -->
+        <section id="advantage" class="py-16 sm:py-20 px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-12 shadow-sm">
+                    <div class="max-w-2xl">
+                        <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Экспертиза и подход</span>
+                        <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">
+                            Почему со мной удобно работать
+                        </h2>
+                        <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Обычным разработчикам нужно техническое задание на 50 страниц, и они не вникают в экономику вашего бизнеса. Я объединяю 16-летний финансовый бэкграунд и скорость современных нейросетей.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-slate-800/75 border border-slate-700/80 rounded-2xl p-5">
+                            <div class="font-mono text-emerald-400 text-sm font-medium mb-2">01 / Финансовый бэкграунд</div>
+                            <h3 class="font-semibold text-white text-base">Говорю на языке бизнеса и цифр</h3>
+                            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                                Глубоко понимаю управленческий учет, бюджетирование, маржинальность и оценку рисков. Сама переведу вашу задачу в точную логику работы сервиса или модели.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-800/75 border border-slate-700/80 rounded-2xl p-5">
+                            <div class="font-mono text-emerald-400 text-sm font-medium mb-2">02 / Без лишней бюрократии</div>
+                            <h3 class="font-semibold text-white text-base">Не нужно писать ТЗ на 50 страниц</h3>
+                            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                                Достаточно описать задачу своими словами. Благодаря вайб-кодингу я быстро собираю живой прототип, который можно сразу покликать и скорректировать по ходу.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-800/75 border border-slate-700/80 rounded-2xl p-5">
+                            <div class="font-mono text-emerald-400 text-sm font-medium mb-2">03 / Прозрачность для бизнеса</div>
+                            <h3 class="font-semibold text-white text-base">Официальный расчет и чеки</h3>
+                            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                                Оплата по безналичному расчету с выдачей официального чека самозанятого (НПД). Ваша компания принимает расходы официально и не платит страховые взносы.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ПРОСТОЙ ЗАКАЗ И СВЯЗЬ (TELEGRAM + EMAIL + 152-ФЗ) -->
+        <section id="order" class="py-16 sm:py-24 bg-white border-t border-slate-200/80 px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Левая колонка: 3 шага -->
+                    <div class="lg:col-span-5">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Простой заказ и связь</h2>
+                        <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                            Выберите удобный канал — Telegram или электронную почту. Сайт не сохраняет ваши данные в базы: сообщение формируется прямо у вас в браузере.
+                        </p>
+
+                        <div class="mt-8 space-y-6">
+                            <div class="flex gap-4">
+                                <div class="w-8 h-8 rounded-full bg-slate-900 text-white font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">1</div>
+                                <div>
+                                    <h3 class="font-semibold text-slate-900">Выбираете направление</h3>
+                                    <p class="text-sm text-slate-600 mt-1">Укажите интересующую услугу и при желании добавьте пару слов о вашей задаче.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="w-8 h-8 rounded-full bg-slate-900 text-white font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">2</div>
+                                <div>
+                                    <h3 class="font-semibold text-slate-900">Короткое обсуждение (15 минут)</h3>
+                                    <p class="text-sm text-slate-600 mt-1">Согласуем формат решения, точный срок и фиксированную стоимость работ.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="w-8 h-8 rounded-full bg-indigo-600 text-white font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">3</div>
+                                <div>
+                                    <h3 class="font-semibold text-slate-900">Запуск и закрывающий чек</h3>
+                                    <p class="text-sm text-slate-600 mt-1">Передаю готовый инструмент и формирую официальный чек самозанятого.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Конструктор запроса -->
+                    <div class="lg:col-span-7 bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-900">Сформировать запрос</h3>
+                        <p class="text-sm text-slate-600 mt-1">Выберите услугу из списка — текст обращения подготовится автоматически.</p>
+
+                        <!-- Выбор услуги -->
+                        <div class="mt-5">
+                            <label for="service-select" class="block text-xs font-medium uppercase tracking-wider text-slate-500 mb-2">
+                                Интересующая услуга:
+                            </label>
+                            <select id="service-select" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition-all">
+                                <option value="Эскизы и кликабельные прототипы сайтов (от 10 000 ₽)">Эскизы и кликабельные прототипы сайтов (от 10 000 ₽)</option>
+                                <option value="Одностраничные сайты, лендинги и веб-калькуляторы (от 20 000 ₽)">Одностраничные сайты, лендинги и веб-калькуляторы (от 20 000 ₽)</option>
+                                <option value="Многостраничные сайты и веб-сервисы (от 40 000 ₽)">Многостраничные сайты и веб-сервисы (от 40 000 ₽)</option>
+                                <option value="Telegram-боты и ИИ-ассистенты по базе знаний (от 25 000 ₽)">Telegram-боты и ИИ-ассистенты по базе знаний (от 25 000 ₽)</option>
+                                <option value="ИИ-агенты с интеграцией в таблицы и процессы (от 45 000 ₽)">ИИ-агенты с интеграцией в таблицы и процессы (от 45 000 ₽)</option>
+                                <option value="Финансовые модели и интерактивные дашборды (от 45 000 ₽)" selected>Финансовые модели и интерактивные дашборды (от 45 000 ₽)</option>
+                                <option value="ИИ-решения для управленческой отчетности и бюджетов (от 65 000 ₽)">ИИ-решения для управленческой отчетности и бюджетов (от 65 000 ₽)</option>
+                                <option value="Индивидуальная консультация / другая задача">Индивидуальная консультация / другая задача</option>
+                            </select>
+                        </div>
+
+                        <!-- Краткое описание задачи -->
+                        <div class="mt-4">
+                            <label for="task-details" class="block text-xs font-medium uppercase tracking-wider text-slate-500 mb-2">
+                                Опишите задачу в двух словах (необязательно):
+                            </label>
+                            <textarea id="task-details" rows="3" placeholder="Например: нужен дашборд управленческой отчетности по 3 направлениям или Telegram-бот для клиентов..." class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-600 transition-all"></textarea>
+                        </div>
+
+                        <!-- Предпросмотр текста (безопасно через textContent) -->
+                        <div class="mt-4 p-3.5 rounded-xl bg-white border border-slate-200">
+                            <div class="text-[11px] font-mono text-slate-400 mb-1">Предпросмотр сообщения:</div>
+                            <p id="message-preview" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Обязательный чекбокс согласия по 152-ФЗ (не отмечен по умолчанию) -->
+                        <div class="mt-5 p-3.5 rounded-xl bg-white border border-slate-200/90">
+                            <label class="flex items-start gap-3 cursor-pointer select-none">
+                                <input id="consent-checkbox" type="checkbox" class="mt-1 w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer">
+                                <span class="text-xs text-slate-600 leading-relaxed">
+                                    Я ознакомлен(а) с <button type="button" onclick="openModal('privacy')" class="text-indigo-600 hover:text-indigo-800 underline font-medium">Политикой обработки персональных данных</button> и даю <button type="button" onclick="openModal('consent')" class="text-indigo-600 hover:text-indigo-800 underline font-medium">Согласие на обработку персональных данных</button> в соответствии с 152-ФЗ для связи по моему обращению.
+                                </span>
+                            </label>
+                            <p id="consent-hint" class="text-[11px] text-amber-700 mt-2 font-medium">
+                                Чтобы активировать кнопки отправки в Telegram и на Email, отметьте согласие выше.
+                            </p>
+                        </div>
+
+                        <!-- Кнопки отправки (Telegram + Email + Копировать Email) -->
+                        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <a id="telegram-send-btn" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" class="pointer-events-none opacity-50 inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-3.5 rounded-xl shadow-sm transition-all text-sm">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                                </svg>
+                                <span>Написать в Telegram</span>
+                            </a>
+
+                            <a id="email-send-btn" href="#" aria-disabled="true" class="pointer-events-none opacity-50 inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-medium px-5 py-3.5 rounded-xl shadow-sm transition-all text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                                </svg>
+                                <span>Написать на Email</span>
+                            </a>
+                        </div>
+
+                        <!-- Быстрое копирование почты -->
+                        <div class="mt-3 flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-600">
+                            <span class="truncate">Почта напрямую: <strong id="display-email-text" class="font-mono text-slate-800">natalia.zhura@example.com</strong></span>
+                            <button type="button" id="copy-email-btn" class="ml-3 shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium transition-colors">
+                                <span id="copy-email-label">Скопировать Email</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ПОДВАЛ (FOOTER) С ЮРИДИЧЕСКИМИ РЕКВИЗИТАМИ И ДОКУМЕНТАМИ -->
+    <footer class="bg-slate-900 text-slate-300 py-12 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pb-8 border-b border-slate-800">
+                <!-- Реквизиты самозанятого -->
+                <div>
+                    <div id="footer-legal-name" class="text-white font-semibold text-base">Жура Наталья</div>
+                    <div class="text-sm text-slate-400 mt-1">
+                        Плательщик налога на профессиональный доход (самозанятый, 422-ФЗ)
+                    </div>
+                    <div class="text-xs font-mono text-slate-400 mt-2">
+                        ИНН: <span id="footer-inn">000000000000</span>
+                    </div>
+                    <div class="mt-4 flex flex-wrap items-center gap-4 text-sm">
+                        <a id="footer-tg" href="#" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 transition-colors">Telegram: @NataliaZhura</a>
+                        <span class="text-slate-700">•</span>
+                        <a id="footer-mail" href="#" class="text-indigo-400 hover:text-indigo-300 transition-colors">natalia.zhura@example.com</a>
+                    </div>
+                </div>
+
+                <!-- Ссылки на обязательные документы по законодательству РФ -->
+                <div class="md:text-right flex flex-col md:items-end justify-center space-y-2.5 text-xs sm:text-sm">
+                    <button type="button" onclick="openModal('privacy')" class="text-slate-300 hover:text-white underline underline-offset-4 transition-colors text-left md:text-right">
+                        Политика обработки персональных данных (152-ФЗ)
+                    </button>
+                    <button type="button" onclick="openModal('consent')" class="text-slate-300 hover:text-white underline underline-offset-4 transition-colors text-left md:text-right">
+                        Согласие на обработку персональных данных
+                    </button>
+                    <button type="button" onclick="openModal('offer')" class="text-slate-300 hover:text-white underline underline-offset-4 transition-colors text-left md:text-right">
+                        Условия работы (Публичная оферта для самозанятого по 422-ФЗ)
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <div>© 2026 <span id="footer-copy-name">Наталья Жура</span>. Все права защищены. Информация на сайте не является безотзывной офертой до согласования ТЗ.</div>
+                <div class="font-mono">Сделано с применением вайб-кодинга</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ЮРИДИЧЕСКИХ ДОКУМЕНТОВ -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <!-- Шапка модального окна -->
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <h3 id="modal-title" class="font-bold text-slate-900 text-base sm:text-lg pr-4">Документ</h3>
+                <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors" aria-label="Закрыть окно">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Содержимое документа -->
+            <div id="modal-body" class="p-6 overflow-y-auto text-xs sm:text-sm text-slate-700 space-y-4 leading-relaxed">
+                <!-- Заполняется безопасно из шаблонов ниже -->
+            </div>
+
+            <!-- Подвал модального окна -->
+            <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
+                <button type="button" onclick="closeModal()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors">
+                    Понятно, закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- СКРИПТ ИНИЦИАЛИЗАЦИИ, БЕЗОПАСНОЙ ФОРМЫ И МОДАЛЬНЫХ ОКОН -->
+    <script>
+        // 1. Подстановка данных из CONFIG (используется исключительно textContent / безопасные атрибуты)
+        document.getElementById('header-name').textContent = CONFIG.name;
+        document.getElementById('header-role').textContent = CONFIG.role;
+        document.getElementById('footer-legal-name').textContent = CONFIG.legalName;
+        document.getElementById('footer-inn').textContent = CONFIG.inn;
+        document.getElementById('footer-copy-name').textContent = CONFIG.name;
+        document.getElementById('display-email-text').textContent = CONFIG.email;
+
+        const footerTg = document.getElementById('footer-tg');
+        footerTg.href = `https://t.me/${encodeURIComponent(CONFIG.telegram)}`;
+        footerTg.textContent = `Telegram: @${CONFIG.telegram}`;
+
+        const footerMail = document.getElementById('footer-mail');
+        footerMail.href = `mailto:${encodeURIComponent(CONFIG.email)}`;
+        footerMail.textContent = CONFIG.email;
+
+        // 2. Обработка фото и автоматический fallback при отсутствии файла photo.jpg
+        const photoEl = document.getElementById('expert-photo');
+        const fallbackEl = document.getElementById('photo-fallback');
+        photoEl.src = CONFIG.photoUrl;
+        photoEl.addEventListener('error', () => {
+            photoEl.classList.add('hidden');
+            fallbackEl.classList.remove('hidden');
+            fallbackEl.classList.add('flex');
+        });
+
+        // 3. Логика конструктора заявки и чекбокса 152-ФЗ
+        const serviceSelect = document.getElementById('service-select');
+        const detailsInput = document.getElementById('task-details');
+        const previewEl = document.getElementById('message-preview');
+        const consentCheckbox = document.getElementById('consent-checkbox');
+        const consentHint = document.getElementById('consent-hint');
+        const tgSendBtn = document.getElementById('telegram-send-btn');
+        const emailSendBtn = document.getElementById('email-send-btn');
+
+        function updateOrderLinks() {
+            const selectedService = serviceSelect.value;
+            const taskText = detailsInput.value.trim();
+
+            let message = `Здравствуйте, Наталья! Интересует услуга: «${selectedService}».`;
+            if (taskText) {
+                message += ` Описание задачи: ${taskText}`;
+            } else {
+                message += ` Хочу обсудить задачу, сроки и стоимость.`;
+            }
+
+            // Безопасный вывод текста (без innerHTML)
+            previewEl.textContent = message;
+
+            const encodedText = encodeURIComponent(message);
+            const encodedSubject = encodeURIComponent(`Запрос на услугу: ${selectedService}`);
+
+            tgSendBtn.href = `https://t.me/${encodeURIComponent(CONFIG.telegram)}?text=${encodedText}`;
+            emailSendBtn.href = `mailto:${encodeURIComponent(CONFIG.email)}?subject=${encodedSubject}&body=${encodedText}`;
+        }
+
+        function toggleButtonsState() {
+            const isChecked = consentCheckbox.checked;
+            if (isChecked) {
+                tgSendBtn.classList.remove('pointer-events-none', 'opacity-50');
+                tgSendBtn.setAttribute('aria-disabled', 'false');
+                emailSendBtn.classList.remove('pointer-events-none', 'opacity-50');
+                emailSendBtn.setAttribute('aria-disabled', 'false');
+                consentHint.classList.add('hidden');
+            } else {
+                tgSendBtn.classList.add('pointer-events-none', 'opacity-50');
+                tgSendBtn.setAttribute('aria-disabled', 'true');
+                emailSendBtn.classList.add('pointer-events-none', 'opacity-50');
+                emailSendBtn.setAttribute('aria-disabled', 'true');
+                consentHint.classList.remove('hidden');
+            }
+        }
+
+        // Выбор услуги из прайс-листа
+        function selectService(serviceName) {
+            serviceSelect.value = serviceName;
+            updateOrderLinks();
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                detailsInput.focus();
+            }, 500);
+        }
+
+        serviceSelect.addEventListener('change', updateOrderLinks);
+        detailsInput.addEventListener('input', updateOrderLinks);
+        consentCheckbox.addEventListener('change', toggleButtonsState);
+
+        // Копирование Email в буфер обмена
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyEmailLabel = document.getElementById('copy-email-label');
+        copyEmailBtn.addEventListener('click', () => {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = CONFIG.email;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+
+            copyEmailLabel.textContent = 'Скопировано!';
+            copyEmailBtn.classList.add('bg-emerald-100', 'text-emerald-800');
+            setTimeout(() => {
+                copyEmailLabel.textContent = 'Скопировать Email';
+                copyEmailBtn.classList.remove('bg-emerald-100', 'text-emerald-800');
+            }, 2000);
+        });
+
+        // 4. Модальные окна с юридическими текстами (152-ФЗ и 422-ФЗ)
+        const modal = document.getElementById('legal-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function getLegalParagraphs(docType) {
+            const operatorInfo = `${CONFIG.legalName} (ИНН ${CONFIG.inn}, плательщик налога на профессиональный доход — самозанятый, email: ${CONFIG.email})`;
+
+            if (docType === 'privacy') {
+                return {
+                    title: 'Политика обработки персональных данных (152-ФЗ)',
+                    paragraphs: [
+                        `1. Общие положения. Настоящая Политика разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки и защиты информации о пользователях сайта.`,
+                        `2. Оператор персональных данных: ${operatorInfo}.`,
+                        `3. Особенности работы сайта. Настоящий веб-сайт носит информационный характер и не осуществляет сбор, хранение или запись персональных данных пользователей в серверные базы данных. Формирование текста обращения происходит локально в браузере пользователя для последующей самостоятельной отправки через мессенджер Telegram или почтовый клиент пользователя.`,
+                        `4. Состав данных при обращении. При добровольном направлении сообщения по электронной почте или в мессенджере Telegram Оператор получает только те сведения, которые пользователь самостоятельно передал (имя/никнейм, адрес электронной почты, текст описания задачи).`,
+                        `5. Цели обработки. Персональные данные обрабатываются исключительно в целях обратной связи с пользователем, подготовки коммерческого предложения, заключения и исполнения договора оказания услуг.`,
+                        `6. Передача третьим лицам и сроки хранения. Оператор не передает полученные данные третьим лицам (за исключением случаев, прямо предусмотренных законодательством РФ) и удаляет переписку по достижении целей взаимодействия либо по требованию субъекта персональных данных, направленному на ${CONFIG.email}.`
+                    ]
+                };
+            }
+
+            if (docType === 'consent') {
+                return {
+                    title: 'Согласие на обработку персональных данных',
+                    paragraphs: [
+                        `Настоящим, проставляя отметку (галочку) в соответствующем поле на сайте и нажимая кнопки перехода в мессенджер Telegram или почтовый клиент, я свободно, своей волей и в своем интересе даю согласие Оператору — ${operatorInfo} — на обработку моих персональных данных.`,
+                        `1. Перечень персональных данных, на обработку которых дается согласие: фамилия, имя, отчество (при указании), адрес электронной почты (email), идентификатор (никнейм) и номер телефона в мессенджере Telegram, а также иные сведения, добровольно указанные мной в тексте обращения.`,
+                        `2. Цели обработки персональных данных: обработка входящего запроса, консультирование по услугам, подготовка расчета стоимости и сроков, заключение и исполнение договора оказания услуг (в том числе формирование чека в приложении «Мой налог»).`,
+                        `3. Перечень действий с персональными данными: сбор, систематизация, накопление, хранение, уточнение (обновление, изменение), использование, обезличивание, блокирование, удаление и уничтожение с использованием средств автоматизации или без использования таких средств.`,
+                        `4. Срок действия и отзыв согласия. Настоящее согласие действует до момента достижения целей обработки персональных данных или до момента его отзыва. Согласие может быть отозвано мной в любой момент путем направления письменного уведомления в свободной форме на адрес электронной почты: ${CONFIG.email}.`
+                    ]
+                };
+            }
+
+            return {
+                title: 'Условия работы и публичная оферта (422-ФЗ)',
+                paragraphs: [
+                    `1. Статус Исполнителя. Услуги оказываются физическим лицом — ${operatorInfo}, применяющим специальный налоговый режим «Налог на профессиональный доход» (самозанятый) в соответствии с Федеральным законом от 27.11.2018 № 422-ФЗ.`,
+                    `2. Предмет взаимодействия. Исполнитель оказывает услуги по разработке прототипов и веб-сайтов, созданию финансовых моделей, интерактивных дашбордов, Telegram-ботов и ИИ-решений для автоматизации отчетности и бюджетирования.`,
+                    `3. Порядок согласования. Указанные на сайте цены («от ... ₽») являются ориентировочными. Точная стоимость, состав работ и сроки фиксируются в переписке (в Telegram или по электронной почте) либо в индивидуальном договоре / счете-оферте после предварительного обсуждения задачи.`,
+                    `4. Порядок расчетов и закрывающие документы. Оплата производится безналичным переводом по реквизитам Исполнителя. На каждую сумму оплаты Исполнитель формирует и передает Заказчику официальный фискальный чек из приложения ФНС России «Мой налог» (согласно ст. 14 Федерального закона № 422-ФЗ), который является достаточным первичным документом для учета расходов юридическими лицами и ИП.`
+                ]
+            };
+        }
+
+        function openModal(docType) {
+            const docData = getLegalParagraphs(docType);
+            modalTitle.textContent = docData.title;
+            
+            // Безопасная очистка и заполнение через DOM-элементы (без innerHTML)
+            modalBody.textContent = '';
+            docData.paragraphs.forEach(text => {
+                const p = document.createElement('p');
+                p.textContent = text;
+                modalBody.appendChild(p);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Закрытие по клику на фон или клавишу Escape
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Первичная инициализация при загрузке
+        updateOrderLinks();
+        toggleButtonsState();
+    </script>
+</body>
+</html>
