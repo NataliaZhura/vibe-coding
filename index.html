@@ -18,7 +18,7 @@
     // НАСТРОЙКИ КОНТАКТОВ И РЕКВИЗИТОВ (ЗАМЕНИТЕ НА СВОИ ПЕРЕД ПУБЛИКАЦИЕЙ)
     const CONFIG = {
       telegramUsername: "NataliaZhura",   // Ваш ник в Telegram без @
-      email: "natalia@example.com",       // Ваша актуальная почта
+      email: "zhurnatalia@mail.ru",       // Ваша актуальная почта
       fullName: "Журавлева Наталья",     // ФИО самозанятого
       inn: "000000000000",                // Ваш ИНН самозанятого
       photoPath: "photo.gpg.jpg"              // Имя файла фотографии в репозитории
@@ -38,7 +38,7 @@
         <a href="#about" class="hover:text-[#29405a] transition">Опыт и подход</a>
         <a href="#order" class="hover:text-[#29405a] transition">Заказать</a>
       </nav>
-      <a href="#order" class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#172638] rounded-lg hover:bg-[#29405a] transition">
+      <a href="#order" class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#172638] border border-[#bd9651] rounded-lg hover:bg-[#29405a] transition">
         Обсудить задачу
       </a>
     </div>
@@ -62,18 +62,18 @@
         </p>
 
         <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#order" class="px-6 py-3.5 text-sm font-semibold text-white bg-[#29405a] rounded-xl hover:bg-[#172638] shadow-sm transition">
+          <a href="#order" class="px-6 py-3.5 text-sm font-semibold text-white bg-[#29405a] border border-[#bd9651] rounded-xl hover:bg-[#172638] shadow-sm transition">
             Заказать разработку
           </a>
-          <a href="#pricing" class="px-6 py-3.5 text-sm font-semibold text-[#172638] bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition">
+          <a href="#pricing" class="px-6 py-3.5 text-sm font-semibold text-[#172638] bg-white border border-[#a77d35] rounded-xl hover:bg-slate-50 transition">
             Смотреть цены
           </a>
         </div>
 
         <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 max-w-lg">
           <div>
-            <div class="text-2xl font-bold text-[#172638]">16+ лет</div>
-            <div class="text-xs text-slate-500 mt-0.5">в финансах и экономике</div>
+            <div class="text-2xl font-bold text-[#172638]">18+ лет</div>
+            <div class="text-xs text-slate-500 mt-0.5">в экономике, финансах и управлении рисками</div>
           </div>
           <div>
             <div class="text-2xl font-bold text-[#172638]">от 2 дней</div>
@@ -88,7 +88,7 @@
 
       <!-- Карточка с фото -->
       <div class="lg:col-span-5">
-        <div class="relative mx-auto max-w-sm bg-white p-3 rounded-2xl shadow-lg border border-slate-200">
+        <div class="relative mx-auto max-w-sm bg-[#fbf7ed] p-2 rounded-2xl shadow-lg border-2 border-[#a77d35]">
           <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-slate-100 relative">
             <img id="hero-photo" src="photo.gpg.jpg" alt="Наталья Журавлева" class="w-full h-full object-cover object-top"
                  onerror="this.style.display='none'; document.getElementById('photo-fallback').classList.remove('hidden');">
@@ -112,9 +112,9 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-[#a77d35] flex flex-col justify-between">
           <div>
-            <div class="w-10 h-10 rounded-xl bg-blue-100/80 text-[#29405a] flex items-center justify-center font-bold mb-4">01</div>
+            <div class="w-10 h-10 rounded-xl border border-[#a77d35] bg-blue-100/80 text-[#29405a] flex items-center justify-center font-bold mb-4">01</div>
             <h3 class="text-lg font-bold text-[#172638] mb-2">Финансы, дашборды и ИИ для бюджетов</h3>
             <p class="text-sm text-slate-600 leading-relaxed mb-4">
               Автоматизация управленческой отчетности (ДДС, ОПиУ, Баланс), интерактивные веб-дашборды, финансовые модели и ИИ-ассистенты для план-факт анализа.
@@ -123,9 +123,9 @@
           <div class="text-xs font-medium text-[#29405a]">Вместо громоздких ручных таблиц</div>
         </div>
 
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-[#a77d35] flex flex-col justify-between">
           <div>
-            <div class="w-10 h-10 rounded-xl bg-blue-100/80 text-[#29405a] flex items-center justify-center font-bold mb-4">02</div>
+            <div class="w-10 h-10 rounded-xl border border-[#a77d35] bg-blue-100/80 text-[#29405a] flex items-center justify-center font-bold mb-4">02</div>
             <h3 class="text-lg font-bold text-[#172638] mb-2">Telegram-боты и ИИ-агенты</h3>
             <p class="text-sm text-slate-600 leading-relaxed mb-4">
               Умные боты для заявок, ответов по регламентам компании и ИИ-агенты с интеграцией в Google Таблицы, CRM и внутренние базы знаний.
@@ -134,9 +134,9 @@
           <div class="text-xs font-medium text-[#29405a]">Снимают рутину с сотрудников 24/7</div>
         </div>
 
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-[#a77d35] flex flex-col justify-between">
           <div>
-            <div class="w-10 h-10 rounded-xl bg-blue-100/80 text-[#29405a] flex items-center justify-center font-bold mb-4">03</div>
+            <div class="w-10 h-10 rounded-xl border border-[#a77d35] bg-blue-100/80 text-[#29405a] flex items-center justify-center font-bold mb-4">03</div>
             <h3 class="text-lg font-bold text-[#172638] mb-2">Вайб-кодинг: эскизы, сайты и сервисы</h3>
             <p class="text-sm text-slate-600 leading-relaxed mb-4">
               От быстрого кликабельного прототипа за 1-2 дня до полноценного лендинга, калькулятора расчета стоимости или веб-приложения под ключ.
@@ -165,7 +165,7 @@
           </div>
           <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
             <span class="font-bold text-[#172638]">от 10 000 ₽</span>
-            <button onclick="selectService('Эскиз / прототип сайта (от 10 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+            <button onclick="selectService('Эскиз / прототип сайта (от 10 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 border border-[#a77d35] hover:bg-blue-100 rounded-lg transition">
               Выбрать
             </button>
           </div>
@@ -179,7 +179,7 @@
           </div>
           <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
             <span class="font-bold text-[#172638]">от 20 000 ₽</span>
-            <button onclick="selectService('Лендинг / веб-калькулятор (от 20 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+            <button onclick="selectService('Лендинг / веб-калькулятор (от 20 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 border border-[#a77d35] hover:bg-blue-100 rounded-lg transition">
               Выбрать
             </button>
           </div>
@@ -193,7 +193,7 @@
           </div>
           <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
             <span class="font-bold text-[#172638]">от 25 000 ₽</span>
-            <button onclick="selectService('Telegram-бот / ИИ-ассистент (от 25 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+            <button onclick="selectService('Telegram-бот / ИИ-ассистент (от 25 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 border border-[#a77d35] hover:bg-blue-100 rounded-lg transition">
               Выбрать
             </button>
           </div>
@@ -207,7 +207,7 @@
           </div>
           <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
             <span class="font-bold text-[#172638]">от 40 000 ₽</span>
-            <button onclick="selectService('Многостраничный сайт / веб-сервис (от 40 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+            <button onclick="selectService('Многостраничный сайт / веб-сервис (от 40 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 border border-[#a77d35] hover:bg-blue-100 rounded-lg transition">
               Выбрать
             </button>
           </div>
@@ -221,7 +221,7 @@
           </div>
           <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
             <span class="font-bold text-[#172638]">от 45 000 ₽</span>
-            <button onclick="selectService('ИИ-агент с интеграциями (от 45 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+            <button onclick="selectService('ИИ-агент с интеграциями (от 45 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 border border-[#a77d35] hover:bg-blue-100 rounded-lg transition">
               Выбрать
             </button>
           </div>
@@ -235,7 +235,7 @@
           </div>
           <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
             <span class="font-bold text-[#172638]">от 45 000 ₽</span>
-            <button onclick="selectService('Финансовая модель / дашборд (от 45 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+            <button onclick="selectService('Финансовая модель / дашборд (от 45 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 border border-[#a77d35] hover:bg-blue-100 rounded-lg transition">
               Выбрать
             </button>
           </div>
@@ -249,7 +249,7 @@
           </div>
           <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
             <span class="font-bold text-[#172638]">от 65 000 ₽</span>
-            <button onclick="selectService('ИИ для управленческой отчетности и бюджетов (от 65 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 hover:bg-blue-100 rounded-lg transition">
+            <button onclick="selectService('ИИ для управленческой отчетности и бюджетов (от 65 000 ₽)')" class="px-3.5 py-1.5 text-xs font-semibold text-[#29405a] bg-blue-50 border border-[#a77d35] hover:bg-blue-100 rounded-lg transition">
               Выбрать
             </button>
           </div>
@@ -273,7 +273,7 @@
       <div class="grid sm:grid-cols-2 gap-6 text-slate-300 text-sm leading-relaxed">
         <div class="p-6 rounded-2xl bg-[#1a2f4d] border border-blue-400/20">
           <div class="text-white font-semibold text-base mb-2">Понимаю экономику и цифры</div>
-          Более 16 лет опыта в финансовой экспертизе, лизинге, оценке проектов, риск-менеджменте и управленческом учете. Вам не придется объяснять разницу между ДДС и ОПиУ или учить программиста формулам маржинальности.
+          18+ лет в экономике, финансах и управлении рисками. Опыт в лизинге, оценке проектов и управленческом учете. Вам не придется объяснять разницу между ДДС и ОПиУ или учить программиста формулам маржинальности.
         </div>
         <div class="p-6 rounded-2xl bg-[#1a2f4d] border border-blue-400/20">
           <div class="text-white font-semibold text-base mb-2">Скорость вайб-кодинга</div>
@@ -322,16 +322,16 @@
 
         <!-- Кнопки отправки -->
         <div class="grid sm:grid-cols-2 gap-3 pt-2">
-          <button type="button" onclick="sendToTelegram()" class="w-full py-3.5 px-5 rounded-xl bg-[#29405a] hover:bg-[#172638] text-white font-semibold text-sm flex items-center justify-center gap-2 transition shadow-sm">
+          <button type="button" onclick="sendToTelegram()" class="w-full py-3.5 px-5 rounded-xl border border-[#bd9651] bg-[#29405a] hover:bg-[#172638] text-white font-semibold text-sm flex items-center justify-center gap-2 transition shadow-sm">
             Написать в Telegram
           </button>
-          <button type="button" onclick="sendToEmail()" class="w-full py-3.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+          <a href="mailto:zhurnatalia@mail.ru" onclick="return prepareEmail(this)" class="w-full py-3.5 px-5 rounded-xl border border-[#bd9651] bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
             Написать на Email
-          </button>
+          </a>
         </div>
 
         <div class="pt-2 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100">
-          <span>Прямая почта: <strong id="display-email" class="text-slate-700">natalia@example.com</strong></span>
+          <span>Прямая почта: <strong id="display-email" class="text-slate-700">zhurnatalia@mail.ru</strong></span>
           <button type="button" onclick="copyEmail()" id="copy-btn" class="text-[#29405a] hover:underline font-medium">Скопировать email</button>
         </div>
       </div>
@@ -343,7 +343,7 @@
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-6">
       <div class="space-y-1">
         <div class="font-semibold text-[#172638]" id="footer-name">Журавлева Наталья • Плательщик налога на профессиональный доход (самозанятый, 422-ФЗ)</div>
-        <div>ИНН: <span id="footer-inn">000000000000</span> • Email: <span id="footer-email">natalia@example.com</span></div>
+        <div>ИНН: <span id="footer-inn">000000000000</span> • Email: <span id="footer-email">zhurnatalia@mail.ru</span></div>
         <div class="text-slate-400 pt-1">Информация на сайте не является публичной офертой (ст. 437 ГК РФ).</div>
       </div>
 
@@ -406,20 +406,25 @@
     function sendToTelegram() {
       if (!checkConsent()) return;
       const text = encodeURIComponent(buildMessage());
-      window.open(`https://t.me/${CONFIG.telegramUsername}?text=${text}`, "_blank");
+      window.open(`https://t.me/${CONFIG.telegramUsername}?text=${text}`, "_blank", "noopener,noreferrer");
     }
 
-    function sendToEmail() {
-      if (!checkConsent()) return;
+    function prepareEmail(link) {
+      if (!checkConsent()) return false;
       const subject = encodeURIComponent("Запрос на разработку / консультацию");
       const body = encodeURIComponent(buildMessage());
-      window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+      link.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+      return true;
     }
 
-    function copyEmail() {
-      navigator.clipboard.writeText(CONFIG.email);
+    async function copyEmail() {
       const btn = document.getElementById("copy-btn");
-      btn.textContent = "Скопировано!";
+      try {
+        await navigator.clipboard.writeText(CONFIG.email);
+        btn.textContent = "Скопировано!";
+      } catch {
+        btn.textContent = "Не удалось скопировать";
+      }
       setTimeout(() => { btn.textContent = "Скопировать email"; }, 2000);
     }
 
