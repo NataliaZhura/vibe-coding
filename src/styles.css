@@ -35,8 +35,8 @@ label:has(input[type=checkbox]) { min-height: 44px; }
 .legal-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
 .legal-inline a { text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 640px) and (max-width: 1023px) {
-  #top > div:last-child { max-width: calc(100% - 40px); }
-  #top h1 { overflow-wrap: anywhere; }
+  #top > div:last-child { max-width: calc(100% - 40px); align-self: start; }
+  #top h1 { font-size: 32px; }
 }
 @media (max-width: 639px) {
   #top h1 { font-size: clamp(26px, 7.6vw, 36px); overflow-wrap: anywhere; }
