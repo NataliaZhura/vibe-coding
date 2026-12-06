@@ -1,0 +1,17 @@
+[Unit]
+Description=Vibe Coding lead delivery
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=vibe-leads
+StateDirectoryMode=0700
+EnvironmentFile=/etc/vibe-leads.env
+ExecStart=/usr/bin/python3 /opt/vibe-leads/lead_server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
