@@ -1,0 +1,101 @@
+import { test, expect, type Page } from '@playwright/test';
+
+async function fillLead(page: Page) {
+  await page.getByLabel('Имя', { exact: true }).fill('Тестовая заявка');
+  await page.getByLabel('Почта, телефон или Telegram').fill('test@example.com');
+  await page.getByLabel('Задача', { exact: true }).fill('Проверка без отправки сообщений');
+}
+
+test('static HTML, portrait, navigation and three migrated legal documents', async ({ page, request }) => {
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const html = await (await request.get('/')).text();
+  expect(html).toContain('330507253817');
+  expect(html).toContain('ИИ-разработка и финансовые системы');
+  expect(html).toContain('https://zhuna77.ru/');
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.getByRole('img', { name: 'Наталья Журавлева' })).toBeVisible();
+  expect(await page.locator('#top img').evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  const missing = await page.locator('a[href^="#"]').evaluateAll(links => links.filter(a => !document.getElementById(a.getAttribute('href')!.slice(1))).map(a => a.textContent));
+  expect(missing).toEqual([]);
+  for (const [id, text] of [['privacy', 'Порядок хранения и защиты'], ['consent', 'Согласие действует'], ['terms', 'Закрывающие документы']]) {
+    const result = await request.get(`/legal/${id}.html`);
+    expect(result.ok()).toBeTruthy();
+    expect(await result.text()).toContain(text);
+  }
+  expect(await page.locator('a[href="mailto:zhurnatalia@mail.ru"]').count()).toBeGreaterThan(0);
+  expect(await page.locator('a[href="https://t.me/NataliaZhura"]').count()).toBeGreaterThan(0);
+  await page.locator('#faq summary').first().click();
+  await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
+  expect(errors).toEqual([]);
+});
+
+test('all price buttons choose the matching service', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('#pricing button');
+  expect(await cards.count()).toBe(7);
+  for (let i = 0; i < 7; i++) {
+    const title = await cards.nth(i).locator('h3').innerText();
+    await cards.nth(i).click();
+    await expect(page.getByRole('combobox')).toHaveValue(title);
+    await expect(page.getByLabel('Имя', { exact: true })).toBeFocused();
+  }
+});
+
+test('consent is required; a failure preserves input and retry ID; success clears fields', async ({ page }) => {
+  const payloads: Record<string, unknown>[] = [];
+  await page.route('**/api/leads', async route => {
+    payloads.push(route.request().postDataJSON());
+    await route.fulfill({ status: payloads.length === 1 ? 503 : 202, json: { accepted: payloads.length > 1 } });
+  });
+  await page.goto('/');
+  await fillLead(page);
+  await page.getByRole('button', { name: 'Отправить заявку' }).click();
+  expect(payloads).toHaveLength(0);
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Отправить заявку' }).click();
+  await expect(page.getByRole('alert')).toContainText('Не удалось подтвердить');
+  await expect(page.getByLabel('Имя', { exact: true })).toHaveValue('Тестовая заявка');
+  await page.getByRole('button', { name: 'Отправить заявку' }).click();
+  await expect(page.getByRole('status')).toContainText('Заявка принята');
+  expect(payloads).toHaveLength(2);
+  expect(payloads[0].id).toBe(payloads[1].id);
+  expect(payloads[1].consent).toBe(true);
+  expect(payloads[1].contact).toBe('test@example.com');
+  await expect(page.getByRole('checkbox')).not.toBeChecked();
+  await expect(page.getByLabel('Имя', { exact: true })).toHaveValue('');
+});
+
+test('pending submission prevents duplicates and changed data gets a fresh ID', async ({ page }) => {
+  const payloads: Record<string, unknown>[] = [];
+  let release: (() => void) | undefined;
+  await page.route('**/api/leads', async route => {
+    payloads.push(route.request().postDataJSON());
+    if (payloads.length === 1) await new Promise<void>(resolve => { release = resolve; });
+    await route.fulfill({ status: 503, json: { accepted: false } });
+  });
+  await page.goto('/');
+  await fillLead(page);
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Отправить заявку' }).click();
+  await expect(page.getByRole('button', { name: 'Отправляем…' })).toBeDisabled();
+  await expect(page.getByLabel('Имя', { exact: true })).toBeDisabled();
+  await expect.poll(() => payloads.length).toBe(1);
+  release!();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await page.getByLabel('Задача', { exact: true }).fill('Другая задача');
+  await page.getByRole('button', { name: 'Отправить заявку' }).click();
+  await expect.poll(() => payloads.length).toBe(2);
+  expect(payloads[0].id).not.toBe(payloads[1].id);
+});
+
+for (const width of [320, 390, 768, 1024, 1440]) {
+  test(`no horizontal overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const dimensions = await page.evaluate(() => ({ actual: document.documentElement.scrollWidth, expected: document.documentElement.clientWidth }));
+    expect(dimensions.actual).toBeLessThanOrEqual(dimensions.expected + 1);
+  });
+}

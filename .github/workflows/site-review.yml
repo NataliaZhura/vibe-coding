@@ -1,0 +1,30 @@
+name: Build and check new site
+on:
+  push:
+    branches: [review/react-lead-form]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run build:preview
+      - uses: actions/upload-artifact@v5
+        with:
+          name: website-preview
+          path: dist/
+          retention-days: 14

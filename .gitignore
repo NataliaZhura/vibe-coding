@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-ssr/
+.env*
+!.env.example
+!.env.preview
+*.sqlite3*
+__pycache__/
+.taste-skill/
+shots/
+test-results/
+playwright-report/

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/unbounded";
+@source "./App.tsx";
+
+@theme {
+  --color-background: oklch(97.5% .012 85);
+  --color-foreground: oklch(22% .03 260);
+  --color-primary: oklch(26% .05 262);
+  --color-primary-foreground: oklch(98% .01 85);
+  --color-secondary: oklch(93% .025 85);
+  --color-muted-foreground: oklch(48% .03 260);
+  --color-card: oklch(99.5% .005 85);
+  --color-accent: oklch(78% .15 70);
+  --color-accent-foreground: oklch(22% .03 260);
+  --color-border: oklch(88% .02 85);
+  --color-input: oklch(88% .02 85);
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded Variable", ui-sans-serif, sans-serif;
+}
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; min-width: 320px; background: var(--color-background); color: var(--color-foreground); }
+button, summary { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid #876626; outline-offset: 4px; }
+.skip-link { position: fixed; top: 8px; left: 12px; z-index: 50; transform: translateY(-150%); padding: 12px; background: white; }
+.skip-link:focus { transform: translateY(0); }
+input:not([type=checkbox]), select, textarea { min-width: 0; width: 100%; }
+input[type=checkbox] { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--color-primary); }
+label:has(input[type=checkbox]) { min-height: 44px; }
+.form-note { border-left: 3px solid var(--color-accent); padding: 12px 16px; background: var(--color-card); }
+.legal-links { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; }
+.legal-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+.legal-inline a { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  #top > div:last-child { max-width: calc(100% - 40px); }
+  #top h1 { overflow-wrap: anywhere; }
+}
+@media (max-width: 639px) {
+  #top h1 { font-size: clamp(26px, 7.6vw, 36px); overflow-wrap: anywhere; }
+  #top > div:last-child { max-width: min(24rem, calc(100% - 24px)); }
+  #pricing button { grid-template-columns: minmax(0, 1fr); }
+  #pricing button .text-right { text-align: left; }
+  #top dt { font-size: clamp(16px, 4.6vw, 20px); }
+  input:not([type=checkbox]), textarea, select { font-size: 16px; min-height: 44px; }
+  select { text-overflow: ellipsis; }
+  header > div { gap: 8px; }
+  header > div > a { font-size: 12px; }
+  #order form { padding: 20px; }
+  .legal-links { flex-direction: column; gap: 0; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
