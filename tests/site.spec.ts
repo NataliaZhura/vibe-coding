@@ -90,7 +90,8 @@ test('pending submission prevents duplicates and changed data gets a fresh ID', 
   expect(payloads[0].id).not.toBe(payloads[1].id);
 });
 
-for (const width of [320, 390, 768, 1024, 1440]) {
+// 305px also covers a 320px Windows viewport with a traditional scrollbar.
+for (const width of [305, 320, 390, 768, 1024, 1440]) {
   test(`no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');

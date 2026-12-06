@@ -21,7 +21,7 @@
 
 :root { color-scheme: light; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { margin: 0; min-width: 320px; background: var(--color-background); color: var(--color-foreground); }
+body { margin: 0; background: var(--color-background); color: var(--color-foreground); }
 button, summary { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 :focus-visible { outline: 3px solid #876626; outline-offset: 4px; }
