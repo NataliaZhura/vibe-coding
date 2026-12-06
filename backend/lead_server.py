@@ -32,10 +32,13 @@ def parse_lead(body):
     if not isinstance(supplied.get("id"), str):
         raise ValueError("Missing request ID")
     lead_id = str(UUID(supplied["id"]))
-    lead = {"consentVersion": CONSENT_VERSION}
+    delivery = supplied.get("delivery")
+    if delivery not in ("email", "telegram"):
+        raise ValueError("Choose a delivery channel")
+    lead = {"consentVersion": CONSENT_VERSION, "delivery": delivery}
     for name, limit in FIELDS.items():
         field = supplied.get(name)
-        if not isinstance(field, str) or len(field) > limit:
+        if not isinstance(field, str) or len(field.encode("utf-16-le")) // 2 > limit:
             raise ValueError("Invalid field")
         field = field.strip()
         if name != "text" and not field:
@@ -89,7 +92,12 @@ class Leads:
                 return False
             payload = json.loads(row["payload"])
             failed = False
-            channels = (("email_sent", email_sender), ("telegram_sent", telegram_sender))
+            # Existing queued payloads without a choice retain their original two-channel delivery.
+            channels = []
+            if payload.get("delivery", "both") in ("email", "both"):
+                channels.append(("email_sent", email_sender))
+            if payload.get("delivery", "both") in ("telegram", "both"):
+                channels.append(("telegram_sent", telegram_sender))
             for column, deliver in channels:
                 if row[column]:
                     continue
@@ -140,12 +148,17 @@ class Delivery:
             smtp.login(self.email, self.password)
             smtp.send_message(message)
 
-    def send_telegram(self, lead_id, _lead):
+    def send_telegram(self, lead_id, lead):
         request = Request(
             f"https://api.telegram.org/bot{self.token}/sendMessage",
             data=json.dumps({
                 "chat_id": self.chat,
-                "text": f"Новая заявка с zhuna77.ru. Номер: {lead_id}\nПодробности придут на рабочую почту.",
+                "text": (
+                    f"Новая заявка с zhuna77.ru\nНомер: {lead_id}\n"
+                    f"Услуга: {lead['service']}\nИмя: {lead['name']}\n"
+                    f"Контакт: {lead['contact']}\nЗадача: {lead['text'] or 'не указана'}\n"
+                    f"Согласие: {lead['consentVersion']}"
+                ),
             }).encode(),
             headers={"Content-Type": "application/json"},
         )

@@ -25,7 +25,8 @@ test('static HTML, portrait, navigation and three migrated legal documents', asy
     expect(await result.text()).toContain(text);
   }
   expect(await page.locator('a[href="mailto:zhurnatalia@mail.ru"]').count()).toBeGreaterThan(0);
-  expect(await page.locator('a[href="https://t.me/NataliaZhura"]').count()).toBeGreaterThan(0);
+  await expect(page.getByRole('link', { name: '@NATALIA19770712', exact: true })).toHaveAttribute('href', 'https://t.me/NATALIA19770712');
+  await expect(page.getByRole('button', { name: 'Отправить в Telegram', exact: true })).toBeVisible();
   await page.locator('#faq summary').first().click();
   await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
   expect(errors).toEqual([]);
@@ -51,17 +52,18 @@ test('consent is required; a failure preserves input and retry ID; success clear
   });
   await page.goto('/');
   await fillLead(page);
-  await page.getByRole('button', { name: 'Отправить заявку' }).click();
+  await page.getByRole('button', { name: 'Отправить на почту' }).click();
   expect(payloads).toHaveLength(0);
   await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: 'Отправить заявку' }).click();
+  await page.getByRole('button', { name: 'Отправить на почту' }).click();
   await expect(page.getByRole('alert')).toContainText('Не удалось подтвердить');
   await expect(page.getByLabel('Имя', { exact: true })).toHaveValue('Тестовая заявка');
-  await page.getByRole('button', { name: 'Отправить заявку' }).click();
+  await page.getByRole('button', { name: 'Отправить на почту' }).click();
   await expect(page.getByRole('status')).toContainText('Заявка принята');
   expect(payloads).toHaveLength(2);
   expect(payloads[0].id).toBe(payloads[1].id);
   expect(payloads[1].consent).toBe(true);
+  expect(payloads[1].delivery).toBe('email');
   expect(payloads[1].contact).toBe('test@example.com');
   await expect(page.getByRole('checkbox')).not.toBeChecked();
   await expect(page.getByLabel('Имя', { exact: true })).toHaveValue('');
@@ -78,15 +80,37 @@ test('pending submission prevents duplicates and changed data gets a fresh ID', 
   await page.goto('/');
   await fillLead(page);
   await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: 'Отправить заявку' }).click();
+  await page.getByRole('button', { name: 'Отправить на почту' }).click();
   await expect(page.getByRole('button', { name: 'Отправляем…' })).toBeDisabled();
   await expect(page.getByLabel('Имя', { exact: true })).toBeDisabled();
   await expect.poll(() => payloads.length).toBe(1);
   release!();
   await expect(page.getByRole('alert')).toBeVisible();
   await page.getByLabel('Задача', { exact: true }).fill('Другая задача');
-  await page.getByRole('button', { name: 'Отправить заявку' }).click();
+  await page.getByRole('button', { name: 'Отправить на почту' }).click();
   await expect.poll(() => payloads.length).toBe(2);
+  expect(payloads[0].id).not.toBe(payloads[1].id);
+});
+
+test('Telegram submission stays on site and sends the selected channel; switching changes request ID', async ({ page }) => {
+  const payloads: Record<string, unknown>[] = [];
+  await page.route('**/api/leads', async route => {
+    payloads.push(route.request().postDataJSON());
+    await route.fulfill({ status: payloads.length === 1 ? 503 : 202, json: { accepted: payloads.length > 1 } });
+  });
+  await page.goto('/');
+  await fillLead(page);
+  await page.getByRole('checkbox').check();
+  const tabs = page.context().pages().length;
+  await page.getByRole('button', { name: 'Отправить в Telegram', exact: true }).click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  expect(payloads[0].delivery).toBe('telegram');
+  expect(payloads[0].text).toBe('Проверка без отправки сообщений');
+  expect(page.context().pages().length).toBe(tabs);
+  expect(new URL(page.url()).host).toBe('127.0.0.1:4180');
+  await page.getByRole('button', { name: 'Отправить на почту', exact: true }).click();
+  await expect(page.getByRole('status')).toBeVisible();
+  expect(payloads[1].delivery).toBe('email');
   expect(payloads[0].id).not.toBe(payloads[1].id);
 });
 

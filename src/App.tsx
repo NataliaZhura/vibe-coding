@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { legalDocuments } from './legal';
 
 const EMAIL = "zhurnatalia@mail.ru";
-const TELEGRAM = "NataliaZhura";
+const TELEGRAM_CHANNEL = "NATALIA19770712";
 const INN = "330507253817";
 const CONSENT_VERSION = "lead-contact-v1";
 const PREVIEW = import.meta.env.VITE_PREVIEW === "true";
@@ -65,6 +65,7 @@ export default function App() {
   const [text, setText] = useState("");
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "accepted" | "invalid" | "error">("idle");
+  const [sendingChannel, setSendingChannel] = useState<'email' | 'telegram'>('email');
 
   const submitting = useRef(false);
   const lastRequest = useRef<{ payload: string; id: string } | null>(null);
@@ -79,6 +80,8 @@ export default function App() {
     event.preventDefault();
     if (!LEADS_ENABLED) return;
     if (submitting.current) return;
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    const delivery = submitter instanceof HTMLButtonElement && submitter.value === 'telegram' ? 'telegram' : 'email';
     if (!consent || !name.trim() || !contact.trim()) {
       setStatus("invalid");
       return;
@@ -86,7 +89,7 @@ export default function App() {
 
     const payload = {
       service, name: name.trim(), contact: contact.trim(), text: text.trim(),
-      consent, consentVersion: CONSENT_VERSION,
+      consent, consentVersion: CONSENT_VERSION, delivery,
     };
     const serialized = JSON.stringify(payload);
     if (lastRequest.current?.payload !== serialized) {
@@ -94,6 +97,7 @@ export default function App() {
     }
 
     submitting.current = true;
+    setSendingChannel(delivery);
     setStatus("sending");
     try {
       const response = await fetch("/api/leads", {
@@ -269,7 +273,8 @@ export default function App() {
         <div className="mx-auto max-w-2xl px-5">
           <h2 className="font-display text-3xl font-bold">Обсудить задачу</h2>
           <p className="mt-3 text-muted-foreground">Опишите задачу в двух словах - отвечу в течение дня.</p>
-          {!LEADS_ENABLED && <p id="form-note" className="form-note mt-6">{PREVIEW ? 'Это предпросмотр новой версии. Форма пока не отправляет заявки. Для связи используйте почту или Telegram ниже.' : 'Приём заявок через форму готовится к запуску. Пока напишите на почту или в Telegram ниже.'}</p>}
+          <p className="mt-3 text-sm text-muted-foreground">Заполните форму и выберите, куда отправить заявку Наталье: на почту или в Telegram.</p>
+          {!LEADS_ENABLED && <p id="form-note" className="form-note mt-6">{PREVIEW ? 'Это предпросмотр. Автоматическая отправка пока не подключена.' : 'Автоматическая отправка временно недоступна. Напишите на почту по ссылке ниже.'}</p>}
           <form className="mt-8 grid gap-4 rounded-2xl bg-card p-6 shadow-sm" onSubmit={submitLead} aria-busy={status === "sending"} aria-describedby={!LEADS_ENABLED ? 'form-note' : undefined}>
             <fieldset disabled={status === "sending"} className="grid min-w-0 gap-4">
               <label className="grid gap-1 text-sm font-medium">Услуга
@@ -292,19 +297,22 @@ export default function App() {
                 <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
                 <span className="legal-inline">Я даю <a href="./legal/consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> в соответствии с <a href="./legal/privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a> (152-ФЗ).</span>
               </label>
-              <button type="submit" disabled={!LEADS_ENABLED || status === "sending"} className="rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60">{status === "sending" ? "Отправляем…" : "Отправить заявку"}</button>
+              <div className="contact-buttons">
+                <button type="submit" name="delivery" value="email" disabled={!LEADS_ENABLED || status === "sending"} className="contact-button">{status === 'sending' && sendingChannel === 'email' ? 'Отправляем…' : 'Отправить на почту'}</button>
+                <button type="submit" name="delivery" value="telegram" disabled={!LEADS_ENABLED || status === "sending"} className="contact-button">{status === 'sending' && sendingChannel === 'telegram' ? 'Отправляем…' : 'Отправить в Telegram'}</button>
+              </div>
             </fieldset>
             {status === "accepted" && <p role="status" className="text-sm">Заявка принята. Я отвечу по указанному контакту.</p>}
             {status === "invalid" && <p role="alert" className="text-sm">Укажите имя и контакт и отметьте согласие.</p>}
             {status === "error" && <p role="alert" className="text-sm">Не удалось подтвердить приём заявки. Повторите попытку или напишите напрямую.</p>}
-            <p className="text-center text-xs text-muted-foreground">Напрямую: <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> или <a className="underline" href={`https://t.me/${TELEGRAM}`}>@{TELEGRAM}</a></p>
+            <p className="text-center text-xs text-muted-foreground">Прямая почта: <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
           </form>
         </div>
       </section>
       </main>
       <footer className="mx-auto max-w-6xl space-y-3 px-5 py-8 text-center text-xs text-muted-foreground">
         <p>© {new Date().getFullYear()} Наталья Журавлева · Плательщик налога на профессиональный доход (самозанятый, 422-ФЗ)</p>
-        <p>ИНН: {INN} · Email: <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> · Telegram: <a className="underline" href={`https://t.me/${TELEGRAM}`}>@{TELEGRAM}</a></p>
+        <p>ИНН: {INN} · Email: <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> · Telegram-канал: <a className="underline" href={`https://t.me/${TELEGRAM_CHANNEL}`} target="_blank" rel="noopener noreferrer">@{TELEGRAM_CHANNEL}</a></p>
         <p>Информация на сайте не является публичной офертой (ст. 437 ГК РФ).</p>
         <nav className="legal-links" aria-label="Документы">
           {legalDocuments.map(doc => <a key={doc.id} href={`./legal/${doc.id}.html`} target="_blank" rel="noopener">{doc.label}</a>)}
