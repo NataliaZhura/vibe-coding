@@ -12,6 +12,8 @@
   --color-muted-foreground: oklch(48% .03 260);
   --color-card: oklch(99.5% .005 85);
   --color-accent: oklch(78% .15 70);
+  --color-accent-text: #977239;
+  --color-accent-on-dark: #c5a56b;
   --color-accent-foreground: oklch(22% .03 260);
   --color-border: oklch(88% .02 85);
   --color-input: oklch(88% .02 85);
@@ -34,6 +36,8 @@ label:has(input[type=checkbox]) { min-height: 44px; }
 .legal-links { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; }
 .legal-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
 .legal-inline a { text-decoration: underline; text-underline-offset: 3px; }
+.text-accent { color: var(--color-accent-text); }
+.bg-primary .text-accent { color: var(--color-accent-on-dark); }
 @media (min-width: 640px) and (max-width: 1023px) {
   #top > div:last-child { max-width: calc(100% - 40px); align-self: start; }
   #top h1 { font-size: 32px; }
