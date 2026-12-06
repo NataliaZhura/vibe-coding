@@ -197,7 +197,7 @@ export default function App() {
           <ol className="mt-10 grid gap-5 md:grid-cols-4">
             {steps.map((s, i) => (
               <li key={s.t} className="rounded-2xl bg-card p-6">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent font-display text-sm font-bold text-accent-foreground">{i + 1}</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold-soft font-display text-sm font-bold text-accent-foreground">{i + 1}</span>
                 <h3 className="mt-4 font-semibold">{s.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
               </li>
