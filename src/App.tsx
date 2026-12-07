@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { legalDocuments } from './legal';
 import { Modal } from './Modal';
+import { ExperimentHome } from './ExperimentHome';
 
 const EMAIL = "zhurnatalia@mail.ru";
 const TELEGRAM_CHANNEL = "NATALIA19770712";
@@ -13,12 +14,6 @@ const services = [
   { n: "01", t: "Финансы, дашборды и ИИ для бюджетов", d: "Автоматизация управленческой отчетности (ДДС, ОПиУ, Баланс), интерактивные веб-дашборды, финмодели и ИИ-ассистенты для план-факт анализа.", f: "Вместо громоздких ручных таблиц" },
   { n: "02", t: "Telegram-боты и ИИ-агенты", d: "Боты для заявок и ответов по регламентам, ИИ-агенты с интеграцией в Google Таблицы, CRM и базы знаний.", f: "Снимают рутину с сотрудников 24/7" },
   { n: "03", t: "Вайб-кодинг: прототипы, сайты и сервисы", d: "От кликабельного прототипа за 1–2 дня до лендинга, калькулятора стоимости или веб-приложения под ключ.", f: "Быстрый запуск без долгого ТЗ" },
-];
-
-const cases = [
-  { tag: "Дашборд", t: "Управленческая отчетность для торговой компании", before: "ДДС и ОПиУ собирались вручную 3 дня в месяц", after: "Автосборка за 10 минут, план-факт в браузере" },
-  { tag: "Telegram-бот", t: "Бот приема заявок для сервисной компании", before: "Заявки терялись в чатах менеджеров", after: "Все заявки в одной таблице, ответ клиенту за минуту" },
-  { tag: "Финмодель", t: "Инвестиционная модель нового направления", before: "Решение откладывалось из-за спорных цифр", after: "Сценарии и юнит-экономика на одном экране" },
 ];
 
 const prices = [
@@ -45,12 +40,6 @@ const steps = [
   { t: "Запуск", d: "Публикация, передача доступов и короткое обучение" },
 ];
 
-const reviews = [
-  { q: "Наталья сразу поняла, какие цифры нам нужны. Дашборд заменил три таблицы и еженедельные созвоны.", a: "Финансовый директор, дистрибуция" },
-  { q: "Бот для заявок запустили за неделю. Менеджеры наконец перестали терять клиентов.", a: "Владелец сервисной компании" },
-  { q: "Финмодель помогла защитить проект перед инвесторами - всё прозрачно и по сценариям.", a: "Основатель стартапа" },
-];
-
 const faq = [
   { q: "Нужно ли техническое задание?", a: "Нет. Достаточно описать задачу своими словами - структуру и прототип я предложу сама." },
   { q: "Что, если понадобятся правки?", a: "Правки в рамках согласованной задачи включены в стоимость. Новые функции оцениваются отдельно." },
@@ -65,13 +54,7 @@ function Arrow({ down = false, up = false }: { down?: boolean; up?: boolean }) {
 }
 
 export default function App() {
-  const [previewPortrait, setPreviewPortrait] = useState<'second' | 'third'>('second');
-  useEffect(() => {
-    if (!PREVIEW) return;
-    const second = new URLSearchParams(window.location.search).get('portrait') !== 'third';
-    setPreviewPortrait(second ? 'second' : 'third');
-    document.title = `${second ? 'Второе' : 'Третье'} фото - Наталья Журавлева`;
-  }, []);
+  useEffect(() => { if (PREVIEW) document.title = 'Предпросмотр - Журавлева. ИИ'; }, []);
   const [service, setService] = useState("Не уверен(а), нужна консультация");
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
@@ -149,82 +132,12 @@ export default function App() {
     </button>)}
   </div>;
   const panelTitle = typeof panel === 'number' ? services[panel].t : ({
-    about: 'Обо мне', process: 'Как проходит работа', pricing: 'Стоимость и сроки', cases: 'Кейсы и отзывы',
+    about: 'Обо мне', process: 'Как проходит работа', pricing: 'Стоимость и сроки', cases: 'Примеры задач',
     faq: 'Вопросы и ответы', documents: 'Документы и реквизиты',
   }[panel ?? 'about']);
 
   return <div className="site">
-    <a className="skip-link" href="#main">Перейти к содержанию</a>
-    <header className="site-header">
-      <div className="page-wrap header-inner">
-        <a href="#top" className="wordmark" aria-label="Наталья Журавлева - на главную">Журавлева. AI</a>
-        <nav aria-label="Основная навигация">
-          <button type="button" onClick={() => setPanel('about')}>Обо мне</button><a href="#services">Услуги</a><a href="#order">Связаться</a>
-        </nav>
-        <button type="button" className="header-contact" onClick={() => openForm()}>Обсудить задачу<Arrow /></button>
-      </div>
-    </header>
-    <main id="main" tabIndex={-1}>
-      <section id="top" className="main-slide hero-slide" aria-labelledby="hero-title">
-        <div className="page-wrap hero-grid">
-          <div className="hero-copy">
-            <h1 id="hero-title">Наталья<br />Журавлева</h1>
-            <p className="hero-role">Финансист и ИИ-разработчик</p>
-            <p className="hero-description">Создаю сайты, финансовые системы и ИИ-инструменты для бизнеса.</p>
-            <p className="hero-experience"><strong>18+ лет</strong> в экономике, финансах<br className="desktop-break" /> и управлении рисками.</p>
-            <div className="hero-actions">
-              <button type="button" className="button button-dark" onClick={() => openForm()}>Обсудить задачу<Arrow /></button>
-              <button type="button" className="button button-outline" onClick={() => setPanel('about')}>Обо мне<Arrow /></button>
-            </div>
-          </div>
-          <div className="hero-portrait">
-            <img src={`./${PREVIEW && previewPortrait === 'third' ? 'portrait-main.jpg' : 'portrait-second.jpg'}`} alt="Наталья Журавлева" width={previewPortrait === 'second' ? 841 : 850} height={1280} fetchPriority="high" />
-          </div>
-        </div>
-        <a href="#services" className="slide-next page-wrap"><span>Что я предлагаю</span><Arrow down /></a>
-      </section>
-
-      <section id="services" className="main-slide services-slide" aria-labelledby="services-title">
-        <div className="page-wrap services-content">
-          <div className="section-heading"><h2 id="services-title">Решения для<br />вашего бизнеса</h2><p>От финансовой модели<br />до работающего сайта и бота.</p></div>
-          <div className="service-list">
-            {[
-              ['Финансы и дашборды', 'Отчётность, бюджетирование и финансовые модели.', 'от 45 000 ₽'],
-              ['Боты и ИИ-агенты', 'Заявки, ответы клиентам и автоматизация процессов.', 'от 25 000 ₽'],
-              ['Сайты и веб-сервисы', 'Прототипы, лендинги и инструменты под вашу задачу.', 'от 10 000 ₽'],
-            ].map(([title, description, price], index) => <button key={title} type="button" className="service-row"
-              onClick={() => setPanel(index)} aria-label={`Подробнее: ${title}`}>
-              <span className="service-title">{title}</span>
-              <span className="service-description">{description}</span>
-              <span className="service-price">{price}</span><Arrow />
-            </button>)}
-          </div>
-          <div className="service-more">
-            <button type="button" className="text-button" onClick={() => setPanel('pricing')}>Все цены и сроки<Arrow /></button>
-            <button type="button" className="text-button" onClick={() => setPanel('cases')}>Кейсы и отзывы<Arrow /></button>
-            <button type="button" className="text-button" onClick={() => setPanel('process')}>Как проходит работа<Arrow /></button>
-          </div>
-        </div>
-      </section>
-
-      <section id="order" className="main-slide contact-slide" aria-labelledby="contact-title">
-        <div className="page-wrap contact-content">
-          <div className="contact-heading"><h2 id="contact-title">Начнём<br />с вашей задачи.</h2><p>Расскажите, что хотите сделать.<br />Обсудим решение, сроки и стоимость.</p>
-            <button type="button" className="button button-dark" onClick={() => openForm()}>Оставить заявку<Arrow /></button>
-          </div>
-          <div className="contact-aside">
-            <a className="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}<Arrow /></a>
-            <a className="contact-channel" href={`https://t.me/${TELEGRAM_CHANNEL}`} target="_blank" rel="noopener noreferrer">Мой Telegram-канал<Arrow /><span>@{TELEGRAM_CHANNEL}</span></a>
-            <button type="button" className="text-button" onClick={() => setPanel('faq')}>Вопросы и ответы<Arrow /></button>
-          </div>
-        </div>
-        <footer className="page-wrap site-footer">
-          <p>© {new Date().getFullYear()} Наталья Журавлева<br />Самозанятая · ИНН {INN}</p>
-          <button type="button" className="text-button" onClick={() => setPanel('documents')}>Документы и реквизиты<Arrow /></button>
-          <a href="#top" className="text-button">Наверх<Arrow up /></a>
-        </footer>
-      </section>
-    </main>
+    <ExperimentHome onPanel={setPanel} onForm={openForm} />
 
     <Modal open={panel !== null} id="details" title={panelTitle} onClose={() => setPanel(null)}>
       {typeof panel === 'number' && <div className="service-detail">
@@ -239,7 +152,7 @@ export default function App() {
       </section>}
       {panel === 'about' && <div className="about-detail">
         <div className="about-story">
-          <img className="about-portrait" src="./portrait-about.png" alt="Наталья Журавлева" width={851} height={1280} loading="lazy" />
+          <img className="about-portrait" src="./portrait-second.jpg" alt="Наталья Журавлева" width={841} height={1280} loading="lazy" />
           <p>18+ лет в экономике, финансах и управлении рисками.</p>
           <p>С 2011 года руководила функцией рисков группы с лизинговым портфелем свыше 2,5 трлн рублей. Построила систему управления рисками и внутреннего контроля, руководила командой более 15 человек, была членом комитетов по принятию решений по сделкам и по управлению активами и пассивами. Взаимодействовала с советом директоров и комитетами при совете.</p>
           <p>Внедрила управление активами и пассивами на уровне группы. Использовала стресс-тесты для оценки финансовой устойчивости, контролировала ликвидность и ковенанты.</p>
@@ -257,11 +170,6 @@ export default function App() {
         <ol className="steps-list">{steps.map(s => <li key={s.t}><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
         <button type="button" className="button button-dark" onClick={() => openForm()}>Обсудить задачу<Arrow /></button>
       </div>}
-      {panel === 'cases' && <section id="cases">
-        <div className="detail-list">{cases.map(c => <article key={c.t}><p className="detail-copy">{c.tag}</p><h3>{c.t}</h3><p><b>Было:</b> {c.before}</p><p><b>Стало:</b> {c.after}</p></article>)}</div>
-        <h3 className="dialog-subheading">Отзывы</h3>
-        <div className="review-list">{reviews.map(r => <figure key={r.a}><blockquote>«{r.q}»</blockquote><figcaption>{r.a}</figcaption></figure>)}</div>
-      </section>}
       {panel === 'faq' && <section id="faq" className="faq-list">
         {faq.map(f => <details key={f.q}><summary>{f.q}<Arrow down /></summary><p>{f.a}</p></details>)}
       </section>}
@@ -276,7 +184,7 @@ export default function App() {
     </Modal>
 
     <Modal open={formOpen} id="application" title="Обсудить задачу" onClose={() => setFormOpen(false)}>
-      <p className="dialog-intro">Заполните форму и выберите, куда отправить заявку Наталье: на почту или в Telegram.</p>
+      <p className="dialog-intro">Заполните форму и выберите, куда отправить мне заявку: на почту или в Telegram.</p>
       {!LEADS_ENABLED && <p id="form-note" className="form-note">{PREVIEW ? 'Это предпросмотр. Отправка заявок здесь отключена.' : 'Автоматическая отправка временно недоступна. Напишите на почту по ссылке ниже.'}</p>}
       <form className="lead-form" onSubmit={submitLead} aria-busy={status === "sending"} aria-describedby={!LEADS_ENABLED ? 'form-note' : undefined}>
             <fieldset disabled={status === "sending"} className="grid min-w-0 gap-4">

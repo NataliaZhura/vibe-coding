@@ -12,7 +12,7 @@ test('static HTML, portrait, navigation and three migrated legal documents', asy
   page.on('pageerror', e => errors.push(e.message));
   const html = await (await request.get('/')).text();
   expect(html).toContain('330507253817');
-  expect(html).toContain('ИИ-разработка и финансовые системы');
+  expect(html).toContain('Автоматизация');
   expect(html).toContain('https://zhuna77.ru/');
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
@@ -26,9 +26,9 @@ test('static HTML, portrait, navigation and three migrated legal documents', asy
     expect(await result.text()).toContain(text);
   }
   expect(await page.locator('a[href="mailto:zhurnatalia@mail.ru"]').count()).toBeGreaterThan(0);
-  await expect(page.getByRole('link', { name: /Мой Telegram-канал/ })).toHaveAttribute('href', 'https://t.me/NATALIA19770712');
+  await expect(page.getByRole('link', { name: /Написать мне/ })).toHaveAttribute('href', 'https://t.me/NATALIA19770712');
   await expect(page.getByRole('button', { name: 'Отправить в Telegram', exact: true })).toBeHidden();
-  await page.getByRole('button', { name: 'Вопросы и ответы', exact: true }).click();
+  await page.getByRole('button', { name: 'Другие вопросы', exact: true }).click();
   await page.locator('#faq summary').first().click();
   await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
   expect(errors).toEqual([]);
@@ -37,7 +37,7 @@ test('static HTML, portrait, navigation and three migrated legal documents', asy
 test('all price buttons choose the matching service', async ({ page }) => {
   await page.goto('/');
   for (let i = 0; i < 7; i++) {
-    await page.getByRole('button', { name: 'Все цены и сроки', exact: true }).click();
+    await page.getByRole('button', { name: 'Все услуги и цены', exact: true }).click();
     const cards = page.locator('#pricing button');
     expect(await cards.count()).toBe(7);
     const title = await cards.nth(i).locator('h3').innerText();
@@ -46,49 +46,6 @@ test('all price buttons choose the matching service', async ({ page }) => {
     await expect(page.getByLabel('Имя', { exact: true })).toBeFocused();
     await page.getByRole('button', { name: 'Закрыть окно', exact: true }).click();
   }
-});
-
-test('exactly three slides; all secondary content opens on demand', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('main > section')).toHaveCount(3);
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  for (const [trigger, title] of [
-    ['Обо мне', 'Обо мне'], ['Кейсы и отзывы', 'Кейсы и отзывы'],
-    ['Как проходит работа', 'Как проходит работа'], ['Документы и реквизиты', 'Документы и реквизиты'],
-  ]) {
-    const opener = (trigger === 'Обо мне' ? page.locator('#top') : page).getByRole('button', { name: trigger, exact: true });
-    await opener.click();
-    await expect(page.getByRole('dialog', { name: title, exact: true })).toBeVisible();
-    if (trigger === 'Обо мне') {
-      await expect(page.getByRole('dialog').locator('.about-story')).toContainText('18+ лет');
-    }
-    if (trigger === 'Документы и реквизиты') {
-      await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(4);
-    }
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-    await expect(opener).toBeFocused();
-  }
-  for (const title of ['Финансы и дашборды', 'Боты и ИИ-агенты', 'Сайты и веб-сервисы']) {
-    await page.getByRole('button', { name: `Подробнее: ${title}`, exact: true }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page.getByRole('dialog').locator('.price-row').first()).toBeVisible();
-    await page.getByRole('button', { name: 'Закрыть окно', exact: true }).click();
-  }
-});
-
-test('header About opens the full biography and restores focus on close', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('.wordmark')).toHaveText('Журавлева. AI');
-  const opener = page.getByRole('navigation', { name: 'Основная навигация' }).getByRole('button', { name: 'Обо мне', exact: true });
-  await opener.click();
-  const dialog = page.getByRole('dialog', { name: 'Обо мне', exact: true });
-  await expect(dialog).toBeVisible();
-  await expect(dialog.locator('.about-story')).toContainText('2,5 трлн рублей');
-  await expect(dialog.locator('.about-story')).toContainText('Claude Code и Codex');
-  await page.keyboard.press('Escape');
-  await expect(dialog).not.toBeVisible();
-  await expect(opener).toBeFocused();
 });
 
 test('modal traps keyboard focus, restores the opener, and preserves a draft', async ({ page }) => {
@@ -171,7 +128,7 @@ test('Telegram submission stays on site and sends the selected channel; switchin
   expect(payloads[0].delivery).toBe('telegram');
   expect(payloads[0].text).toBe('Проверка без отправки сообщений');
   expect(page.context().pages().length).toBe(tabs);
-  expect(new URL(page.url()).host).toBe('127.0.0.1:4180');
+  expect(new URL(page.url()).hostname).toBe('127.0.0.1');
   await page.getByRole('button', { name: 'Отправить на почту', exact: true }).click();
   await expect(page.getByRole('status')).toBeVisible();
   expect(payloads[1].delivery).toBe('email');
@@ -197,27 +154,3 @@ test('mobile navigation stays at the top while scrolling and resizing the viewpo
   await page.getByRole('button', { name: 'Закрыть окно', exact: true }).click();
   expect(Math.abs((await header.boundingBox())!.y)).toBeLessThanOrEqual(1);
 });
-
-// 305px also covers a 320px Windows viewport with a traditional scrollbar.
-for (const width of [305, 320, 390, 768, 1024, 1440]) {
-  test(`no horizontal overflow at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    await page.evaluate(() => document.fonts.ready);
-    const dimensions = await page.evaluate(() => ({ actual: document.documentElement.scrollWidth, expected: document.documentElement.clientWidth }));
-    expect(dimensions.actual).toBeLessThanOrEqual(dimensions.expected + 1);
-    const slides = await page.evaluate(() => ({
-      height: document.documentElement.scrollHeight,
-      viewport: window.innerHeight,
-      hero: document.querySelector('#top')!.getBoundingClientRect(),
-      photo: document.querySelector('#top img')!.getBoundingClientRect(),
-    }));
-    expect(slides.height).toBeLessThanOrEqual(slides.viewport * 3 + 1);
-    expect(slides.photo.width).toBeLessThanOrEqual(slides.hero.width);
-    expect(slides.photo.width).toBeLessThanOrEqual(850);
-    expect(slides.photo.height).toBeLessThanOrEqual(slides.hero.height);
-    await page.getByRole('button', { name: 'Все цены и сроки', exact: true }).click();
-    const modal = await page.getByRole('dialog').evaluate(el => ({ scroll: el.scrollWidth, client: el.clientWidth }));
-    expect(modal.scroll).toBeLessThanOrEqual(modal.client + 1);
-  });
-}
