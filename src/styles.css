@@ -125,7 +125,9 @@ button:hover > .arrow:not(.arrow-down):not(.arrow-up), a:hover > .arrow:not(.arr
 .detail-list article { padding: 20px 0; border-bottom: 1px solid #ccc; }
 .detail-list h3 { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
 .detail-list h4 { font-size: 16px; font-weight: 500; margin-bottom: 10px; }
-.about-story { display: grid; gap: 20px; max-width: 65ch; font-size: 15px; line-height: 1.85; }
+.about-story { display: flow-root; max-width: 65ch; font-size: 15px; line-height: 1.85; }
+.about-story p + p { margin-top: 20px; }
+.about-portrait { float: right; width: 220px; max-width: 40%; height: auto; margin: 0 0 20px 28px; display: block; }
 .about-cta { margin-top: 28px; }
 .detail-list p + p { margin-top: 8px; }
 .dialog-subheading { font-family: var(--font-display); font-size: 24px; font-weight: 400; margin: 32px 0 16px; }
@@ -213,6 +215,7 @@ label:has(input[type=checkbox]) { min-height: 44px; }
   .dialog-header { padding: 16px; gap: 12px; }
   .dialog-header h2 { font-size: 23px; }
   .dialog-content { padding: 20px 16px; }
+  .about-portrait { float: none; width: 180px; max-width: 100%; margin: 0 auto 24px; }
   .dialog-intro { font-size: 13px; }
   .price-row { grid-template-columns: 1fr; gap: 10px; }
   .price-meta { align-items: flex-start; }
