@@ -11,7 +11,7 @@ export default defineConfig({
     reducedMotion: 'reduce',
   },
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4180 --strictPort',
+    command: 'npm run build && npm run preview -- --port 4180 --strictPort --bypass-lock',
     env: { VITE_LEADS_ENABLED: 'true', VITE_PREVIEW: 'false' },
     url: 'http://127.0.0.1:4180',
     reuseExistingServer: false,

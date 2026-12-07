@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 async function fillLead(page: Page) {
+  await page.locator('#top').getByRole('button', { name: 'Обсудить задачу', exact: true }).click();
   await page.getByLabel('Имя', { exact: true }).fill('Тестовая заявка');
   await page.getByLabel('Почта, телефон или Telegram').fill('test@example.com');
   await page.getByLabel('Задача', { exact: true }).fill('Проверка без отправки сообщений');
@@ -25,8 +26,9 @@ test('static HTML, portrait, navigation and three migrated legal documents', asy
     expect(await result.text()).toContain(text);
   }
   expect(await page.locator('a[href="mailto:zhurnatalia@mail.ru"]').count()).toBeGreaterThan(0);
-  await expect(page.getByRole('link', { name: '@NATALIA19770712', exact: true })).toHaveAttribute('href', 'https://t.me/NATALIA19770712');
-  await expect(page.getByRole('button', { name: 'Отправить в Telegram', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Мой Telegram-канал/ })).toHaveAttribute('href', 'https://t.me/NATALIA19770712');
+  await expect(page.getByRole('button', { name: 'Отправить в Telegram', exact: true })).toBeHidden();
+  await page.getByRole('button', { name: 'Вопросы и ответы', exact: true }).click();
   await page.locator('#faq summary').first().click();
   await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
   expect(errors).toEqual([]);
@@ -34,14 +36,58 @@ test('static HTML, portrait, navigation and three migrated legal documents', asy
 
 test('all price buttons choose the matching service', async ({ page }) => {
   await page.goto('/');
-  const cards = page.locator('#pricing button');
-  expect(await cards.count()).toBe(7);
   for (let i = 0; i < 7; i++) {
+    await page.getByRole('button', { name: 'Все цены и сроки', exact: true }).click();
+    const cards = page.locator('#pricing button');
+    expect(await cards.count()).toBe(7);
     const title = await cards.nth(i).locator('h3').innerText();
     await cards.nth(i).click();
     await expect(page.getByRole('combobox')).toHaveValue(title);
     await expect(page.getByLabel('Имя', { exact: true })).toBeFocused();
+    await page.getByRole('button', { name: 'Закрыть окно', exact: true }).click();
   }
+});
+
+test('exactly three slides; all secondary content opens on demand', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('main > section')).toHaveCount(3);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  for (const [trigger, title] of [
+    ['Об опыте и подходе', 'Опыт и подход'], ['Кейсы и отзывы', 'Кейсы и отзывы'],
+    ['Как проходит работа', 'Опыт и подход'], ['Документы и реквизиты', 'Документы и реквизиты'],
+  ]) {
+    await page.getByRole('button', { name: trigger, exact: true }).click();
+    await expect(page.getByRole('dialog', { name: title, exact: true })).toBeVisible();
+    if (trigger === 'Документы и реквизиты') {
+      await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(4);
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: trigger, exact: true })).toBeFocused();
+  }
+  for (const title of ['Финансы и дашборды', 'Боты и ИИ-агенты', 'Сайты и веб-сервисы']) {
+    await page.getByRole('button', { name: `Подробнее: ${title}`, exact: true }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.getByRole('dialog').locator('.price-row').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Закрыть окно', exact: true }).click();
+  }
+});
+
+test('modal traps keyboard focus, restores the opener, and preserves a draft', async ({ page }) => {
+  await page.goto('/');
+  await fillLead(page);
+  const dialog = page.getByRole('dialog');
+  for (let i = 0; i < 13; i++) {
+    await page.keyboard.press('Tab');
+    expect(await dialog.evaluate(el => el.contains(document.activeElement))).toBe(true);
+  }
+  expect(await page.evaluate(() => document.body.style.overflow)).toBe('hidden');
+  await page.keyboard.press('Escape');
+  expect(await page.evaluate(() => document.body.style.overflow)).not.toBe('hidden');
+  await expect(page.locator('#top').getByRole('button', { name: 'Обсудить задачу', exact: true })).toBeFocused();
+  await page.locator('#top').getByRole('button', { name: 'Обсудить задачу', exact: true }).click();
+  await expect(page.getByLabel('Имя', { exact: true })).toHaveValue('Тестовая заявка');
+  await expect(page.getByLabel('Задача', { exact: true })).toHaveValue('Проверка без отправки сообщений');
 });
 
 test('consent is required; a failure preserves input and retry ID; success clears fields', async ({ page }) => {
@@ -122,5 +168,18 @@ for (const width of [305, 320, 390, 768, 1024, 1440]) {
     await page.evaluate(() => document.fonts.ready);
     const dimensions = await page.evaluate(() => ({ actual: document.documentElement.scrollWidth, expected: document.documentElement.clientWidth }));
     expect(dimensions.actual).toBeLessThanOrEqual(dimensions.expected + 1);
+    const slides = await page.evaluate(() => ({
+      height: document.documentElement.scrollHeight,
+      viewport: window.innerHeight,
+      hero: document.querySelector('#top')!.getBoundingClientRect(),
+      photo: document.querySelector('#top img')!.getBoundingClientRect(),
+    }));
+    expect(slides.height).toBeLessThanOrEqual(slides.viewport * 3 + 1);
+    expect(slides.photo.width).toBeLessThanOrEqual(slides.hero.width);
+    expect(slides.photo.width).toBeLessThanOrEqual(850);
+    expect(slides.photo.height).toBeLessThanOrEqual(slides.hero.height);
+    await page.getByRole('button', { name: 'Все цены и сроки', exact: true }).click();
+    const modal = await page.getByRole('dialog').evaluate(el => ({ scroll: el.scrollWidth, client: el.clientWidth }));
+    expect(modal.scroll).toBeLessThanOrEqual(modal.client + 1);
   });
 }
