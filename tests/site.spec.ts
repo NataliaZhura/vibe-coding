@@ -53,11 +53,14 @@ test('exactly three slides; all secondary content opens on demand', async ({ pag
   await expect(page.locator('main > section')).toHaveCount(3);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   for (const [trigger, title] of [
-    ['Об опыте и подходе', 'Опыт и подход'], ['Кейсы и отзывы', 'Кейсы и отзывы'],
-    ['Как проходит работа', 'Опыт и подход'], ['Документы и реквизиты', 'Документы и реквизиты'],
+    ['Обо мне', 'Обо мне'], ['Кейсы и отзывы', 'Кейсы и отзывы'],
+    ['Как проходит работа', 'Как проходит работа'], ['Документы и реквизиты', 'Документы и реквизиты'],
   ]) {
     await page.getByRole('button', { name: trigger, exact: true }).click();
     await expect(page.getByRole('dialog', { name: title, exact: true })).toBeVisible();
+    if (trigger === 'Обо мне') {
+      await expect(page.getByRole('dialog').locator('.about-story')).toContainText('Более 18 лет');
+    }
     if (trigger === 'Документы и реквизиты') {
       await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(4);
     }

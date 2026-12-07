@@ -84,7 +84,7 @@ export default function App() {
   const lastRequest = useRef<{ payload: string; id: string } | null>(null);
 
 
-  const [panel, setPanel] = useState<'about' | 'pricing' | 'cases' | 'faq' | 'documents' | number | null>(null);
+  const [panel, setPanel] = useState<'about' | 'process' | 'pricing' | 'cases' | 'faq' | 'documents' | number | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const openForm = (chosenService?: string) => {
     if (chosenService) setService(chosenService);
@@ -149,7 +149,7 @@ export default function App() {
     </button>)}
   </div>;
   const panelTitle = typeof panel === 'number' ? services[panel].t : ({
-    about: 'Опыт и подход', pricing: 'Стоимость и сроки', cases: 'Кейсы и отзывы',
+    about: 'Обо мне', process: 'Как проходит работа', pricing: 'Стоимость и сроки', cases: 'Кейсы и отзывы',
     faq: 'Вопросы и ответы', documents: 'Документы и реквизиты',
   }[panel ?? 'about']);
 
@@ -174,7 +174,7 @@ export default function App() {
             <p className="hero-experience"><strong>18+ лет</strong> в экономике, финансах<br className="desktop-break" /> и управлении рисками.</p>
             <div className="hero-actions">
               <button type="button" className="button button-dark" onClick={() => openForm()}>Обсудить задачу<Arrow /></button>
-              <button type="button" className="text-button" onClick={() => setPanel('about')}>Об опыте и подходе<Arrow /></button>
+              <button type="button" className="button button-outline" onClick={() => setPanel('about')}>Обо мне<Arrow /></button>
             </div>
           </div>
           <div className="hero-portrait">
@@ -202,7 +202,7 @@ export default function App() {
           <div className="service-more">
             <button type="button" className="text-button" onClick={() => setPanel('pricing')}>Все цены и сроки<Arrow /></button>
             <button type="button" className="text-button" onClick={() => setPanel('cases')}>Кейсы и отзывы<Arrow /></button>
-            <button type="button" className="text-button" onClick={() => setPanel('about')}>Как проходит работа<Arrow /></button>
+            <button type="button" className="text-button" onClick={() => setPanel('process')}>Как проходит работа<Arrow /></button>
           </div>
         </div>
       </section>
@@ -238,10 +238,20 @@ export default function App() {
         <p className="detail-copy">Работа по договору. После оплаты - официальный чек из «Мой налог». Без НДС.</p>
       </section>}
       {panel === 'about' && <div className="about-detail">
-        <p className="dialog-intro">Наталья Журавлева. Финансист и ИИ-разработчик.</p>
-        <div className="detail-list">{reasons.map(r => <article key={r.t}><h3>{r.t}</h3><p>{r.d}</p></article>)}</div>
-        <h3 className="dialog-subheading">Как проходит работа</h3>
-        <ol className="steps-list">{steps.map(s => <li key={s.t}><h4>{s.t}</h4><p>{s.d}</p></li>)}</ol>
+        <div className="about-story">
+          <p>Меня зовут Наталья Журавлева. Более 18 лет я работаю в экономике, финансах и управлении рисками. Сегодня соединяю этот опыт с разработкой сайтов, финансовых систем и инструментов на основе искусственного интеллекта.</p>
+          <p>В работе с цифрами мне важно понимать, что за ними стоит: как устроен бизнес, откуда берутся доходы и расходы, где возникают риски и какие данные нужны для принятия решений. С этим же подходом я берусь за разработку.</p>
+          <p>Создаю финансовые модели и дашборды, помогаю автоматизировать управленческую отчётность и бюджеты. Разрабатываю сайты, Telegram-ботов и ИИ-агентов для заявок, работы с документами и других повседневных задач бизнеса.</p>
+          <p>Начинаю с разговора о вашей задаче. Что сейчас занимает много времени? Какие данные приходится собирать вручную? Что должно измениться после запуска? Затем предлагаю решение и показываю прототип, чтобы мы могли обсудить его на конкретном примере.</p>
+          <p>Мне важно, чтобы результат был понятен человеку, который будет им пользоваться. Поэтому в конце проекта передаю код, доступы и инструкции. Со мной можно начать с идеи или описания проблемы своими словами.</p>
+        </div>
+        <h3 className="dialog-subheading">Что важно в работе со мной</h3>
+        <div className="detail-list">{reasons.slice(1).map(r => <article key={r.t}><h4>{r.t}</h4><p>{r.d}</p></article>)}</div>
+        <button type="button" className="button button-dark about-cta" onClick={() => openForm()}>Обсудить задачу<Arrow /></button>
+      </div>}
+      {panel === 'process' && <div className="process-detail">
+        <p className="dialog-intro">Сначала разбираем задачу и согласовываем результат, затем переходим к прототипу и запуску.</p>
+        <ol className="steps-list">{steps.map(s => <li key={s.t}><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
         <button type="button" className="button button-dark" onClick={() => openForm()}>Обсудить задачу<Arrow /></button>
       </div>}
       {panel === 'cases' && <section id="cases">
