@@ -178,7 +178,7 @@ export default function App() {
             </div>
           </div>
           <div className="hero-portrait">
-            <img src={`${import.meta.env.BASE_URL}${PREVIEW && previewPortrait === 'third' ? 'portrait-main.jpg' : 'portrait-second.jpg'}`} alt="Наталья Журавлева" width={previewPortrait === 'second' ? 841 : 850} height={1280} fetchPriority="high" />
+            <img src={`./${PREVIEW && previewPortrait === 'third' ? 'portrait-main.jpg' : 'portrait-second.jpg'}`} alt="Наталья Журавлева" width={previewPortrait === 'second' ? 841 : 850} height={1280} fetchPriority="high" />
           </div>
         </div>
         <a href="#services" className="slide-next page-wrap"><span>Что я предлагаю</span><Arrow down /></a>
