@@ -178,6 +178,26 @@ test('Telegram submission stays on site and sends the selected channel; switchin
   expect(payloads[0].id).not.toBe(payloads[1].id);
 });
 
+test('mobile navigation stays at the top while scrolling and resizing the viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const header = page.locator('.site-header');
+  for (const height of [844, 700, 844]) {
+    await page.setViewportSize({ width: 390, height });
+    for (const offset of [0, 450, 1000, 1600]) {
+      await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), offset);
+      const bounds = await header.boundingBox();
+      expect(bounds).not.toBeNull();
+      expect(Math.abs(bounds!.y)).toBeLessThanOrEqual(1);
+      await expect(header.getByRole('button', { name: 'Обо мне', exact: true })).toBeInViewport();
+    }
+  }
+  await header.getByRole('button', { name: 'Обо мне', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Обо мне', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Закрыть окно', exact: true }).click();
+  expect(Math.abs((await header.boundingBox())!.y)).toBeLessThanOrEqual(1);
+});
+
 // 305px also covers a 320px Windows viewport with a traditional scrollbar.
 for (const width of [305, 320, 390, 768, 1024, 1440]) {
   test(`no horizontal overflow at ${width}px`, async ({ page }) => {
