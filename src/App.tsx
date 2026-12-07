@@ -157,9 +157,9 @@ export default function App() {
     <a className="skip-link" href="#main">Перейти к содержанию</a>
     <header className="site-header">
       <div className="page-wrap header-inner">
-        <a href="#top" className="wordmark" aria-label="Наталья Журавлева - на главную">Н. ЖУРАВЛЕВА</a>
+        <a href="#top" className="wordmark" aria-label="Наталья Журавлева - на главную">Журавлева. AI</a>
         <nav aria-label="Основная навигация">
-          <a href="#top">Обо мне</a><a href="#services">Услуги</a><a href="#order">Связаться</a>
+          <button type="button" onClick={() => setPanel('about')}>Обо мне</button><a href="#services">Услуги</a><a href="#order">Связаться</a>
         </nav>
         <button type="button" className="header-contact" onClick={() => openForm()}>Обсудить задачу<Arrow /></button>
       </div>

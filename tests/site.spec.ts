@@ -56,7 +56,8 @@ test('exactly three slides; all secondary content opens on demand', async ({ pag
     ['Обо мне', 'Обо мне'], ['Кейсы и отзывы', 'Кейсы и отзывы'],
     ['Как проходит работа', 'Как проходит работа'], ['Документы и реквизиты', 'Документы и реквизиты'],
   ]) {
-    await page.getByRole('button', { name: trigger, exact: true }).click();
+    const opener = (trigger === 'Обо мне' ? page.locator('#top') : page).getByRole('button', { name: trigger, exact: true });
+    await opener.click();
     await expect(page.getByRole('dialog', { name: title, exact: true })).toBeVisible();
     if (trigger === 'Обо мне') {
       await expect(page.getByRole('dialog').locator('.about-story')).toContainText('18+ лет');
@@ -66,7 +67,7 @@ test('exactly three slides; all secondary content opens on demand', async ({ pag
     }
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: trigger, exact: true })).toBeFocused();
+    await expect(opener).toBeFocused();
   }
   for (const title of ['Финансы и дашборды', 'Боты и ИИ-агенты', 'Сайты и веб-сервисы']) {
     await page.getByRole('button', { name: `Подробнее: ${title}`, exact: true }).click();
@@ -74,6 +75,20 @@ test('exactly three slides; all secondary content opens on demand', async ({ pag
     await expect(page.getByRole('dialog').locator('.price-row').first()).toBeVisible();
     await page.getByRole('button', { name: 'Закрыть окно', exact: true }).click();
   }
+});
+
+test('header About opens the full biography and restores focus on close', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.wordmark')).toHaveText('Журавлева. AI');
+  const opener = page.getByRole('navigation', { name: 'Основная навигация' }).getByRole('button', { name: 'Обо мне', exact: true });
+  await opener.click();
+  const dialog = page.getByRole('dialog', { name: 'Обо мне', exact: true });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.about-story')).toContainText('2,5 трлн рублей');
+  await expect(dialog.locator('.about-story')).toContainText('Claude Code и Codex');
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(opener).toBeFocused();
 });
 
 test('modal traps keyboard focus, restores the opener, and preserves a draft', async ({ page }) => {
