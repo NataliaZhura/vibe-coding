@@ -65,10 +65,10 @@ function Arrow({ down = false, up = false }: { down?: boolean; up?: boolean }) {
 }
 
 export default function App() {
-  const [previewPortrait, setPreviewPortrait] = useState<'second' | 'third'>('third');
+  const [previewPortrait, setPreviewPortrait] = useState<'second' | 'third'>('second');
   useEffect(() => {
     if (!PREVIEW) return;
-    const second = new URLSearchParams(window.location.search).get('portrait') === 'second';
+    const second = new URLSearchParams(window.location.search).get('portrait') !== 'third';
     setPreviewPortrait(second ? 'second' : 'third');
     document.title = `${second ? 'Второе' : 'Третье'} фото - Наталья Журавлева`;
   }, []);
@@ -178,7 +178,7 @@ export default function App() {
             </div>
           </div>
           <div className="hero-portrait">
-            <img src={`${import.meta.env.BASE_URL}${PREVIEW && previewPortrait === 'second' ? 'portrait-second.jpg' : 'portrait-main.jpg'}`} alt="Наталья Журавлева" width={previewPortrait === 'second' ? 841 : 850} height={1280} fetchPriority="high" />
+            <img src={`${import.meta.env.BASE_URL}${PREVIEW && previewPortrait === 'third' ? 'portrait-main.jpg' : 'portrait-second.jpg'}`} alt="Наталья Журавлева" width={previewPortrait === 'second' ? 841 : 850} height={1280} fetchPriority="high" />
           </div>
         </div>
         <a href="#services" className="slide-next page-wrap"><span>Что я предлагаю</span><Arrow down /></a>
@@ -210,7 +210,7 @@ export default function App() {
       <section id="order" className="main-slide contact-slide" aria-labelledby="contact-title">
         <div className="page-wrap contact-content">
           <div className="contact-heading"><h2 id="contact-title">Начнём<br />с вашей задачи.</h2><p>Расскажите, что хотите сделать.<br />Обсудим решение, сроки и стоимость.</p>
-            <button type="button" className="button button-light" onClick={() => openForm()}>Оставить заявку<Arrow /></button>
+            <button type="button" className="button button-dark" onClick={() => openForm()}>Оставить заявку<Arrow /></button>
           </div>
           <div className="contact-aside">
             <a className="contact-email" href={`mailto:${EMAIL}`}>{EMAIL}<Arrow /></a>
