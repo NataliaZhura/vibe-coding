@@ -1,0 +1,24 @@
+import { test, expect } from '@playwright/test';
+
+test('keeps the approved identity and photographs and explains both offers', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.wordmark')).toHaveText('Журавлева. AI');
+  await expect(page.locator('h1')).toHaveText('НатальяЖуравлева');
+  await expect(page.locator('#top img')).toHaveAttribute('src', './portrait-second.jpg');
+  await expect(page.locator('.hero-description')).toContainText('ДДС, ОПиУ, бюджеты и дашборды');
+  await expect(page.locator('.audience-offers article')).toHaveCount(2);
+  await expect(page.locator('.example-grid article')).toHaveCount(3);
+  await expect(page.locator('.examples-note')).toContainText('не клиентские кейсы');
+  await expect(page.locator('.visible-process li')).toHaveCount(3);
+  await expect(page.locator('body')).not.toContainText('ИИ');
+  for (const [label, service] of [['Обсудить отчётность', 'AI для управленческой отчетности и бюджетов'], ['Обсудить автоматизацию', 'Финмодели и интерактивные дашборды']]) {
+    await page.getByRole('button', { name: label, exact: true }).click();
+    await expect(page.getByRole('combobox')).toHaveValue(service);
+    await expect(page.getByRole('dialog')).toContainText('отправить мне заявку');
+    await page.keyboard.press('Escape');
+  }
+  await page.getByRole('navigation').getByRole('button', { name: 'Обо мне', exact: true }).click();
+  await expect(page.locator('.about-portrait')).toHaveAttribute('src', './portrait-about.png');
+  await page.locator('.about-portrait').evaluate((el: HTMLImageElement) => el.decode());
+  await expect(page.getByRole('dialog')).not.toContainText('ИИ');
+});

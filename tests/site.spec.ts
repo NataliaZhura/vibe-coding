@@ -12,7 +12,7 @@ test('static HTML, portrait, navigation and three migrated legal documents', asy
   page.on('pageerror', e => errors.push(e.message));
   const html = await (await request.get('/')).text();
   expect(html).toContain('330507253817');
-  expect(html).toContain('ИИ-разработка и финансовые системы');
+  expect(html).toContain('AI-разработка и финансовые системы');
   expect(html).toContain('https://zhuna77.ru/');
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
@@ -26,7 +26,7 @@ test('static HTML, portrait, navigation and three migrated legal documents', asy
     expect(await result.text()).toContain(text);
   }
   expect(await page.locator('a[href="mailto:zhurnatalia@mail.ru"]').count()).toBeGreaterThan(0);
-  await expect(page.getByRole('link', { name: /Мой Telegram-канал/ })).toHaveAttribute('href', 'https://t.me/NATALIA19770712');
+  await expect(page.getByRole('link', { name: /Написать мне в Telegram/ })).toHaveAttribute('href', 'https://t.me/NATALIA19770712');
   await expect(page.getByRole('button', { name: 'Отправить в Telegram', exact: true })).toBeHidden();
   await page.getByRole('button', { name: 'Вопросы и ответы', exact: true }).click();
   await page.locator('#faq summary').first().click();
@@ -48,12 +48,12 @@ test('all price buttons choose the matching service', async ({ page }) => {
   }
 });
 
-test('exactly three slides; all secondary content opens on demand', async ({ page }) => {
+test('three main sections; biography, process and documents open on demand', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main > section')).toHaveCount(3);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   for (const [trigger, title] of [
-    ['Обо мне', 'Обо мне'], ['Кейсы и отзывы', 'Кейсы и отзывы'],
+    ['Обо мне', 'Обо мне'],
     ['Как проходит работа', 'Как проходит работа'], ['Документы и реквизиты', 'Документы и реквизиты'],
   ]) {
     const opener = (trigger === 'Обо мне' ? page.locator('#top') : page).getByRole('button', { name: trigger, exact: true });
@@ -69,7 +69,7 @@ test('exactly three slides; all secondary content opens on demand', async ({ pag
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(opener).toBeFocused();
   }
-  for (const title of ['Финансы и дашборды', 'Боты и ИИ-агенты', 'Сайты и веб-сервисы']) {
+  for (const title of ['Финансы и дашборды', 'Боты и AI-агенты', 'Сайты и веб-сервисы']) {
     await page.getByRole('button', { name: `Подробнее: ${title}`, exact: true }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await expect(page.getByRole('dialog').locator('.price-row').first()).toBeVisible();
@@ -171,7 +171,7 @@ test('Telegram submission stays on site and sends the selected channel; switchin
   expect(payloads[0].delivery).toBe('telegram');
   expect(payloads[0].text).toBe('Проверка без отправки сообщений');
   expect(page.context().pages().length).toBe(tabs);
-  expect(new URL(page.url()).host).toBe('127.0.0.1:4180');
+  expect(new URL(page.url()).hostname).toBe('127.0.0.1');
   await page.getByRole('button', { name: 'Отправить на почту', exact: true }).click();
   await expect(page.getByRole('status')).toBeVisible();
   expect(payloads[1].delivery).toBe('email');
@@ -212,7 +212,7 @@ for (const width of [305, 320, 390, 768, 1024, 1440]) {
       hero: document.querySelector('#top')!.getBoundingClientRect(),
       photo: document.querySelector('#top img')!.getBoundingClientRect(),
     }));
-    expect(slides.height).toBeLessThanOrEqual(slides.viewport * 3 + 1);
+    // Three content sections; visible examples can make the page taller than three viewports.
     expect(slides.photo.width).toBeLessThanOrEqual(slides.hero.width);
     expect(slides.photo.width).toBeLessThanOrEqual(850);
     expect(slides.photo.height).toBeLessThanOrEqual(slides.hero.height);

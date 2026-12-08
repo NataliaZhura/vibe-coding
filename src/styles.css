@@ -4,14 +4,15 @@
 @import "@fontsource-variable/montserrat/wght.css";
 @source "./App.tsx";
 @source "./Modal.tsx";
+@source "./OfferSummary.tsx";
 
 @theme {
   --color-background: #fafafa;
   --color-foreground: #514b4f;
-  --color-primary: #514b4f;
-  --color-primary-hover: #443e42;
-  --color-burgundy-soft: #eeeced;
-  --color-burgundy-border: #938c90;
+  --color-primary: #6b5954;
+  --color-primary-hover: #594944;
+  --color-burgundy-soft: #f1ece9;
+  --color-burgundy-border: #a0918c;
   --color-primary-foreground: #fafafa;
   --color-secondary: #f0f0f0;
   --color-muted-foreground: #514b4f;
@@ -91,7 +92,7 @@ button:hover > .arrow:not(.arrow-down):not(.arrow-up), a:hover > .arrow:not(.arr
 .service-price { font-size: 14px; text-align: right; white-space: nowrap; }
 .service-more { display: flex; gap: 14px; flex-wrap: wrap; }
 .service-more .text-button { min-height: 52px; padding: 14px 20px; border: 1px solid var(--color-burgundy-border); background: var(--color-burgundy-soft); color: var(--color-primary-hover); font-weight: 500; gap: 28px; transition: background .2s, border-color .2s, transform .2s; }
-.service-more .text-button:hover { background: #e2dfe1; border-color: var(--color-primary); text-decoration: none; }
+.service-more .text-button:hover { background: #e9e0db; border-color: var(--color-primary); text-decoration: none; }
 .service-more .text-button:active { transform: translateY(1px); }
 .contact-slide { min-height: auto; background: #fafafa; color: var(--color-foreground); padding-top: 56px; justify-content: flex-start; border-top: 1px solid #e5e5e5; }
 .contact-content { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 70px; flex: 0; padding-bottom: 56px; }
@@ -181,7 +182,7 @@ label:has(input[type=checkbox]) { min-height: 44px; }
   .hero-slide::after { background: linear-gradient(0deg, #fafafa 12%, rgb(250 250 250 / .98) 32%, rgb(250 250 250 / .84) 45%, transparent 68%); }
   .hero-copy { isolation: isolate; animation: none; background: #fafafa; }
   .hero-copy::before { content: ''; position: absolute; inset: -32px -20px 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, transparent, #fafafa 32px); }
-  .hero-copy h1 { font-size: clamp(32px,9vw,44px); color: var(--color-primary-hover); }
+  .hero-copy h1 { font-size: clamp(32px,9vw,44px); color: #443e42; }
   .hero-role { font-size: 13px; margin-top: 12px; }
   .hero-description { font-size: 16px; margin-top: 20px; max-width: 340px; line-height: 1.6; }
   .hero-experience { font-size: 12px; margin-top: 14px; line-height: 1.6; }
@@ -226,4 +227,58 @@ label:has(input[type=checkbox]) { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Third preview: the approved light layout with softly warmed controls. */
+.hero-role, .hero-experience strong { color: var(--color-foreground); }
+.hero-description { max-width: 440px; font-size: 17px; line-height: 1.65; }
+.hero-proof { margin-top: 12px; font-size: 12px; line-height: 1.75; }
+.hero-copy { animation: none; }
+.hero-experience { margin-top: 16px; }
+.hero-actions { margin-top: 24px; }
+.audience-offers { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.audience-offers h3 { font-family: var(--font-display); font-size: 25px; font-weight: 400; margin-bottom: 14px; }
+.audience-offers p { font-size: 14px; line-height: 1.75; max-width: 48ch; }
+.audience-offers .offer-tools { font-size: 12px; margin-top: 14px; }
+.audience-offers .text-button { margin-top: 8px; color: var(--color-primary-hover); }
+.visible-examples > h3, .visible-process h3 { font-family: var(--font-display); font-size: 28px; font-weight: 400; }
+.examples-note { font-size: 12px; line-height: 1.7; margin: 10px 0 24px; }
+.example-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; }
+.example-grid h4 { font-size: 17px; font-weight: 500; margin: 0 0 10px; }
+.example-grid article > p { font-size: 13px; line-height: 1.7; min-height: 44px; }
+.example-grid dl { padding: 16px 0 0; margin: 16px 0 0; border-top: 1px solid #cfc5c0; font-size: 11px; font-variant-numeric: tabular-nums; }
+.example-grid dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; }
+.example-grid dd { margin: 0; white-space: nowrap; }
+.example-grid dl div:last-child { font-weight: 600; border-top: 1px solid #e5dfdc; }
+.visible-process { padding-top: 28px; border-top: 1px solid #d4d4d4; }
+.visible-process ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; padding-left: 22px; margin: 22px 0 0; }
+.visible-process strong { font-weight: 550; font-size: 14px; }
+.visible-process span { display: block; font-size: 13px; line-height: 1.7; margin-top: 10px; }
+.service-price { display: block; }
+.contact-channel { color: var(--color-primary-hover); }
+.contact-channel:hover { text-decoration: underline; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .service-row { grid-template-columns: 1fr 1fr auto 20px; }
+  .service-price { font-size: 12px; }
+  .example-grid { gap: 20px; }
+  .example-grid dl div { flex-wrap: wrap; gap: 4px; }
+}
+@media (max-width: 639px) {
+  .hero-slide { padding-top: 330px; }
+  .hero-description { font-size: 15px; max-width: 36ch; margin-top: 18px; }
+  .hero-proof { font-size: 11px; margin-top: 10px; }
+  .hero-portrait { height: 600px; }
+  .hero-portrait img { height: 560px; object-position: 60% 30%; }
+  .audience-offers { grid-template-columns: 1fr; gap: 24px; }
+  .audience-offers article + article { padding-top: 24px; border-top: 1px solid #ddd; }
+  .audience-offers h3 { font-size: 23px; }
+  .audience-offers p { font-size: 13px; }
+  .example-grid { grid-template-columns: 1fr; gap: 26px; }
+  .example-grid article > p { min-height: 0; }
+  .example-grid dl { margin-top: 12px; padding-top: 6px; font-size: 12px; }
+  .visible-examples > h3, .visible-process h3 { font-size: 25px; }
+  .visible-process ol { grid-template-columns: 1fr; gap: 18px; }
+  .visible-process span { margin-top: 5px; }
+  .service-price { grid-column: 1; font-size: 12px; }
+  .service-row > .arrow { grid-row: 1 / 4; }
 }
