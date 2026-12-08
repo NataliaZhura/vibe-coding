@@ -11,8 +11,8 @@ test('keeps the approved identity and photographs and explains both offers', asy
   await expect(page.locator('.examples-note')).toContainText('не клиентские кейсы');
   await expect(page.locator('.visible-process li')).toHaveCount(3);
   await expect(page.locator('body')).not.toContainText('ИИ');
-  for (const [label, service] of [['Обсудить отчётность', 'AI для управленческой отчетности и бюджетов'], ['Обсудить автоматизацию', 'Финмодели и интерактивные дашборды']]) {
-    await page.getByRole('button', { name: label, exact: true }).click();
+  for (const [label, service] of [['Собственнику бизнеса', 'AI для управленческой отчетности и бюджетов'], ['Финансовой команде', 'Финмодели и интерактивные дашборды']]) {
+    await page.locator('.audience-offers article').filter({ has: page.getByRole('heading', { name: label, exact: true }) }).getByRole('button', { name: 'Обсудить задачу', exact: true }).click();
     await expect(page.getByRole('combobox')).toHaveValue(service);
     await expect(page.getByRole('dialog')).toContainText('отправить мне заявку');
     await page.keyboard.press('Escape');
