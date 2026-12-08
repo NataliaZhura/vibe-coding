@@ -18,7 +18,7 @@ test('keeps the approved identity and photographs and explains both offers', asy
     await page.keyboard.press('Escape');
   }
   await page.getByRole('navigation').getByRole('button', { name: 'Обо мне', exact: true }).click();
-  await expect(page.locator('.about-portrait')).toHaveAttribute('src', './portrait-about.png');
+  await expect(page.locator('.about-portrait')).toHaveAttribute('src', './portrait-main.jpg');
   await page.locator('.about-portrait').evaluate((el: HTMLImageElement) => el.decode());
   await expect(page.getByRole('dialog')).not.toContainText('ИИ');
 });
