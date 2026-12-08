@@ -246,12 +246,12 @@ label:has(input[type=checkbox]) { min-height: 44px; }
 .visible-examples { background: #f1ece9; padding: 32px; margin-inline: -32px; border-block: 1px solid #c5b9b3; box-shadow: 0 0 0 100vmax #f1ece9; clip-path: inset(0 -100vmax); }
 .example-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
 .example-grid article { padding: 22px; border: 1px solid #a0918c; background: #fafafa; min-width: 0; }
-.example-grid h4 { font-size: 17px; font-weight: 500; margin: 0 0 10px; }
-.example-grid article > p { font-size: 13px; line-height: 1.7; min-height: 44px; }
-.example-grid dl { padding: 16px 0 0; margin: 16px 0 0; border-top: 1px solid #cfc5c0; font-size: 11px; font-variant-numeric: tabular-nums; }
-.example-grid dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; }
-.example-grid dd { margin: 0; white-space: nowrap; }
-.example-grid dl div:last-child { font-weight: 600; border-top: 1px solid #e5dfdc; }
+.example-grid h4 { font-family: var(--font-display); font-size: 23px; line-height: 1.35; font-weight: 400; margin: 0; min-height: 2.7em; text-wrap: balance; }
+.example-grid dl { margin: 20px 0 0; }
+.example-grid dl div { padding: 16px 0; border-top: 1px solid #e5dfdc; }
+.example-grid dt { font-size: 12px; font-weight: 600; color: var(--color-primary-hover); margin-bottom: 8px; }
+.example-grid dd { margin: 0; font-size: 13px; line-height: 1.75; }
+.example-grid dl div:last-child { padding-bottom: 0; border-top-color: #cfc5c0; }
 .visible-process { padding-top: 4px; }
 .visible-process ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; padding-left: 22px; margin: 22px 0 0; }
 .visible-process strong { font-weight: 550; font-size: 14px; }
@@ -265,7 +265,7 @@ label:has(input[type=checkbox]) { min-height: 44px; }
   .visible-examples { padding: 24px; margin-inline: -24px; }
   .example-grid { gap: 16px; }
   .example-grid article { padding: 16px; }
-  .example-grid dl div { flex-wrap: wrap; gap: 4px; }
+  .example-grid h4 { font-size: 20px; }
 }
 @media (max-width: 639px) {
   .hero-slide { padding-top: 330px; }
@@ -280,8 +280,8 @@ label:has(input[type=checkbox]) { min-height: 44px; }
   .visible-examples { padding: 28px 20px; margin-inline: -20px; }
   .example-grid { grid-template-columns: 1fr; gap: 18px; }
   .example-grid article { padding: 20px; }
-  .example-grid article > p { min-height: 0; }
-  .example-grid dl { margin-top: 12px; padding-top: 6px; font-size: 12px; }
+  .example-grid h4 { font-size: 23px; min-height: 0; }
+  .example-grid dl { margin-top: 18px; }
   .visible-examples > h3, .visible-process h3 { font-size: 25px; }
   .visible-process ol { grid-template-columns: 1fr; gap: 18px; }
   .visible-process span { margin-top: 5px; }

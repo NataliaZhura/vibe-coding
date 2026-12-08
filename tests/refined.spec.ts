@@ -8,7 +8,9 @@ test('keeps the approved identity and photographs and explains both offers', asy
   await expect(page.locator('.hero-description')).toContainText('делегировать часть задач AI и сотрудникам');
   await expect(page.locator('.audience-offers article')).toHaveCount(2);
   await expect(page.locator('.example-grid article')).toHaveCount(3);
-  await expect(page.locator('.examples-note')).toContainText('не клиентские кейсы');
+  await expect(page.locator('.visible-examples')).toContainText('Навести порядок в процессах');
+  await expect(page.locator('.visible-examples')).toContainText('Выстроить управление командой');
+  await expect(page.locator('.visible-examples')).toContainText('Сделать финансы понятными');
   await expect(page.locator('.visible-process li')).toHaveCount(3);
   await expect(page.locator('body')).not.toContainText('ИИ');
   for (const [label, service] of [['Собственнику бизнеса', 'AI для управленческой отчетности и бюджетов'], ['Финансовой команде', 'Финмодели и интерактивные дашборды']]) {
