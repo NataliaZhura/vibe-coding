@@ -5,7 +5,7 @@ test('keeps the approved identity and photographs and explains both offers', asy
   await expect(page.locator('.wordmark')).toHaveText('Журавлева. AI');
   await expect(page.locator('h1')).toHaveText('НатальяЖуравлева');
   await expect(page.locator('#top img')).toHaveAttribute('src', './portrait-second.jpg');
-  await expect(page.locator('.hero-description')).toContainText('ДДС, ОПиУ, бюджеты и дашборды');
+  await expect(page.locator('.hero-description')).toContainText('делегировать часть задач AI и сотрудникам');
   await expect(page.locator('.audience-offers article')).toHaveCount(2);
   await expect(page.locator('.example-grid article')).toHaveCount(3);
   await expect(page.locator('.examples-note')).toContainText('не клиентские кейсы');

@@ -12,7 +12,7 @@ test('static HTML, portrait, navigation and three migrated legal documents', asy
   page.on('pageerror', e => errors.push(e.message));
   const html = await (await request.get('/')).text();
   expect(html).toContain('330507253817');
-  expect(html).toContain('AI-разработка и финансовые системы');
+  expect(html).toContain('финансы, бизнес-процессы и применение AI');
   expect(html).toContain('https://zhuna77.ru/');
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);

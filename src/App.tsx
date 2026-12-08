@@ -151,10 +151,9 @@ export default function App() {
         <div className="page-wrap hero-grid">
           <div className="hero-copy">
             <h1 id="hero-title">Наталья<br />Журавлева</h1>
-            <p className="hero-role">Финансист и AI-разработчик</p>
-            <p className="hero-description">Помогаю собственникам видеть деньги и прибыль, а финансовым командам - сократить ручную сборку отчётов. Создаю ДДС, ОПиУ, бюджеты и дашборды на ваших данных.</p>
+            <p className="hero-role">Финансист. Применяю AI в работе.</p>
+            <p className="hero-description">Оптимизирую бизнес-процессы и повышаю эффективность работы: помогаю делегировать часть задач AI и сотрудникам, выстраивать управление командой. Применяю AI в отчётности, бюджетировании и автоматизации.</p>
             <p className="hero-experience"><strong>18+ лет</strong> в экономике, финансах<br className="desktop-break" /> и управлении рисками.</p>
-            <p className="hero-proof">С 2011 года руководила функцией рисков группы.<br />Команда более 15 человек.</p>
             <div className="hero-actions">
               <button type="button" className="button button-dark" onClick={() => openForm()}>Обсудить задачу<Arrow /></button>
               <button type="button" className="button button-outline" onClick={() => setPanel('about')}>Обо мне<Arrow /></button>
