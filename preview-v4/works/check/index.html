@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Экспресс-оценка компании и стоимости вагона — пример заключения бота</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F7F3EE;color:#2B2420;font:16px/1.6 Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:40px 24px 64px}
+a{color:#8A5A3C}
+h1{font:500 clamp(28px,3.4vw,40px)/1.15 "Playfair Display",Georgia,serif;margin:12px 0}
+.lead{color:#6B5E55;max-width:760px;font-size:18px}
+ul.f{max-width:760px;padding-left:20px}
+.rep{background:#fff;border:1px solid #E3D8CC;border-radius:18px;padding:28px 30px;margin-top:32px;box-shadow:0 8px 24px rgba(43,36,32,.06);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937}
+.rep h2{margin:0 0 6px;font-size:22px;color:#111827}
+.meta{font-size:12.5px;color:#6b7280;margin-bottom:14px}
+.cls{display:flex;gap:14px;align-items:flex-start;margin:10px 0 16px}
+.badge{flex:none;border-radius:10px;padding:6px 12px;font-weight:800;color:#fff;font-size:15px}
+.E{background:#c0392b}.A{background:#1e8e4e}
+.cls p{margin:0;font-size:15px}
+.stop{background:#fdf2f0;border-left:4px solid #c0392b;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 18px}
+.m{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.m small{display:block;color:#6b7280;font-size:12px}
+.m b{display:block;font-size:22px;color:#111827;margin:2px 0}
+.m span{font-size:12px}
+.bad{color:#b45309}.good{color:#15803d}
+h3{font-size:15px;margin:16px 0 8px}
+.risk{display:flex;gap:10px;font-size:14px;margin:6px 0}
+.risk i{flex:none;font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;height:fit-content}
+.hi{background:#fde2df;color:#b42318}.mid{background:#fef3c7;color:#92400e}
+.ok{font-size:14px;margin:4px 0}
+.todo{background:#f3f4f6;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+th,td{border-bottom:1px solid #e5e7eb;padding:7px 8px;text-align:left;vertical-align:top}
+th{color:#6b7280;font-weight:600;font-size:12.5px}
+td.n{text-align:right;white-space:nowrap}
+.foot{font-size:11.5px;color:#9ca3af;margin-top:14px}
+.note{font-size:14px;color:#6B5E55;margin-top:24px;max-width:760px}
+@media (max-width:700px){.grid{grid-template-columns:1fr 1fr}.rep{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../../examples.html">← Все работы</a>
+  <h1>Экспресс-оценка компании: заключение от бота</h1>
+  <p class="lead">Бот «ЖД аналитика» сам собирает отчётность, суды и новости из открытых источников через API и за несколько минут пишет заключение о финансовом состоянии компании и о сделке.</p>
+  <ul class="f">
+    <li>Класс риска, главные цифры, риски и сильные стороны — на одной странице</li>
+    <li>Таблицы отчётности за 4 года и показатели по методике</li>
+    <li>Готовый PDF приходит в Telegram</li>
+  </ul>
+
+  <section class="rep">
+    <h2>Оператор полувагонов — финансовое состояние</h2>
+    <div class="meta">Название и реквизиты компании скрыты · РСБУ на 31.12.2025 · открытые источники</div>
+    <div class="cls"><span class="badge E">Класс E</span><p><b>Неприемлемый риск:</b> проценты (2,3 млрд ₽) почти вдвое больше прибыли от продаж (1,3 млрд ₽), 2025 год закрыт с убытком.</p></div>
+    <div class="stop"><b>Стоп-правило:</b> обязательства 47,6 млрд ₽ — около 37 годовых прибылей от продаж. Решение — после графика лизинговых платежей, лизингодателя и поручительств.</div>
+    <h3>Главное за минуту</h3>
+    <div class="grid">
+      <div class="m"><small>Выручка, 2025</small><b>14,7 млрд ₽</b><span class="good">▲ +74% к 2024</span></div>
+      <div class="m"><small>Покрытие процентов</small><b>0,6 раза</b><span class="bad">⚠ меньше 1</span></div>
+      <div class="m"><small>Свободный денежный поток</small><b>−34,3 млрд ₽</b><span class="bad">⚠ отрицательный</span></div>
+      <div class="m"><small>Капитал</small><b>1,2 млрд ₽</b><span class="bad">▼ −39% за год</span></div>
+      <div class="m"><small>Долг / прибыль от продаж</small><b>1,7 года</b><span class="bad">⚠ 37 лет со всеми обязательствами</span></div>
+      <div class="m"><small>Деньги на счетах</small><b>9 млн ₽</b><span class="bad">⚠ 0 дней платежей</span></div>
+    </div>
+    <h3>Главные риски</h3>
+    <div class="risk"><i class="hi">высокий</i><span>Обслуживание долга: проценты больше прибыли от продаж, платежи идут из новых займов — просрочка при любом сбое выручки.</span></div>
+    <div class="risk"><i class="hi">высокий</i><span>Долговая нагрузка: капитал 3% активов — падение ставок или рост простоя сразу дают убыток и нарушение условий лизинга.</span></div>
+    <div class="risk"><i class="mid">средний</i><span>Риск группы: возможная связь с группой компаний, у которой идёт банкротный спор (связь не подтверждена).</span></div>
+    <h3>Сильные стороны</h3>
+    <div class="ok">✓ Выручка +74% — парк работает, спрос на полувагоны есть</div>
+    <div class="ok">✓ Оборотные активы покрывают краткосрочные долги (1,29)</div>
+    <div class="ok">✓ Исполнительных производств нет, дебиторка 3,0 млрд ₽ — перевозки реальные</div>
+    <div class="todo"><b>Что делать:</b> финансирование — только после графика лизинговых платежей и источника погашения; до этого залог вагонов, контроль выручки, запрет новых займов.</div>
+    <h3>Финансы, млрд ₽</h3>
+    <table><tr><th>Показатель</th><th class="n">2022</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th></tr>
+    <tr><td>Выручка</td><td class="n">8,9</td><td class="n">7,4</td><td class="n">8,4</td><td class="n">14,7</td></tr>
+    <tr><td>Прибыль от продаж</td><td class="n">1,1</td><td class="n">0,7</td><td class="n">1,4</td><td class="n">1,3</td></tr>
+    <tr><td>Проценты к уплате</td><td class="n">0,3</td><td class="n">0,3</td><td class="n">0,7</td><td class="n">2,3</td></tr>
+    <tr><td>Чистая прибыль</td><td class="n">0,7</td><td class="n">0,3</td><td class="n">0,6</td><td class="n">−0,7</td></tr>
+    <tr><td>Капитал</td><td class="n">1,6</td><td class="n">1,6</td><td class="n">2,0</td><td class="n">1,2</td></tr>
+    <tr><td>Активы</td><td class="n">7,1</td><td class="n">7,1</td><td class="n">15,4</td><td class="n">48,8</td></tr></table>
+    <div class="foot">Фрагмент заключения (1 из 4 страниц). Подготовлено по открытым источникам. Не является инвестиционной или кредитной рекомендацией.</div>
+  </section>
+
+  <section class="rep">
+    <h2>Стоимость вагона: инновационный полувагон — 2026</h2>
+    <div class="meta">Сценарий: базовый · новый вагон · данные рынка на октябрь 2026 · ₽ без НДС</div>
+    <div class="cls"><span class="badge A">Класс A</span><p><b>Покупать — рынок у дна цикла.</b> Светофор +3 из 4: ставка и цены низкие, парк перестал расти; исторически это лучшее время для покупки.</p></div>
+    <h3>Индикаторы цикла полувагонов</h3>
+    <table><tr><th>Показатель</th><th>Сейчас</th><th>Сигнал</th></tr>
+    <tr><td>Ставка аренды к максимуму за 4 года</td><td>750 ₽/сут — 25% от пика 2024 г.</td><td>🟢 поддержка цены</td></tr>
+    <tr><td>Чистый прирост парка</td><td>≈ −0,4%</td><td>🟢 поддержка цены</td></tr>
+    <tr><td>Уголь и погрузка на сети</td><td>уголь +2,3%, погрузка −0,7%</td><td>🟡 нейтрально</td></tr>
+    <tr><td>Доходность нового вагона</td><td>≈ 6,5% годовых</td><td>🟢 поддержка цены</td></tr>
+    <tr><td>Доля работающих полувагонов</td><td>87% → 80%</td><td>🔴 давление на цену</td></tr></table>
+    <h3>Цена вагона: сейчас и прогноз, млн ₽</h3>
+    <table><tr><th>Тип</th><th class="n">2026</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">2030</th></tr>
+    <tr><td>Новый</td><td class="n">5,0</td><td class="n">6,0</td><td class="n">6,2</td><td class="n">7,4</td><td class="n">7,7</td></tr>
+    <tr><td>Б/у, 0 лет</td><td class="n">3,3</td><td class="n">4,5</td><td class="n">5,4</td><td class="n">6,6</td><td class="n">6,7</td></tr></table>
+    <div class="foot">Фрагмент заключения (1 из 3 страниц). Подготовлено по открытым источникам. Не является инвестиционной или кредитной рекомендацией.</div>
+  </section>
+  <p class="note">Заключения перенесены из PDF, которые бот присылает в Telegram. Название компании, ИНН, ОГРН и связанные компании скрыты.</p>
+</div>
+</body>
+</html>
