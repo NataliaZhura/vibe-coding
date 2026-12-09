@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Офлайн-мониторинг ставок железнодорожных вагонов">
+  <link rel="icon" href="data:,">
+  <title>Мониторинг ставок вагонов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Офлайн-панель</p>
+      <h1>Мониторинг ставок вагонов</h1>
+    </div>
+    <div class="schedule" aria-label="Расписание обновлений">
+      <span class="schedule-dot" aria-hidden="true"></span>
+      <div>
+        <span class="schedule-label">Плановое обновление</span>
+        <strong>Пн и Ср, 08:00 по Москве</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="update-banner" aria-label="Статус обновления">
+      <div>
+        <p class="section-kicker">Текущий статус</p>
+        <h2 id="update-title">Данные еще не загружены</h2>
+        <p id="update-text">Добавьте первую ставку вручную или импортируйте CSV.</p>
+      </div>
+      <span class="status-pill status-neutral" id="update-status">Нет данных</span>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <p class="section-kicker">Рынок вагонов</p>
+        <h2>Типы активов</h2>
+      </div>
+      <span class="period-note">Базовый период: 6 месяцев</span>
+    </section>
+
+    <section class="wagon-grid" id="wagon-grid" aria-live="polite"></section>
+
+    <section class="workspace-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="section-kicker">Рабочий набор</p>
+          <h2>Ставки и динамика</h2>
+        </div>
+        <div class="toolbar">
+          <button class="button button-primary" id="add-rate-button" type="button">Добавить ставку</button>
+          <button class="button" id="download-template-button" type="button">Скачать шаблон CSV</button>
+          <label class="button file-button" for="csv-input">Импортировать CSV<input id="csv-input" type="file" accept=".csv,text/csv"></label>
+        </div>
+      </div>
+
+      <div class="filter-grid" aria-label="Фильтры ставок">
+        <label>Вагон<select id="wagon-filter"><option value="">Все типы</option></select></label>
+        <label>Направление<select id="direction-filter"><option value="">Все направления</option><option value="east">Восточное</option><option value="west">Западное</option><option value="south">Южное</option></select></label>
+        <label>Дата от<input id="date-from-filter" type="date"></label>
+        <label>Дата до<input id="date-to-filter" type="date"></label>
+        <label>Источник<input id="source-filter" type="search" placeholder="Название источника"></label>
+        <button class="button button-quiet" id="reset-filters-button" type="button">Сбросить фильтры</button>
+      </div>
+
+      <div class="chart-layout">
+        <div class="chart-box">
+          <div class="chart-title-row"><h3 id="chart-title">Средняя ставка</h3><select id="chart-metric" aria-label="Показатель графика"><option value="rateAvg">Средняя</option><option value="rateMin">Минимум</option><option value="rateMax">Максимум</option><option value="median">Медиана</option></select><span id="chart-caption">нет данных</span></div>
+          <canvas id="rate-chart" height="260" aria-label="График средней ставки"></canvas>
+          <p class="empty-copy" id="chart-empty">Добавьте данные, чтобы увидеть динамику.</p>
+        </div>
+        <div class="calculation-box">
+          <p class="section-kicker">Показатели периода</p>
+          <div class="period-metrics" id="period-metrics"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Таблица ставок вагонов</caption>
+          <thead><tr><th>Дата</th><th>Вагон</th><th>Регион</th><th>Направление</th><th>Мин.</th><th>Средняя</th><th>Макс.</th><th>Медиана</th><th>Изменение</th><th>Тренд</th><th>Источник</th></tr></thead>
+          <tbody id="rates-table-body"></tbody>
+        </table>
+        <p class="empty-copy table-empty" id="table-empty">Ставок пока нет.</p>
+      </div>
+    </section>
+
+    <section class="workspace-panel secondary-panel">
+      <div class="panel-heading"><div><p class="section-kicker">Рынок и подготовка</p><h2>Новости и задачи</h2></div><div class="toolbar"><button class="button" id="add-news-button" type="button">Добавить новость</button><button class="button" id="add-task-button" type="button">Добавить задачу</button></div></div>
+      <div class="news-filter-row"><label>Поиск по новостям<input id="news-filter" type="search" placeholder="Заголовок, источник или текст"></label><label>Влияние<select id="news-impact-filter"><option value="">Любое</option><option value="positive">Положительное</option><option value="negative">Отрицательное</option><option value="neutral">Нейтральное</option></select></label><button class="button button-quiet" id="reset-news-filter" type="button">Сбросить</button></div>
+      <div class="news-task-grid">
+        <div><h3>Новости</h3><div class="list-stack" id="news-list"></div><p class="empty-copy" id="news-empty">Новостей пока нет.</p></div>
+        <div><h3>Задачи обновления</h3><div class="list-stack" id="tasks-list"></div></div>
+      </div>
+    </section>
+
+    <section class="workspace-panel secondary-panel">
+      <div class="panel-heading"><div><p class="section-kicker">Решение</p><h2>Рекомендация и отчет</h2></div><div class="toolbar"><button class="button" id="short-report-button" type="button">Краткий отчет</button><button class="button" id="full-report-button" type="button">Подробный отчет</button><button class="button" id="print-report-button" type="button">Печать</button><button class="button" id="export-json-button" type="button">Резервная копия</button><label class="button file-button" for="json-input">Восстановить<input id="json-input" type="file" accept=".json,application/json"></label></div></div>
+      <div class="recommendation" id="recommendation-box"><p class="section-kicker">Автоматический вывод</p><h3 id="recommendation-title">Недостаточно данных для рекомендации</h3><p id="recommendation-text">Добавьте подтвержденные ставки, чтобы система рассчитала динамику.</p></div>
+      <article class="report-preview" id="report-preview" hidden></article>
+    </section>
+
+    <div class="modal-backdrop" id="news-modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title"><div class="modal-heading"><div><p class="section-kicker">Внешний материал</p><h2 id="news-modal-title">Добавить новость</h2></div><button class="icon-button" data-close="news-modal" type="button" aria-label="Закрыть">×</button></div><form id="news-form"><div class="form-grid"><label>Заголовок<input name="title" required></label><label>Дата публикации<input name="publishedAt" type="date" required></label><label>Источник<input name="sourceName" required></label><label>Ссылка<input name="sourceUrl" type="url" placeholder="https://..." required></label><label>Вагоны<select name="wagonTypes" multiple><option value="gondola">Полувагон</option><option value="hopper">Зерновоз</option><option value="platform">Фитинговая платформа</option><option value="covered">Крытый вагон</option></select></label><label>Направление<select name="direction"><option value="">Не указано</option><option value="east">Восточное</option><option value="west">Западное</option><option value="south">Южное</option></select></label><label>Влияние<select name="impact"><option value="positive">Положительное</option><option value="negative">Отрицательное</option><option value="neutral">Нейтральное</option></select></label></div><label>Краткое содержание<textarea name="summary" rows="3"></textarea></label><p class="form-error" id="news-error"></p><div class="modal-actions"><button class="button" data-close="news-modal" type="button">Отмена</button><button class="button button-primary" id="save-news-button" type="button">Сохранить новость</button></div></form></section></div>
+    <div class="modal-backdrop" id="task-modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title"><div class="modal-heading"><div><p class="section-kicker">Рабочий список</p><h2 id="task-modal-title">Добавить задачу</h2></div><button class="icon-button" data-close="task-modal" type="button" aria-label="Закрыть">×</button></div><form id="task-form"><div class="form-grid"><label>Название<input name="title" required></label><label>Срок<input name="dueAt" type="date"></label></div><label>Описание<textarea name="description" rows="3"></textarea></label><div class="modal-actions"><button class="button" data-close="task-modal" type="button">Отмена</button><button class="button button-primary" type="submit">Сохранить задачу</button></div></form></section></div>
+
+    <div class="modal-backdrop" id="rate-modal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="rate-modal-title">
+        <div class="modal-heading"><div><p class="section-kicker">Исходная запись</p><h2 id="rate-modal-title">Добавить ставку</h2></div><button class="icon-button" id="close-modal-button" type="button" aria-label="Закрыть">×</button></div>
+        <form id="rate-form">
+          <div class="form-grid">
+            <label>Дата наблюдения<input name="observationDate" type="date" required></label>
+            <label>Дата публикации<input name="publishedAt" type="date"></label>
+            <label>Тип вагона<select name="wagonType" id="rate-wagon-input" required></select></label>
+            <label>Направление<select name="direction"><option value="">Не указано</option><option value="east">Восточное</option><option value="west">Западное</option><option value="south">Южное</option></select></label>
+            <label>Регион отправления<input name="regionFrom" type="text"></label>
+            <label>Регион назначения<input name="regionTo" type="text"></label>
+            <label>Минимум, руб./сутки<input name="rateMin" type="number" min="0" step="0.01" required></label>
+            <label>Средняя, руб./сутки<input name="rateAvg" type="number" min="0" step="0.01" required></label>
+            <label>Максимум, руб./сутки<input name="rateMax" type="number" min="0" step="0.01" required></label>
+            <label>Медиана, руб./сутки<input name="median" type="number" min="0" step="0.01"></label>
+            <label>Источник<input name="sourceName" type="text" required></label>
+            <label>Ссылка на источник<input name="sourceUrl" type="url" placeholder="https://..."></label>
+          </div>
+          <p class="form-note">Ставка фиксируется в рублях за вагон в сутки без НДС. Без ссылки запись будет отмечена как требующая проверки.</p>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <div class="modal-actions"><button class="button" id="cancel-rate-button" type="button">Отмена</button><button class="button button-primary" type="submit">Сохранить ставку</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Данные хранятся только в этом браузере</span>
+    <span id="storage-status">Хранилище инициализировано</span>
+  </footer>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>
+
