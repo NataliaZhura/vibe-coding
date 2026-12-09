@@ -362,4 +362,5 @@ header nav a[aria-current="page"]{border-bottom:1px solid var(--accent)}
 @media (max-width:900px){#about .nums{grid-template-columns:minmax(0,1fr)}}
 #about .nums li::before{content:none!important;display:none!important}#about .nums li{padding-left:0!important}
 .price-btn{margin-top:28px}
+.about-page{min-height:calc(100vh - 68px);display:flex;align-items:center;padding:40px 0}.about-page .wrap{width:100%}@media (max-width:900px){.about-page{min-height:0;display:block;padding:36px 0 56px}}
 .pay{margin-top:22px;font-size:17px;max-width:760px}.pay b{font-weight:600;color:var(--accent)}
