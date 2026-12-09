@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex">
+<title>Андрей К. | Бизнес-психолог и Executive-коуч</title>
+  <link href="fonts/fonts.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-light-gray: #F8F9FA;
+      --bg-dark-ebony: #111317;
+      --bg-dark-card: #181B22;
+      --text-dark: #111317;
+      --text-muted: #5F6368;
+      --text-light: #F0F2F5;
+      --text-light-muted: #9AA0A6;
+      --accent: #E65100;
+      --accent-hover: #D84315;
+      --border-light: #E2E8F0;
+      --border-dark: #2A2E39;
+      --font-heading: 'Cinzel', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden !important;
+      position: relative;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      width: 100%;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.4rem;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 500;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.4rem;
+      background: #111317;
+      color: #FFFFFF;
+      font-weight: 500;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: #2A2E39;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* 1. HERO SECTION (Светлая по аналогии с annakan.me) */
+    .hero-section {
+      padding: 140px 0 70px;
+      background-color: var(--bg-white);
+      width: 100%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-content h1 {
+      font-family: var(--font-heading);
+      font-size: 2.6rem;
+      line-height: 1.25;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-meta {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      background: rgba(230, 81, 0, 0.1);
+      border: 1px solid rgba(230, 81, 0, 0.3);
+      color: var(--accent);
+      font-size: 0.82rem;
+      border-radius: 4px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-image-box {
+      border-radius: 12px;
+      overflow: hidden;
+      height: 500px;
+      background: #F4F5F7;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      width: 100%;
+    }
+
+    .hero-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* 2. С ЧЕМ МОЖНО ПРИЙТИ (Темная секция) */
+    .section-dark {
+      background-color: var(--bg-dark-ebony);
+      color: var(--text-light);
+      padding: 80px 0;
+      width: 100%;
+    }
+
+    .section-dark .section-title {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .section-dark .section-desc {
+      color: var(--text-light-muted);
+      font-size: 0.98rem;
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    .card-dark {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      padding: 2.2rem;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    .card-num {
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-dark h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-dark p {
+      color: var(--text-light-muted);
+      font-size: 0.92rem;
+    }
+
+    /* 3. СВЕТЛАЯ СЕКЦИЯ («Формат и запись») */
+    .section-light-subtle {
+      background-color: var(--bg-light-gray);
+      padding: 80px 0;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      width: 100%;
+    }
+
+    .section-title-dark {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-dark);
+    }
+
+    .section-desc-dark {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .booking-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      width: 100%;
+    }
+
+    .booking-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 0.8rem;
+      color: var(--text-dark);
+    }
+
+    .booking-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .price-tag {
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin: 1.2rem 0;
+    }
+
+    .price-tag span {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: normal;
+    }
+
+    .booking-image-box {
+      border-radius: 12px;
+      overflow: hidden;
+      height: 440px;
+      border: 1px solid var(--border-light);
+      width: 100%;
+    }
+
+    .booking-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .btn-dual-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.2rem;
+      width: 100%;
+    }
+
+    /* 4. ОБРАЗОВАНИЕ (Сетка с жесткой адаптацией) */
+    .grid-education {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      max-width: 550px;
+      width: 100%;
+      padding: 2rem;
+      border-radius: 12px;
+      position: relative;
+      color: var(--text-dark);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--bg-dark-ebony);
+      color: var(--text-light-muted);
+      padding: 50px 0 35px;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.5fr;
+      gap: 2.5rem;
+      width: 100%;
+    }
+
+    /* --- ЖЕСТКАЯ МОБИЛЬНАЯ АДАПТАЦИЯ (ПОЛНЫЙ СБРОС СТРОК) --- */
+    @media screen and (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .booking-grid,
+      .grid-2,
+      .footer-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1.5rem !important;
+        width: 100% !important;
+      }
+
+      /* ИСПРАВЛЕНИЕ БЛОКА ОБРАЗОВАНИЯ В 1 СТОЛБЕЦ */
+      .grid-education {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1.2rem !important;
+        width: 100% !important;
+      }
+
+      .hero-section {
+        padding: 100px 0 40px;
+      }
+
+      .hero-content h1 {
+        font-size: 1.85rem;
+      }
+
+      .hero-image-box {
+        height: 360px;
+      }
+
+      .booking-image-box {
+        height: 260px;
+      }
+
+      .booking-card, .card-dark {
+        padding: 1.5rem;
+        width: 100% !important;
+      }
+
+      .btn-dual-group {
+        flex-direction: column !important;
+        gap: 0.8rem;
+        width: 100%;
+      }
+
+      .btn-dual-group a {
+        width: 100% !important;
+        text-align: center;
+        box-sizing: border-box;
+      }
+
+      .header-actions .btn-secondary {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">Андрей К.</div>
+      <ul class="nav-links">
+        <li><a href="#scenarios">С чем работаю</a></li>
+        <li><a href="#format">Формат и запись</a></li>
+        <li><a href="#education">Образование</a></li>
+      </ul>
+      <div class="header-actions">
+        <a href="https://t.me/example" target="_blank" class="btn-primary">Telegram @example</a>
+        <a href="mailto:hello@example.com" class="btn-secondary">Почта</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION (Светлая по аналогии с annakan.me) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-meta">Бизнес-психолог для собственников & CEO</div>
+            <h1>Индивидуальная психологическая работа с решениями в бизнесе</h1>
+            <p class="hero-subtitle">Помогаю увидеть внутренние механизмы, мешающие принять ключевые решения в управлении, партнерстве и развитии компании.</p>
+
+            <div class="btn-dual-group">
+              <a href="https://t.me/example" target="_blank" class="btn-primary" style="padding: 0.9rem 1.6rem;">Записаться в Telegram</a>
+              <a href="mailto:hello@example.com" class="btn-secondary" style="padding: 0.9rem 1.6rem;">Записаться по почте</a>
+            </div>
+          </div>
+          <div class="hero-image-box">
+            <img src="hero.jpg" alt="Андрей К.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. С ЧЕМ МОЖНО ПРИЙТИ (Темная) -->
+    <section id="scenarios" class="section-dark">
+      <div class="container">
+        <h2 class="section-title">С чем можно прийти</h2>
+        <p class="section-desc">Рабочий запрос начинается с конкретного затруднения в управлении или развитии бизнеса.</p>
+
+        <div class="grid-2">
+          <div class="card-dark">
+            <div class="card-num">01</div>
+            <h3>Решение откладывается</h3>
+            <p>Варианты действий понятны, но трудно принять риск, отказаться от прежнего плана или сделать первый шаг.</p>
+          </div>
+          <div class="card-dark">
+            <div class="card-num">02</div>
+            <h3>Контроль не отпускает</h3>
+            <p>Вы хотите передать ответственность команде, но снова проверяете детали и возвращаете задачи себе.</p>
+          </div>
+          <div class="card-dark">
+            <div class="card-num">03</div>
+            <h3>Конфликты и партнёрство</h3>
+            <p>Разногласия о ролях, долях, деньгах или будущем компании остаются без конструктивного обсуждения.</p>
+          </div>
+          <div class="card-dark">
+            <div class="card-num">04</div>
+            <h3>Трансформация роли</h3>
+            <p>Бизнес вырос, прежняя роль стала тесной. Нужно пересобрать свое участие и выйти из операционки.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ФОРМАТ И ЗАПИСЬ (Светлая с картинкой) -->
+    <section id="format" class="section-light-subtle">
+      <div class="container">
+        <h2 class="section-title-dark">Формат работы и запись</h2>
+        <p class="section-desc-dark">Первичный шаг — диагностическая 30-минутная встреча для уточнения запроса.</p>
+
+        <div class="booking-grid">
+          <div class="booking-card">
+            <div style="text-transform: uppercase; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 0.4rem;">Первичный шаг</div>
+            <h3>Диагностическая встреча</h3>
+            <p>Вводная онлайн-сессия. Обсуждаем ваше затруднение в бизнесе и определяем структуру работы.</p>
+
+            <div class="price-tag">8 000 ₽ <span>/ сессия (50 мин)</span></div>
+
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+              • Цикл: 10 встреч (оплата по 5 встреч)<br>
+              • Конфиденциальность гарантируется
+            </p>
+
+            <div class="btn-dual-group">
+              <a href="https://t.me/example" target="_blank" class="btn-primary" style="flex: 1; text-align: center;">Запись в Telegram</a>
+              <a href="mailto:hello@example.com" class="btn-secondary" style="flex: 1; text-align: center;">Запись по Email</a>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1.2rem;">
+              <button onclick="openModal('rules')" style="background: none; border: none; color: var(--accent); cursor: pointer; text-decoration: underline; font-size: 0.8rem;">Правила работы</button>
+              <button onclick="openModal('ethics')" style="background: none; border: none; color: var(--accent); cursor: pointer; text-decoration: underline; font-size: 0.8rem;">Этика</button>
+            </div>
+          </div>
+
+          <div class="booking-image-box">
+            <img src="office.jpg" alt="Кабинет и атмосфера">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ОБРАЗОВАНИЕ (Строгий моно-столбец для мобильных) -->
+    <section id="education" class="section-dark">
+      <div class="container">
+        <h2 class="section-title">Образование и квалификация</h2>
+        <div class="grid-education">
+          <div class="card-dark">
+            <h3>НИУ ВШЭ</h3>
+            <p>Национальный исследовательский университет «Высшая школа экономики»</p>
+          </div>
+          <div class="card-dark">
+            <h3>МГУ им. М.В. Ломоносова</h3>
+            <p>Московский государственный университет имени М.В. Ломоносова</p>
+          </div>
+          <div class="card-dark">
+            <h3>ИПКиПП</h3>
+            <p>Институт психотерапии и клинической психологии</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer с точными Реквизитами -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom: 0.8rem; color: #FFF;">Андрей К.</div>
+          <p style="margin-bottom: 0.4rem;">Бизнес-психоаналитический коучинг и консультирование собственников бизнеса.</p>
+          <p>Телефон: <a href="tel:+79000000000" style="color: var(--text-light);">+7 900 000-00-00</a></p>
+          <p>Telegram: <a href="https://t.me/example" style="color: var(--text-light);">@example</a></p>
+          <p>Email: <a href="mailto:hello@example.com" style="color: var(--text-light);">hello@example.com</a></p>
+        </div>
+        <div>
+          <h4 style="color: var(--text-light); margin-bottom: 0.8rem;">Навигация</h4>
+          <p><a href="#scenarios">С чем работаю</a></p>
+          <p><a href="#format">Запись и тарифы</a></p>
+          <p><a href="#education">Образование</a></p>
+        </div>
+        <div>
+          <h4 style="color: var(--text-light); margin-bottom: 0.8rem;">Юридическая информация</h4>
+          <p>ИП К. Андрей</p>
+          <p>ИНН: 000000000000</p>
+          <p>ОГРНИП: 000000000000000</p>
+          <p style="margin-top: 0.4rem;">© 2026 Все права защищены</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div id="modal-rules" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('rules')">&times;</button>
+      <h3 style="margin-bottom: 0.8rem;">Правила работы</h3>
+      <p style="color: var(--text-muted); margin-bottom: 0.8rem;">Консультации проходят онлайн в заранее согласованное время. Отмена или перенос сессии возможны не позднее чем за 24 часа до её начала.</p>
+      <p style="color: var(--text-muted);">При опоздании время сессии не продлевается.</p>
+    </div>
+  </div>
+
+  <div id="modal-ethics" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('ethics')">&times;</button>
+      <h3 style="margin-bottom: 0.8rem;">Конфиденциальность</h3>
+      <p style="color: var(--text-muted);">Вся информация, полученная в ходе встреч, является строго конфиденциальной и не подлежит разглашению третьим лицам ни при каких обстоятельствах.</p>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById('modal-' + id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById('modal-' + id).style.display = 'none';
+    }
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
