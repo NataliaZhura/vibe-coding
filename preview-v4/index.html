@@ -19,7 +19,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Наталья Журавлева","url":"https://zhuna77.ru/","image":"https://zhuna77.ru/photo-hero-roll.webp","email":"zhurnatalia@mail.ru","areaServed":[{"@type":"City","name":"Москва"},{"@type":"Country","name":"Россия"}],"knowsAbout":["автоматизация управленческой отчётности","настройка ДДС и ОПиУ","финансовая модель бизнеса","бюджетирование и план-факт анализ","автоматизация бизнес-процессов","Telegram-бот для бизнеса","управленческий учёт","KPI","AI-агенты","вайб-кодинг","создание сайтов","лендинг","Claude","ChatGPT"],"priceRange":"от 10 000 ₽","description":"Помогаю собственникам и финансовым командам настроить управленческую отчётность, финансовые модели и автоматизацию бизнес-процессов с AI."}
 </script>
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=mobile-cta-first-1">
 </head>
 <body class="home">
 <header>
@@ -127,7 +127,7 @@
 
 <script>
 (function(){
-  var st=document.querySelector('.sticky'),hb=document.querySelector('.hero .actions'),ct=document.getElementById('order');
+  var st=document.querySelector('.sticky'),hb=document.querySelector('.hero .actions .btn-pale'),ct=document.getElementById('order');
   if(st&&hb&&'IntersectionObserver' in window){var vis={h:true,c:false};var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===hb)vis.h=e.isIntersecting;else vis.c=e.isIntersecting});st.classList.toggle('hide',vis.h||vis.c)});io.observe(hb);if(ct)io.observe(ct)}else if(st){st.classList.remove('hide')}
 })();
 </script>

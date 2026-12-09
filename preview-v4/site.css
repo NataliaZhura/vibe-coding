@@ -383,3 +383,13 @@ body.home>header{position:fixed;inset:0 0 auto;z-index:40;background:var(--bg);b
 body.home>header nav a{display:inline-flex;align-items:center;min-height:44px}
 html{scroll-padding-top:calc(var(--home-header-height,68px) + 12px)}
 @media(max-width:900px){body.home{padding-top:var(--home-header-height,106px)}}
+@media(max-width:520px){
+  .hero-text{display:flex;flex-direction:column}
+  .hero-role{order:0}
+  .hero h1{order:1}
+  .hero .actions{display:contents}
+  .hero .actions .btn-pale{order:2;margin-top:16px}
+  .hero .lead{order:3}
+  .hero .actions .btn-ghost{order:4}
+  .hero .facts{order:5}
+}
