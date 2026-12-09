@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram-бот подбора заказов — пример работы</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#F7F3EE;color:#2B2420;font:16px/1.6 Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:40px 24px 64px}
+a{color:#8A5A3C}
+h1{font:500 clamp(28px,3.4vw,40px)/1.15 "Playfair Display",Georgia,serif;margin:12px 0}
+.lead{color:#6B5E55;max-width:720px;font-size:18px}
+ul{max-width:760px;padding-left:20px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+figure{margin:0;background:#fff;border:1px solid #E3D8CC;border-radius:18px;padding:10px}
+figure img{width:100%;height:auto;display:block;border-radius:12px}
+figcaption{font-size:14px;color:#6B5E55;padding:8px 4px 2px}
+@media (max-width:900px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.g{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../../examples.html">← Все работы</a>
+  <h1>Telegram-бот подбора заказов и вакансий</h1>
+  <p class="lead">Бот сам собирает заказы и вакансии с площадок, сравнивает их с услугами, ценами и резюме и присылает в Telegram только подходящие.</p>
+  <ul>
+    <li>Объясняет, почему заказ подходит, и показывает процент совпадения с резюме</li>
+    <li>Готовит черновик отклика в один клик</li>
+    <li>Кнопки «Одобрить», «Не интересно», «Открыть заказ» прямо в чате</li>
+  </ul>
+  <div class="g">
+    <figure><img src="orders1.webp" width="270" height="587" alt="Подходящий заказ в чате бота"><figcaption>Заказ, бюджет и почему он подходит</figcaption></figure>
+  </div>
+</div>
+</body>
+</html>
