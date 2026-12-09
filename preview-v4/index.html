@@ -19,9 +19,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Наталья Журавлева","url":"https://zhuna77.ru/","image":"https://zhuna77.ru/photo-hero-roll.webp","email":"zhurnatalia@mail.ru","areaServed":[{"@type":"City","name":"Москва"},{"@type":"Country","name":"Россия"}],"knowsAbout":["финансовый директор на аутсорсе","управленческий учёт","ДДС","ОПиУ","бюджетирование","KPI","финансовая модель","внедрение ИИ в бизнес","Telegram-бот для бизнеса","вайб-кодинг","создание сайтов","лендинг","Claude","ChatGPT"],"priceRange":"от 10 000 ₽","description":"Управление бизнесом по цифрам: отчёты о движении денег и прибыли, бюджет, показатели, автоматизация рутины с помощью ИИ."}
 </script>
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
-<body>
+<body class="home">
 <header>
   <div class="wrap head">
     <a class="logo" href="index.html" aria-label="Журавлева AI — на главную">Журавлева AI</a>
@@ -30,7 +30,7 @@
       <a href="examples.html">Примеры</a>
       <a href="about.html">Обо мне</a>
     </nav>
-    <a class="btn btn-main" href="https://t.me/NATALIA19770712" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+    <a class="btn btn-main" href="mailto:zhurnatalia@mail.ru" data-lead-form rel="noopener">Обсудить задачу</a>
   </div>
 </header>
 
@@ -46,7 +46,7 @@
       <h1><span class="ln">Настрою управление</span> <span class="ln">бизнесом по&nbsp;цифрам</span> <span class="ln">и&nbsp;передам рутину ИИ</span></h1>
       <p class="lead">Разберу, как сейчас устроено управление, и&nbsp;покажу, где можно заработать больше, какие риски можно превратить в&nbsp;возможности и&nbsp;на&nbsp;что уходит лишнее внимание. Построю отчёты о&nbsp;движении денег, о&nbsp;прибыли и&nbsp;убытках и&nbsp;бюджет.</p>
       <div class="actions">
-        <a class="btn btn-pale" href="https://t.me/NATALIA19770712" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+        <a class="btn btn-pale" href="mailto:zhurnatalia@mail.ru" data-lead-form rel="noopener">Обсудить задачу</a>
         <a class="btn btn-ghost" href="prices.html">Услуги и&nbsp;цены</a>
       </div>
       <div class="facts">
@@ -103,10 +103,10 @@
   <section id="order" class="contact">
     <div class="wrap">
       <h2>Расскажите о&nbsp;задаче&nbsp;— отвечу и&nbsp;назову цену</h2>
-      <p class="lead">Напишите в&nbsp;Telegram пару предложений о&nbsp;том, что хотите изменить. Отвечу, с&nbsp;чего начать, и&nbsp;назову стоимость и&nbsp;срок.</p>
+      <p class="lead">Опишите в&nbsp;форме, что хотите изменить, и&nbsp;оставьте удобный контакт. Отвечу, с&nbsp;чего начать, и&nbsp;назову стоимость и&nbsp;срок.</p>
       <div class="actions">
-        <a class="btn btn-main" href="https://t.me/NATALIA19770712" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
-        <a class="btn btn-ghost" href="mailto:zhurnatalia@mail.ru?subject=%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0">Написать на&nbsp;почту</a>
+        <a class="btn btn-main" href="mailto:zhurnatalia@mail.ru" data-lead-form rel="noopener">Обсудить задачу</a>
+        <a class="btn btn-ghost" href="https://t.me/NATALIA19770712" target="_blank" rel="noopener">Написать напрямую в&nbsp;Telegram</a>
       </div>
       <p class="small">zhurnatalia@mail.ru</p>
     </div>
@@ -123,7 +123,7 @@
   </div>
 </footer>
 
-<a class="btn btn-pale sticky hide" href="https://t.me/NATALIA19770712" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+<a class="btn btn-pale sticky hide" href="mailto:zhurnatalia@mail.ru" data-lead-form rel="noopener">Обсудить задачу</a>
 
 <script>
 (function(){
@@ -156,6 +156,15 @@
   window.addEventListener('resize',fit);
 })();
 </script>
-<script src="mailform.js" defer></script>
+<script>
+(function(){
+  var header=document.querySelector('body.home > header');
+  if(!header)return;
+  function syncHeader(){document.documentElement.style.setProperty('--home-header-height',header.getBoundingClientRect().height+'px')}
+  syncHeader();window.addEventListener('resize',syncHeader);window.addEventListener('load',syncHeader);
+  if(document.fonts)document.fonts.ready.then(syncHeader);
+})();
+</script>
+<script src="mailform.js?v=dual-v2" defer></script>
 </body>
 </html>
