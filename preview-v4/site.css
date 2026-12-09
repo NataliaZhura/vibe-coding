@@ -364,3 +364,13 @@ header nav a[aria-current="page"]{border-bottom:1px solid var(--accent)}
 .price-btn{margin-top:28px}
 .about-page{min-height:calc(100vh - 68px);display:flex;align-items:center;padding:40px 0}.about-page .wrap{width:100%}@media (max-width:900px){.about-page{min-height:0;display:block;padding:36px 0 56px}}
 .pay{margin-top:22px;font-size:17px;max-width:760px}.pay b{font-weight:600;color:var(--accent)}
+/* мои работы */
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.work{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 24px;display:flex;flex-direction:column;gap:8px}
+.work .shot{display:block;position:relative;height:300px;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin-bottom:10px}
+.work .shot iframe{position:absolute;top:0;left:0;width:1280px;height:960px;border:0;transform:scale(.4);transform-origin:0 0;pointer-events:none}
+.work .tag{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.work h3{font-size:24px}
+.work p{color:var(--muted);font-size:16px}
+.work .link{margin-top:auto;padding-top:8px;align-self:flex-start}
+@media (max-width:900px){.works{grid-template-columns:minmax(0,1fr)}.work .shot{height:240px}.work .shot iframe{transform:scale(.3)}}
