@@ -375,3 +375,4 @@ header nav a[aria-current="page"]{border-bottom:1px solid var(--accent)}
 .work p{color:var(--muted);font-size:16px}
 .work .link{margin-top:auto;padding-top:8px;align-self:flex-start}
 @media (max-width:900px){.works{grid-template-columns:minmax(0,1fr)}.work .shot{height:240px}.work .shot iframe{transform:scale(.3)}}
+.about-page .about-grid{align-items:start}
