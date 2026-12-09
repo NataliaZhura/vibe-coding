@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram-бот «ЖД аналитика» с мини-приложением — пример работы</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#F7F3EE;color:#2B2420;font:16px/1.6 Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:40px 24px 64px}
+a{color:#8A5A3C}
+h1{font:500 clamp(28px,3.4vw,40px)/1.15 "Playfair Display",Georgia,serif;margin:12px 0}
+.lead{color:#6B5E55;max-width:720px;font-size:18px}
+ul{color:#2B2420;max-width:760px;padding-left:20px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+figure{margin:0;background:#fff;border:1px solid #E3D8CC;border-radius:18px;padding:10px}
+figure img{width:100%;height:auto;display:block;border-radius:12px}
+figcaption{font-size:14px;color:#6B5E55;padding:8px 4px 2px}
+blockquote{margin:32px 0 0;max-width:760px;background:#fff;border-left:3px solid #8A5A3C;padding:20px 24px;font-size:17px}
+blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:#6B5E55}
+@media (max-width:900px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.g{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../../examples.html">← Все работы</a>
+  <h1>Telegram-бот «ЖД аналитика» с мини-приложением</h1>
+  <p class="lead">Аналитика рынка ж/д вагонов прямо в Telegram: бот присылает сводки, а мини-приложение собирает отчёты, прогнозы и справки по компаниям.</p>
+  <ul>
+    <li>Ставки и парк по месяцам, отчёты по типам вагонов за выбранный период — PDF в чат</li>
+    <li>Прогнозы ставок по трём сценариям и «второе мнение» от GPT</li>
+    <li>Справка по компании: финансы, суды, имущество, новости</li>
+    <li>Финмодели и стресс-тест лизинга с загрузкой Excel</li>
+  </ul>
+  <blockquote>«Стало намного интереснее, отлично придумано сравнение компаний между собой. Теперь можно увидеть, на чём строится прогноз и какие факторы влияют. Прогнозы по крытым и полувагонам стали достаточно близки к нашим оценкам.»<cite>Игорь С., специалист ж/д отрасли, тестировал бота</cite></blockquote>
+  <div class="g">
+    <figure><img src="market.webp" width="270" height="587" alt="Раздел «Рынок»"><figcaption>Раздел «Рынок»: отчёты по типам вагонов</figcaption></figure>
+    <figure><img src="report.webp" width="270" height="587" alt="Новый отчёт за период"><figcaption>Отчёт за период — PDF в чат</figcaption></figure>
+    <figure><img src="companies.webp" width="270" height="587" alt="Справка по компании"><figcaption>Справка по компании</figcaption></figure>
+  </div>
+</div>
+</body>
+</html>
