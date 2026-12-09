@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'wagonMonitorData';
+  const STORAGE_KEY = 'wagonMonitorData-demo';
   const wagonTypes = [
     { id: 'gondola', name: 'Полувагон', cargo: 'Уголь, руда, металл и строительные грузы' },
     { id: 'hopper', name: 'Зерновоз', cargo: 'Зерно и зерновые культуры' },
@@ -12,8 +12,8 @@
   const emptyData = function () {
     return { schemaVersion: 1, settings: { timezone: 'Europe/Moscow', updateDays: ['Monday', 'Wednesday'], updateTime: '08:00' }, wagonTypes, rateObservations: [], news: [], sources: [], tasks: [], notes: [], reports: [], currentUpdate: { status: 'planned' } };
   };
-  const argusSourceUrl = 'https://www.argusmedia.com/ru/methodology/methodology-listing';
-  const argusMarchRows = [
+  const demoSourceUrl = '';
+  const demoRows = [
     ['gondola', 610, 670, 'Полувагоны, 69 т, уголь, спот'],
     ['gondola', 570, 650, 'Полувагоны, 69 т, уголь, долгосрочные контракты'],
     ['gondola', 850, 910, 'Полувагоны, 75 т, уголь, спот'],
@@ -26,13 +26,13 @@
     ['platform', 740, 800, 'Фитинговые платформы, 60 футов'],
     ['platform', 960, 1110, 'Фитинговые платформы, 80 футов']
   ];
-  function seedArgusData() {
+  function seedDemoData() {
     if (data.rateObservations.length) return;
-    data.rateObservations = argusMarchRows.map(function (item, index) { const avg = (item[1] + item[2]) / 2; return { id: 'argus-march-2026-' + index, observationDate: '2026-03-24', publishedAt: '2026-03-24', wagonType: item[0], regionFrom: '', regionTo: '', direction: '', rateMin: item[1], rateAvg: avg, rateMax: item[2], median: avg, unit: 'RUB_PER_WAGON_DAY_EXCL_VAT', vatIncluded: false, sourceName: 'Argus, Логистика сухих грузов, 24.03.2026, стр. 34', sourceUrl: argusSourceUrl, evidenceType: 'commercial-report', evidenceNote: item[3] + '; исходный диапазон ' + item[1] + '-' + item[2] + ' руб./сутки без НДС; среднее и медиана рассчитаны как середина диапазона.', reliability: 'high', comment: 'Россия; регион и направление в исходной строке не указаны.', status: 'confirmed', receivedAt: new Date().toISOString() }; });
+    data.rateObservations = demoRows.map(function (item, index) { const avg = (item[1] + item[2]) / 2; return { id: 'demo-march-2026-' + index, observationDate: '2026-03-24', publishedAt: '2026-03-24', wagonType: item[0], regionFrom: '', regionTo: '', direction: '', rateMin: item[1], rateAvg: avg, rateMax: item[2], median: avg, unit: 'RUB_PER_WAGON_DAY_EXCL_VAT', vatIncluded: false, sourceName: 'Отраслевой обзор, 24.03.2026', sourceUrl: demoSourceUrl, evidenceType: 'commercial-report', evidenceNote: item[3] + '; исходный диапазон ' + item[1] + '-' + item[2] + ' руб./сутки без НДС; среднее и медиана рассчитаны как середина диапазона.', reliability: 'high', comment: 'Россия; регион и направление в исходной строке не указаны.', status: 'confirmed', receivedAt: new Date().toISOString() }; });
     data.news = [
-      { id: 'argus-news-1', publishedAt: '2026-03-24', title: 'Локальные дефициты парка поддержали ставки полувагонов', summary: 'Argus связывает мартовский рост ставок с ограниченной доступностью парка, задержками выгрузки в дальневосточных портах и сезонными факторами.', sourceName: 'Argus, Логистика сухих грузов, стр. 34-35', sourceUrl: argusSourceUrl, wagonTypes: ['gondola'], direction: 'east', impact: 'positive', status: 'included', addedAt: new Date().toISOString() },
-      { id: 'argus-news-2', publishedAt: '2026-03-24', title: 'Спрос на зерновозы в начале весны остается слабым', summary: 'В Argus указано, что средняя аренда хопперов-зерновозов снизилась на 15% к февралю; рынок описан как рынок покупателя.', sourceName: 'Argus, Логистика сухих грузов, стр. 36', sourceUrl: argusSourceUrl, wagonTypes: ['hopper'], direction: 'south', impact: 'negative', status: 'included', addedAt: new Date().toISOString() },
-      { id: 'argus-news-3', publishedAt: '2026-03-24', title: 'Спрос на крытые вагоны остается слабым', summary: 'Argus отмечает низкий спрос в первом квартале и ожидает сезонное оживление заявок с потеплением.', sourceName: 'Argus, Логистика сухих грузов, стр. 36', sourceUrl: argusSourceUrl, wagonTypes: ['covered'], direction: '', impact: 'negative', status: 'included', addedAt: new Date().toISOString() }
+      { id: 'demo-news-1', publishedAt: '2026-03-24', title: 'Локальные дефициты парка поддержали ставки полувагонов', summary: 'Аналитики связывают мартовский рост ставок с ограниченной доступностью парка, задержками выгрузки в дальневосточных портах и сезонными факторами.', sourceName: 'Отраслевой обзор', sourceUrl: demoSourceUrl, wagonTypes: ['gondola'], direction: 'east', impact: 'positive', status: 'included', addedAt: new Date().toISOString() },
+      { id: 'demo-news-2', publishedAt: '2026-03-24', title: 'Спрос на зерновозы в начале весны остается слабым', summary: 'В обзоре указано, что средняя аренда хопперов-зерновозов снизилась на 15% к февралю; рынок описан как рынок покупателя.', sourceName: 'Отраслевой обзор', sourceUrl: demoSourceUrl, wagonTypes: ['hopper'], direction: 'south', impact: 'negative', status: 'included', addedAt: new Date().toISOString() },
+      { id: 'demo-news-3', publishedAt: '2026-03-24', title: 'Спрос на крытые вагоны остается слабым', summary: 'Аналитики отмечают низкий спрос в первом квартале и ожидает сезонное оживление заявок с потеплением.', sourceName: 'Отраслевой обзор', sourceUrl: demoSourceUrl, wagonTypes: ['covered'], direction: '', impact: 'negative', status: 'included', addedAt: new Date().toISOString() }
     ];
     saveData();
   }
@@ -195,6 +195,6 @@
     document.getElementById('short-report-button').addEventListener('click', function () { showReport('short'); }); document.getElementById('full-report-button').addEventListener('click', function () { showReport('full'); }); document.getElementById('print-report-button').addEventListener('click', printReport); document.getElementById('export-json-button').addEventListener('click', exportJSON); document.getElementById('json-input').addEventListener('change', function (event) { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = function () { const error = importJSON(reader.result); if (error) window.alert(error); event.target.value = ''; }; reader.readAsText(file, 'UTF-8'); });
   }
 
-  loadData(); seedArgusData(); seedTasks(); populateWagonSelects(); bind(); renderAll();
+  loadData(); seedDemoData(); seedTasks(); populateWagonSelects(); bind(); renderAll();
 }());
 
