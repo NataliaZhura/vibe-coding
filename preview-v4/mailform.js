@@ -63,6 +63,7 @@
           body: JSON.stringify(payload), credentials: 'omit', signal: controller.signal });
         var result = await response.json();
         if (!response.ok || result.accepted !== true) throw new Error('not-accepted');
+        try { if (window.zhunaAnalytics) window.zhunaAnalytics('lead_success', payload.id); } catch (_) {}
         f.reset(); lastRequest = null;
         feedback('Заявка принята. Я отвечу по указанному контакту.', false);
       } catch (_) {
@@ -78,6 +79,7 @@
     var a = e.target.closest && e.target.closest('[data-lead-form]');
     if (!a || typeof HTMLDialogElement !== 'function') return;
     e.preventDefault(); opener = a; dlg = dlg || build(); dlg.showModal();
+    try { if (window.zhunaAnalytics) window.zhunaAnalytics('lead_form_open'); } catch (_) {}
     if (!busy) dlg.querySelector('input[name=n]').focus();
   });
 })();
