@@ -63,7 +63,7 @@ header nav a:hover{color:var(--text)}
 .hero-text{position:relative;z-index:1;padding-top:96px;padding-bottom:88px;width:100%}
 .hero-role{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#D9BFA6;margin:0 0 24px}
 .hero h1{font-size:clamp(28px,2.9vw,42px);line-height:1.12;text-transform:none;letter-spacing:0;max-width:min(760px,50vw);color:#fff}
-.hero-role .nw{white-space:nowrap}
+.hero-role .nw{white-space:normal}
 .hero h1 .ln{white-space:nowrap}
 @media (min-width:521px){.hero h1 .ln{display:block}}
 .hero .lead{color:#EDE3D9;font-size:15.5px;max-width:min(640px,50vw);margin:24px 0 36px}
@@ -71,7 +71,7 @@ header nav a:hover{color:var(--text)}
 .hero .btn-ghost:hover{background:#fff;color:var(--dark)}
 .actions{display:flex;flex-wrap:wrap;gap:14px}
 .facts{margin-top:36px;font-size:13px;line-height:1.6;color:#CDBFB2;max-width:min(680px,50vw)}
-.facts span{white-space:nowrap}
+.facts span{white-space:normal}
 .facts i{font-style:normal;color:#8F7E70;margin:0 10px}
 .facts p+p{margin-top:6px}
 @media (max-width:900px){.facts{max-width:none}}
