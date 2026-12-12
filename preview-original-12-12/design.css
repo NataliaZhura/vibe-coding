@@ -1170,6 +1170,16 @@ body .tasks-slide{height:calc(100svh - var(--home-header-height,68px) - 56px);mi
 .tasks-slide>.wrap{width:100%}
 body .tasks-slide .section-title{margin-bottom:20px}
 body .tasks-slide .recognition-label{margin-bottom:20px}
+body .tasks-slide .fit-results{margin-top:16px}
+body .tasks-slide .fit-results h4{margin:0 0 10px}
+body .tasks-slide .fit-benefits{margin:0}
+body .tasks-slide .fit-benefits li{padding-left:22px;margin-bottom:8px;font-weight:400}
+body .tasks-slide .fit-benefits li::before{content:'✓';top:0;font-size:inherit;color:var(--pale)}
+@media(min-width:1000px){
+ body .tasks-slide .fit-panel h3{margin-bottom:14px}
+ body .tasks-slide .fit-panel .format-topics{margin-bottom:14px}
+ body .tasks-slide .fit-panel li{margin-bottom:8px}
+}
 body .tasks-slide.comparison-reference h2{margin-bottom:10px}
 body .tasks-slide .comparison-intro{margin-bottom:18px}
 body .tasks-slide.comparison-reference figure img{max-height:calc(100svh - var(--home-header-height,68px) - 210px);object-fit:contain}
