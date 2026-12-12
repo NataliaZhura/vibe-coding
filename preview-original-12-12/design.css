@@ -1152,3 +1152,109 @@ body #about .reference-metrics{display:grid;grid-template-columns:repeat(4,minma
 body #about .reference-metrics>div{display:block;padding:0;border:0}
 body #about .reference-metrics b{font-size:24px!important}
 @media(max-width:650px){body #about .reference-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Only requested navigation/layout changes; source colours, photos and type remain. */
+[hidden]{display:none!important}
+template{display:none!important}
+body.revised-original header nav{gap:20px}
+.full-section-dialog{position:fixed;inset:var(--home-header-height,68px) auto 0 0;margin:0;padding:0;width:var(--section-width,100%);max-width:100%;height:calc(100svh - var(--home-header-height,68px));max-height:calc(100svh - var(--home-header-height,68px));border:0;overflow:auto;overscroll-behavior:contain;color:var(--text);background:var(--bg)}
+#roadmap-dialog{color:var(--bg);background:var(--dark)}
+body #roadmap-dialog #work{min-height:calc(100svh - var(--home-header-height,68px) - 12px)}
+.full-section-dialog .btn{width:auto}
+dialog .section-close{position:fixed;top:calc(var(--home-header-height,68px) + 8px);right:12px;width:44px;height:44px;padding:0;background:var(--bg);color:var(--text);border:0;font-size:28px;z-index:5}
+#roadmap-dialog .section-close{background:var(--dark);color:var(--bg)}
+.task-tabs{height:56px;display:flex;align-items:center;justify-content:center;gap:26px;padding:0 62px 0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.task-tabs button{font:500 14px/1.4 Montserrat,sans-serif;background:none;border:0;border-bottom:1px solid transparent;min-height:44px;padding:8px 0;color:var(--text);cursor:pointer}
+.task-tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}
+body .tasks-slide{height:calc(100svh - var(--home-header-height,68px) - 56px);min-height:0;padding:16px 0;overflow:auto;overscroll-behavior:contain;display:flex;align-items:center}
+.tasks-slide>.wrap{width:100%}
+body .tasks-slide .section-title{margin-bottom:20px}
+body .tasks-slide .recognition-label{margin-bottom:20px}
+body .tasks-slide.comparison-reference h2{margin-bottom:10px}
+body .tasks-slide .comparison-intro{margin-bottom:18px}
+body .tasks-slide.comparison-reference figure img{max-height:calc(100svh - var(--home-header-height,68px) - 210px);object-fit:contain}
+body .full-section-dialog .portrait-zoom{position:static!important;inset:auto!important;width:100%!important;height:auto!important;padding:0!important;display:block;background:none}
+body .tasks-slide.comparison-reference figure img{max-height:calc(100svh - var(--home-header-height,68px) - 240px)}
+body .tasks-slide .comparison-split td,body .tasks-slide .comparison-split th{padding:9px 0}
+body .approach-without-photo .comparison-split{display:block;max-width:980px;margin-inline:auto}
+body .approach-without-photo .comparison-table-wrap{width:100%}
+/* All service headings are visible at once; full bodies open without shifting the list. */
+body.services-page main{min-height:calc(100svh - var(--home-header-height,68px))}
+body .services-overview{padding:8px 0}
+body .services-overview .section-title{display:block;text-align:left;margin:0 0 8px}
+body .services-overview .section-title>p,body .services-overview .section-title>i{display:none}
+body .services-overview .section-title h2{margin:0}
+body .services-overview .service-group{padding:4px 0;gap:50px}
+body .services-overview .group-intro{position:static}
+body .services-overview .group-intro p{display:none}
+body .services-overview summary,body .services-overview details:first-child summary{min-height:37px;padding:5px 0;align-items:center}
+body .services-overview summary,body .services-overview summary span,body .services-overview .group-intro h3{font-size:20px!important;font-weight:600!important;line-height:1.35!important}
+.new-detail-dialog{position:fixed;inset:0;margin:auto;padding:20px 30px 28px;width:min(960px,94vw);max-width:94vw;max-height:92svh;color:var(--text);background:var(--bg);overscroll-behavior:contain}
+.new-dialog-bar{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:-20px;background:var(--bg);z-index:4;margin-bottom:12px}
+body .new-dialog-bar button{position:static!important;border:0;background:none;color:var(--text);width:auto;min-width:44px;height:44px;font-size:14px;cursor:pointer}
+body .new-dialog-bar button[data-close]{margin-left:auto;font-size:28px}
+body .new-detail-dialog h2{font-size:26px!important;line-height:1.25!important;margin:0 0 20px;text-align:left}
+body .new-detail-dialog h3{font-size:20px!important;margin:24px 0 12px}
+body .new-detail-dialog p,body .new-detail-dialog li{font-size:16px!important;line-height:1.5!important;margin-bottom:14px}
+.new-detail-dialog ul,.new-detail-dialog ol{padding-left:22px;margin-bottom:18px}
+body #service-dialog .service-body{max-width:none;padding-bottom:0}
+body #service-dialog .service-body>div{max-height:none;overflow:visible;padding:0}
+body #service-dialog .service-duration{font-size:16px!important}
+.new-detail-dialog .service-link{font:600 20px/1.35 Montserrat,sans-serif;display:flex;justify-content:space-between;gap:20px;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 0;min-height:62px;width:100%;text-align:left;color:var(--text);cursor:pointer}
+.new-detail-dialog .detail-actions{margin-top:24px}
+.new-detail-dialog .detail-photo{max-height:70svh;object-fit:contain;width:100%}
+.new-detail-dialog .case-task{border-bottom:1px solid var(--line);padding-bottom:18px}
+.new-detail-dialog .btn{min-height:48px}
+.new-detail-dialog .experience-topics{padding-left:22px}
+/* The user-selected photo/metrics/buttons block replaces the carousel. */
+body #portfolio.portfolio-profile{height:auto;min-height:calc(100svh - var(--home-header-height,68px));padding:24px 0;overflow:visible}
+body #portfolio.portfolio-profile>.wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.95fr);grid-template-rows:none;gap:76px;height:auto;align-items:center}
+.portfolio-profile figure{margin:0}
+.portfolio-profile .portrait-zoom{border:0;background:none;padding:0;display:block;width:100%}
+body .portfolio-profile figure img{width:100%;height:auto;max-height:calc(100svh - var(--home-header-height,68px) - 48px);object-fit:contain;object-position:top}
+.portrait-crop{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:591/864}
+body .portfolio-profile .portrait-crop img,body .new-detail-dialog .portrait-crop img{position:absolute;left:0;top:-18.981482%;width:100%;height:auto;max-height:none;object-fit:initial}
+.new-detail-dialog .portrait-crop{width:min(420px,50vh);margin-inline:auto}
+.new-detail-dialog .contact-reference>.wrap{grid-template-columns:1fr;max-width:960px}
+.portfolio-profile h1{margin-bottom:16px}
+body .profile-statement{font-size:20px!important;font-weight:600;line-height:1.4!important;margin-bottom:16px}
+.profile-statement span{color:var(--accent)}
+.experience-copy>p{margin-bottom:18px}
+body #portfolio .experience-context{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:18px 0;margin:20px 0}
+.experience-copy>h3{margin:0 0 12px}
+.page-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.page-actions .btn{padding-inline:20px;font-size:12px}
+body .btn.button .button-label{font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important}
+body .gtlk-experience{padding:32px 0 48px;scroll-margin-top:calc(var(--home-header-height,68px) + 12px)}
+.gtlk-experience>.wrap{border-top:1px solid var(--line);padding-top:28px}
+.gtlk-experience h2{margin-bottom:20px}
+body .gtlk-experience .gtlk-intro{font-size:16px!important;max-width:900px;margin-bottom:20px}
+body .gtlk-experience .gtlk-context{font-size:14px!important;font-weight:600;color:var(--muted);margin:0 0 16px}
+.gtlk-publications{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.gtlk-publications article{min-width:0;border-top:1px solid var(--line);padding-top:18px}
+body .gtlk-publications h3{font-size:20px!important;margin-bottom:12px}
+body .gtlk-publications p{font-size:16px!important;line-height:1.55!important;margin-bottom:16px}
+.gtlk-source{font-size:14px;font-weight:500;line-height:1.6;color:var(--accent);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;display:inline-block;padding-block:8px;min-height:44px}
+.gtlk-report-source{margin-top:18px}
+@media(max-width:999px){body #portfolio.portfolio-profile>.wrap{gap:32px;grid-template-columns:minmax(0,.8fr) minmax(0,1.8fr)}}
+@media(max-width:700px){
+ body .tasks-slide{display:block;padding:24px 0}
+ .task-tabs{gap:10px;justify-content:start;padding-left:14px;padding-right:52px;height:72px}
+ .task-tabs button{font-size:12px;line-height:1.35}
+ body .tasks-slide{height:calc(100svh - var(--home-header-height,64px) - 72px)}
+ body .services-overview{padding:24px 0}
+ body .services-overview .service-group{grid-template-columns:1fr;gap:8px;padding:18px 0}
+ body .services-overview summary,body .services-overview details:first-child summary{min-height:52px;padding-block:12px}
+ .new-detail-dialog{padding:18px 20px}
+ .new-dialog-bar{top:-18px}
+ body .new-detail-dialog h2{font-size:24px!important}
+ body #portfolio.portfolio-profile>.wrap{display:block}
+ .portfolio-profile figure{float:right;width:84px;margin:0 0 16px 16px}
+ body .portfolio-profile figure img{height:118px;object-fit:cover;object-position:top}
+ .portfolio-profile h1{min-height:118px}
+ body #portfolio .experience-context{gap:12px;padding:14px 0;margin:18px 0;clear:both}
+ .page-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .page-actions .btn{padding:10px 12px;font-size:12px;min-width:0}
+ .page-actions .btn-main{grid-column:1/-1}
+ .gtlk-publications{grid-template-columns:1fr;gap:24px}
+}
