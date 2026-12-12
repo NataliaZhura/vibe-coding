@@ -1319,13 +1319,17 @@ body .legal-document h2{font-size:22px!important;margin:28px 0 12px}
 .legal-document a{color:var(--accent);overflow-wrap:anywhere}
 .career-portrait{float:right;width:220px;margin:0 0 20px 26px}
 .crossed-portrait{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:591/868}
-body .crossed-portrait img{position:absolute;top:-18.43318%;left:0;width:100%;height:auto;max-height:none;object-fit:initial}
+.portfolio-profile .crossed-portrait{position:relative;inset:auto;padding:0;background:none;font-size:inherit}
+body .crossed-portrait img,body .portfolio-profile .crossed-portrait img{position:absolute;top:-18.43318%;left:0;width:100%;height:auto;max-height:none;object-fit:initial}
+.new-detail-dialog .crossed-portrait{width:min(420px,50vh,100%);margin-inline:auto}
+.career-results-title{clear:both;padding-top:10px}
 .career-contributions-title{clear:both;padding-top:10px}
 .career-ease{clear:both;padding-top:8px}
-.career-preamble{margin:0 0 28px;padding:16px 20px;border-left:3px solid var(--accent);background:var(--soft)}
-.career-preamble blockquote{margin:0 0 8px;font-size:23px;line-height:1.4;font-weight:500}
-body .career-preamble p{font-size:12px!important;line-height:1.5!important;margin:0;color:var(--muted)}
-.career-preamble a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+body .hero .hero-preamble{max-width:min(640px,50vw);margin:0 0 20px;color:#EDE3D9}
+.hero-preamble blockquote{margin:0 0 4px;font-size:17px;font-weight:400;line-height:1.45}
+.hero-preamble figcaption{font-size:12px;line-height:1.4}
+@media(max-width:900px){body .hero .hero-preamble{max-width:none}}
+@media(max-width:520px){body .hero .hero-preamble{order:0}}
 @media(min-width:1000px){
  body .tasks-slide.fit-reference{padding-block:12px}
  body .tasks-slide .fit-panel{padding-block:18px}
