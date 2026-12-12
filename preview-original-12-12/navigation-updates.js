@@ -19,7 +19,7 @@
   const detail=e.target.closest('[data-detail]');if(detail){e.preventDefault();e.stopPropagation();closeMenu();showDetail(detail.dataset.detail);return}
   if(e.target.closest('[data-detail-back]')){const entry=detailHistory.pop();if(entry){renderDetail(entry.id);detailDialog.scrollTop=entry.scrollTop}return}
   if(e.target.closest('[data-service-back]')){const id=serviceHistory.pop();if(id)renderService(id);return}
-  const lead=e.target.closest('[data-lead-form]');if(lead&&(detailDialog.contains(lead)||serviceDialog.contains(lead))){e.preventDefault();open(document.getElementById('lead-modal'));return}
+  const lead=e.target.closest('[data-lead-form]');if(lead){e.preventDefault();e.stopPropagation();const modal=document.getElementById('lead-modal'),topic=lead.dataset.inquiryTopic;modal.querySelector('h2').textContent=topic?'Запись на диагностику':'Заявка на консультацию';if(topic&&!modal.querySelector('[name="task"]').value.trim())modal.querySelector('[name="task"]').value=topic;open(modal);return}
   const page=e.target.closest('a[href^="services.html"],a[href^="experience.html"]');if(page)for(const d of [tasks,detailDialog])if(d.open)d.close();
  },true);
  document.addEventListener('submit',e=>{

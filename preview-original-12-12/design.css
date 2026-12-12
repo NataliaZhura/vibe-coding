@@ -1196,7 +1196,7 @@ body .approach-without-photo .comparison-table-wrap{width:100%}
 /* All service headings are visible at once; full bodies open without shifting the list. */
 body.services-page main{min-height:calc(100svh - var(--home-header-height,68px))}
 body .services-overview{padding:8px 0}
-body .services-overview .section-title{display:block;text-align:left;margin:0 0 8px}
+body .services-overview .section-title{display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;margin:0 0 20px;flex-wrap:wrap}
 body .services-overview .section-title>p,body .services-overview .section-title>i{display:none}
 body .services-overview .section-title h2{margin:0}
 body .services-overview .service-group{padding:4px 0;gap:50px}
@@ -1204,6 +1204,12 @@ body .services-overview .group-intro{position:static}
 body .services-overview .group-intro p{display:none}
 body .services-overview summary,body .services-overview details:first-child summary{min-height:37px;padding:5px 0;align-items:center}
 body .services-overview summary,body .services-overview summary span,body .services-overview .group-intro h3{font-size:20px!important;font-weight:600!important;line-height:1.35!important}
+body .services-overview summary>span{flex:1;min-width:0}
+body .services-overview summary .service-price{flex:none;color:var(--text);white-space:nowrap;margin-left:auto}
+body .new-detail-dialog p.service-price-detail{font-weight:600;margin-top:22px}
+.service-booking{margin-top:20px}
+body .fit-panel-2 .diagnosis-fit-cta{margin-top:28px;background:var(--bg);color:var(--text);border:1px solid var(--bg);white-space:normal;line-height:1.3!important}
+@media(max-width:700px){body .services-overview summary{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:5px}body .services-overview summary>span{grid-column:1;grid-row:1}body .services-overview summary .service-price{grid-column:1;grid-row:2;margin:0;justify-self:start}body .services-overview summary::after{grid-column:2;grid-row:1 / span 2}body .services-overview .section-title>.btn{font-size:12px}}
 .new-detail-dialog{position:fixed;inset:0;margin:auto;padding:20px 30px 28px;width:min(960px,94vw);max-width:94vw;max-height:92svh;color:var(--text);background:var(--bg);overscroll-behavior:contain}
 .new-dialog-bar{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:-20px;background:var(--bg);z-index:4;margin-bottom:12px}
 body .new-dialog-bar button{position:static!important;border:0;background:none;color:var(--text);width:auto;min-width:44px;height:44px;font-size:14px;cursor:pointer}
@@ -1323,6 +1329,8 @@ body .legal-document h2{font-size:22px!important;margin:28px 0 12px}
 .legal-document p{margin-bottom:16px}
 .legal-document a{color:var(--accent);overflow-wrap:anywhere}
 .career-portrait{float:right;width:220px;margin:0 0 20px 26px}
+.glasses-portrait{display:block;aspect-ratio:2/3;overflow:hidden}
+body .career-portrait .glasses-portrait img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;transform:scale(1.012)}
 .crossed-portrait{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:591/868}
 .portfolio-profile .crossed-portrait{position:relative;inset:auto;padding:0;background:none;font-size:inherit}
 body .crossed-portrait img,body .portfolio-profile .crossed-portrait img{position:absolute;top:-18.43318%;left:0;width:100%;height:auto;max-height:none;object-fit:initial}
@@ -1401,10 +1409,13 @@ body .hero h1{font-size:clamp(28px,2.9vw,42px)!important;font-weight:500!importa
 body h2,body .new-detail-dialog h2{font-size:clamp(28px,3.4vw,44px)!important;line-height:1.15!important;letter-spacing:0!important}
 body .portfolio-profile h1{font-size:clamp(28px,3.4vw,44px)!important}
 body h3,body .new-detail-dialog h3,body .services-overview .group-intro h3,body .services-overview summary,body .services-overview summary span,body .service-link{font-size:22px!important;line-height:1.15!important}
+body #services.services-overview summary,body #services.services-overview summary>span,body #services.services-overview .group-intro h3{font-family:"Playfair Display",Georgia,serif!important;font-size:22px!important;font-weight:500!important}
 body h4{font-size:17px!important;line-height:1.4!important}
 body p,body li,body .new-detail-dialog p,body .new-detail-dialog li{font-size:17px!important;font-weight:400;line-height:1.6!important}
 body .hero .lead,body .hero .hero-ai{font-size:15.5px!important;font-weight:400;line-height:1.6!important}
-body .recognition-card>p{font-size:17px!important;font-weight:350;line-height:1.6!important}
+body .recognition-card>p{font-size:19px!important;font-weight:500;line-height:1.6!important}
+body .career-publication h4,body .career-publication h4 *{font-weight:700!important}
+body .services-overview .service-price{font-family:"Montserrat",system-ui,sans-serif!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.4!important}
 body .btn{font-size:14px;font-weight:500!important;line-height:1!important;letter-spacing:.06em!important}
 body header .head .btn{font-size:14px;letter-spacing:.05em!important}
 body header nav a,body footer nav a{font-size:14px!important;font-weight:400}
@@ -1414,3 +1425,4 @@ body .recognition-center h2{font-size:clamp(28px,2.7vw,39px)!important;line-heig
 @media(max-width:650px){body .header-identity .header-name{font-size:19px!important}}
 @media(max-width:520px){:root{--font-body:16px}body,body p,body li,body .new-detail-dialog p,body .new-detail-dialog li{font-size:16px!important}body .hero h1{font-size:6.6vw!important}}
 @media(max-width:380px){body header nav a{font-size:11px!important}}
+@media(max-width:520px){body .recognition-card>p{font-size:17px!important;font-weight:500}}
