@@ -1157,6 +1157,12 @@ body #about .reference-metrics b{font-size:24px!important}
 [hidden]{display:none!important}
 template{display:none!important}
 body.revised-original header nav{gap:20px}
+body header .head .header-identity{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:330px;white-space:normal;color:var(--text);font-size:20px!important;line-height:1.2!important;flex:0 1 auto}
+.header-identity .header-name{font-size:20px!important;line-height:1.2;font-weight:500;white-space:nowrap}
+.header-identity .header-specialty{font-size:12px!important;line-height:1.3;font-weight:400;white-space:nowrap}
+@media(max-width:650px){.header-identity .header-name{font-size:18px!important}.header-identity .header-specialty{font-size:11px!important}}
+body .hero h1{font-weight:500!important}
+body .recognition-card>p{color:#111;font-weight:400}
 .full-section-dialog{position:fixed;inset:var(--home-header-height,68px) auto 0 0;margin:0;padding:0;width:var(--section-width,100%);max-width:100%;height:calc(100svh - var(--home-header-height,68px));max-height:calc(100svh - var(--home-header-height,68px));border:0;overflow:auto;overscroll-behavior:contain;color:var(--text);background:var(--bg)}
 #roadmap-dialog{color:var(--bg);background:var(--dark)}
 body #roadmap-dialog #work{min-height:calc(100svh - var(--home-header-height,68px) - 12px)}
