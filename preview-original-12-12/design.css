@@ -1263,6 +1263,12 @@ body .home-slide .fit-results h4{margin:0 0 10px}
 body .home-slide .fit-benefits{margin:0}
 body .home-slide .fit-benefits li{padding-left:22px;font-weight:400}
 body .home-slide .fit-benefits li::before{content:'✓';top:0;font-size:inherit;color:var(--pale)}
+/* Keep tasks and results in two matching columns, with uniform list typography. */
+body .fit-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body .fit-reference .fit-panel li{font-weight:400;color:inherit}
+body .fit-reference .fit-panel h3{color:inherit}
+body .fit-reference .fit-benefits li::before{content:'✓';top:0;font-size:inherit;color:inherit}
+@media(max-width:700px){body .fit-reference-grid{grid-template-columns:1fr}}
 .portfolio-profile h2{margin-bottom:16px}
 body .home-contacts{display:flex;align-items:center;padding-block:40px}
 body .home-contacts>.wrap{width:100%;grid-template-columns:1fr 1fr;align-items:center;gap:80px}
