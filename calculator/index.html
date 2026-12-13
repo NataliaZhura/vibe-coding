@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скрытые потери бизнеса</title>
+<meta name="claude:search" content="Калькулятор на одной странице для собственника бизнеса любого размера: шесть зон — деньги на глазок, оборот и доход, час собственника, приборная панель, бизнес без собственника, постоянные клиенты. В каждой человек вписывает одну-две простые цифры, а страница делает расчёт, который обычно никто не делает: сколько на самом деле съедает скидка, сколько стоят долги клиентов и запасы, во что обходится новый клиент и час собственника. Итог — скрытые потери за год.">
+<style>
+:root{color-scheme:light;--bg:#F7F3EE;--ink:#2B2420;--soft:#6B5E55;--card:#ffffff;--line:#E3D8CC;--teal:#8A5A3C;--warm:#EFE6DC;--hot:#8A5A3C;--navy:#3A2A20}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px)}
+button{font:600 15px Inter,Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+input{font:16px Inter,Arial,sans-serif;min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;text-align:right}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 28px;align-items:end;margin-bottom:16px}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
+.head h1{font-size:clamp(30px,4.5vw,46px)}
+.head p{margin:8px 0 0;color:var(--soft);max-width:62ch}
+.base{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.base label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.base small{display:block;font-size:13px;color:var(--soft);margin-top:3px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.note{font-size:14px;color:var(--soft)}
+</style>
+<header class="head">
+<div>
+<h1>Скрытые потери бизнеса</h1>
+<p>Шесть зон, о которых мы говорили в эфире. В каждой — одна-две простые цифры. Расчёт, который обычно никто не делает, калькулятор сделает за вас и покажет, сколько денег уходит незаметно за год.</p>
+<div class="acts"><button id="ex" type="button">Пример</button><button id="clr" type="button">Очистить</button><span class="note" id="exnote">Сейчас вписан пример, цифры условные.</span></div>
+</div>
+<div class="base">
+<div><label for="m">Маржа, %</label><input id="m" inputmode="decimal" autocomplete="off"><small>Сколько из 100 ₽ продажи остаётся после себестоимости</small></div>
+<div><label for="r">Цена денег, % в год</label><input id="r" inputmode="decimal" autocomplete="off"><small>Ставка по вашему кредиту или вкладу</small></div>
+</div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.zones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.zones{grid-template-columns:minmax(0,1fr)}}
+.z{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.z .el{font-size:13px;font-weight:600;color:var(--teal);margin:0}
+.z h3{font-size:18px}
+.z label{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.z .out{font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:700;color:var(--hot);margin:4px 0 0}
+.z.opp .out{color:var(--teal)}
+.z .why{font-size:14px;margin:0;color:var(--ink)}
+.z.top{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot) inset}
+</style>
+<div class="grid">
+<div class="zones" id="zones"></div>
+
+<style>
+.sum{background:var(--navy);color:#EFE6DC;border-radius:16px;padding:18px;position:sticky;top:12px}
+@media(max-width:1000px){.sum{position:static}}
+.sum h2{color:#fff;font-size:20px}
+.big{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,4vw,44px);font-weight:700;color:#E0B48A;margin:8px 0 2px;line-height:1}
+.opp2{background:#2B1E16;border-radius:12px;padding:10px 12px;margin:12px 0}
+.opp2 b{font-family:Georgia,'Times New Roman',serif;font-size:22px;color:#E0B48A}
+.list{margin:8px 0 0;padding-left:18px;font-size:14px}
+.cta{font-size:14px;margin:12px 0 0}
+.cta a{color:#E0B48A;font-weight:600}
+</style>
+<aside class="sum" aria-live="polite">
+<h2>Скрытые потери за год</h2>
+<p class="big" id="tot">0 ₽</p>
+<p style="margin:0;font-size:14px">в пяти зонах</p>
+<ol class="list" id="list"></ol>
+<div class="opp2"><span style="font-size:14px">И отдельно — цена двух недель без вас:</span><br><b id="opp">0 ₽</b><span style="font-size:14px"> выручки</span></div>
+<p class="cta">Это ориентир, а не отчёт. Разобрать свои цифры за 30 минут: напишите <a href="https://t.me/NATALIA19770712">@NATALIA19770712</a> слово «СТРАТЕГ» · <a href="https://zhuna77.ru">zhuna77.ru</a></p>
+</aside>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const num=s=>{const n=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(n)&&n>0?n:0};
+const R=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const P=n=>(Math.round(n*10)/10).toLocaleString('ru-RU')+'%';
+const Z=[
+{id:'prod',el:'Деньги на глазок',t:'Скидка съедает больше, чем кажется',f:[['p1','Продажи со скидкой в месяц, ₽'],['p2','Скидка, %']],
+c:(v,m)=>{const d=v.p2/100,loss=v.p1*d*12;const k=m>d?m/(m-d):0;return{val:loss,why:m>d?`Чтобы заработать столько же, сколько без скидки, нужно продать в ${k.toLocaleString('ru-RU',{maximumFractionDigits:1})} раза больше.`:'Скидка больше маржи: каждая такая продажа в минус.'}}},
+{id:'strat',el:'Оборот и доход',t:'Долги клиентов тоже стоят денег',f:[['s1','Сколько вам в среднем должны клиенты, ₽']],
+c:(v,m,r)=>({val:v.s1*r,why:`Продажа есть, а денег нет: отсрочка — это бесплатный кредит клиенту. Вы платите за него по своей ставке: ${P(r*100)} в год.`})},
+{id:'infl',el:'Ваш час',t:'Ваш час — самый дорогой',f:[['i1','Часов в неделю на рутину'],['i2','Ваш желаемый доход в месяц, ₽']],
+c:v=>{const h=v.i2/160;return{val:v.i1*48*h,why:`Ваш час стоит ${R(h)}. Рутина, которую могли бы делать другие или ИИ, съедает эти часы каждую неделю.`}}},
+{id:'money',el:'Приборная панель',t:'Плата за то, что узнали поздно',f:[['d1','Пени, штрафы, проценты по срочным займам за год, ₽']],
+c:v=>({val:v.d1,why:'Эти деньги платят, когда о нехватке денег узнают в последний момент. Еженедельная проверка цифр видит это за месяц.'})},
+{id:'brand',el:'Бизнес без вас',t:'Цена двух недель без вас',f:[['b1','Выручка в месяц, ₽'],['b2','На сколько просядет без вас, %']],opp:1,
+c:v=>({val:v.b1*v.b2/100/2,why:'Столько выручки бизнес может потерять, если вы заболеете на две недели. Это не годовая потеря, а цена того, что всё держится на вас.'})},
+{id:'aud',el:'Клиенты, которые уже у вас',t:'Новый клиент дороже, чем кажется',f:[['a1','Реклама в месяц, ₽'],['a2','Новых клиентов в месяц'],['a3','Средний чек, ₽']],
+c:(v,m)=>{if(!v.a2)return{val:0,why:'Впишите, сколько новых клиентов приходит в месяц.'};const cac=v.a1/v.a2,pr=v.a3*m,diff=cac-pr;return{val:diff>0?diff*v.a2*12:0,why:diff>0?`Клиент стоит ${R(cac)}, а первая покупка приносит ${R(pr)} прибыли. Каждый новый в минус ${R(diff)}, пока не купит снова. Поэтому постоянные клиенты — самые выгодные.`:`Клиент стоит ${R(cac)}, а первая покупка приносит ${R(pr)}. Реклама окупается сразу.`}}}
+];
+const EX={m:30,r:20,p1:200000,p2:15,s1:400000,i1:6,i2:150000,d1:40000,b1:1000000,b2:50,a1:50000,a2:20,a3:6000};
+$('zones').innerHTML=Z.map(z=>`<div class="z${z.opp?' opp':''}" id="z-${z.id}"><p class="el">${z.el}</p><h3>${z.t}</h3>${z.f.map(([id,l])=>`<label>${l}<input id="${id}" inputmode="decimal" autocomplete="off"></label>`).join('')}<p class="out" id="o-${z.id}">0 ₽</p><p class="why" id="w-${z.id}"></p></div>`).join('');
+const ids=['m','r',...Z.flatMap(z=>z.f.map(f=>f[0]))];
+const small=['m','r','p2','b2','a2','i1'];
+const fmt=el=>{const n=num(el.value);if(n&&!small.includes(el.id))el.value=Math.round(n).toLocaleString('ru-RU')};
+function run(){
+const v={};ids.forEach(i=>v[i]=num($(i).value));
+const m=v.m/100,r=v.r/100;let tot=0,opp=0;const res=[];
+Z.forEach(z=>{const o=z.c(v,m,r);$('o-'+z.id).textContent=R(o.val)+(z.opp?'':' в год');$('w-'+z.id).textContent=o.why;$('z-'+z.id).classList.remove('top');if(z.opp)opp+=o.val;else{tot+=o.val;res.push({z,v:o.val})}});
+res.sort((a,b)=>b.v-a.v);
+if(res[0]&&res[0].v>0)$('z-'+res[0].z.id).classList.add('top');
+$('tot').textContent=R(tot);$('opp').textContent=R(opp);
+$('list').innerHTML=res.filter(x=>x.v>0).map(x=>`<li>${x.z.el}: ${R(x.v)}</li>`).join('');
+}
+function fill(o){ids.forEach(i=>{$(i).value=o[i]!=null?o[i]:'';fmt($(i))});run()}
+document.addEventListener('input',e=>{if(e.target.tagName==='INPUT'){$('exnote').hidden=true;run()}});
+document.addEventListener('focusout',e=>{if(e.target.tagName==='INPUT')fmt(e.target)});
+$('ex').addEventListener('click',()=>{fill(EX);$('exnote').hidden=false});
+$('clr').addEventListener('click',()=>{fill({});$('exnote').hidden=true;$('m').focus()});
+fill(EX);
+}
+</script>
+</body>
+</html>
