@@ -78,6 +78,22 @@ const GROUP_API = (() => {
   const totals=complete?Object.fromEntries(['tax','vat','profit'].map(k=>[k,money(covered.reduce((a,x)=>a+x.estimate[k],0))])):null;
   return {companies,totals,complete,calculated:covered.length};
  }
- return {company,group,regimes,months,period,plan};
+ // Simulations under the same budget. We never change an actual regime selected by the owner.
+ function alternatives(row,year){
+  const cols=['ud','up','o','ad','ap'], types=['free','special','normal'];
+  const matrix=types.map(type=>cols.map(regime=>{
+   if(regime==='o'&&type!=='normal'||regime.startsWith('a')&&type!=='free')return null;
+   const v=company({...row,regime,vatPolicy:type==='free'?'':type},year);
+   if(regime.startsWith('u')){
+    const exempt=v.firstVat===null&&v.estimate;
+    if((type==='free'&&!exempt)||(type!=='free'&&exempt))return null;
+   }
+   return v.estimate?{...v,type}:null;
+  }));
+  const applicable=matrix.flat().filter(Boolean).sort((a,b)=>b.estimate.profit-a.estimate.profit);
+  const best=applicable[0]??null,worst=applicable[applicable.length-1]??null;
+  return {matrix,best,worst,applicable};
+ }
+ return {company,group,alternatives,regimes,months,period,plan};
 })();
 if(typeof module!=='undefined')module.exports=GROUP_API;

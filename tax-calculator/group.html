@@ -1,21 +1,30 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Налоговый калькулятор · Группа компаний</title><link rel="stylesheet" href="group.css?v=1"></head>
+<title>Налоговый калькулятор · Группа компаний</title><link rel="stylesheet" href="group.css?v=2"></head>
 <body><header><div class="wrap bar"><a href="./" class="brand">Наталья Журавлёва <span>/</span> Минус лишнее</a><nav aria-label="Разделы калькулятора"><a href="./">Одна компания</a><a href="./group.html" aria-current="page">Группа компаний</a></nav></div></header>
-<main class="wrap"><div class="intro"><div><p class="kicker">ФИНАНСОВЫЙ АНАЛИЗ · НАЛОГИ</p><h1>Налоговый калькулятор</h1><p>Сравни компании на разных режимах и посмотри, в каком месяце возникнет НДС у каждой.</p></div><div class="year"><label for="group-year">Год расчёта</label><select id="group-year"><option value="2027" selected>2027</option><option value="2026">2026</option></select></div></div>
+<main class="wrap"><div class="intro"><div><p class="kicker">ФИНАНСОВЫЙ АНАЛИЗ · НАЛОГИ</p><h1>Какая система налогообложения оставит вам больше денег</h1><p>Все сценарии видны одновременно. Для группы сравни действующие режимы и посмотри, в каком месяце возникает НДС.</p></div><div class="year"><label for="group-year">Год расчёта</label><select id="group-year"><option value="2027" selected>2027</option><option value="2026">2026</option></select></div></div>
 <div class="layout"><section class="panel inputs"><div class="section-head"><h2>Компании и исходные данные</h2><span id="n-companies"></span></div>
 <p class="sub">Пример уже заполнен. Можно исправить цифры или добавить свои компании. Данные остаются в памяти страницы только до закрытия или обновления.</p>
 <div id="companies"></div><button id="add" type="button" class="button">＋ Добавить компанию</button></section>
 <section class="panel results" id="report"><div class="section-head"><div><p class="kicker">СРАВНЕНИЕ ГРУППЫ</p><h2>Налоги и чистая прибыль · <span id="report-year">2027</span></h2></div><button id="print" type="button" class="button">Печать справки / PDF</button></div>
 <p class="sub">Сравниваются выбранные режимы. Лимиты применяются к каждому независимому налогоплательщику, не к сумме группы.</p>
+<section class="scenario-panel" aria-labelledby="matrix-title">
+<div class="section-head"><div><p class="kicker">ЛУЧШИЙ СЦЕНАРИЙ ДЛЯ 1 КОМПАНИИ</p><h3 id="matrix-title">Чистая прибыль по режимам</h3></div><label class="matrix-select">Компания<select id="matrix-company" aria-label="Компания для матрицы"></select></label></div>
+<div id="best-card" class="best-card"></div>
+<div class="overflow"><table class="matrix"><thead><tr><th>Ставка НДС</th><th>УСН<br>Доходы</th><th>УСН<br>Доходы − расходы</th><th>ОСНО</th><th>АУСН<br>Доходы</th><th>АУСН<br>Доходы − расходы</th></tr></thead><tbody id="matrix-body"></tbody></table></div>
+<p class="sub small" id="matrix-detail">В клетках — чистая прибыль по сценарию. Нажми на сумму, чтобы увидеть налог и НДС. «—» означает, что вариант не рассчитан или неприменим.</p>
+</section>
+<div class="section-head group-head"><h3>Сравнение доходов и расходов компаний группы</h3><label class="group-mode">Показать суммы<select id="total-mode"><option value="actual">Действующие режимы</option><option value="best">Лучшие по расчёту</option></select></label></div><p id="printed-mode" class="sub"></p>
 <div id="totals" class="metrics"></div>
-<h3>Сравнение компаний</h3><div class="overflow"><table class="comparison"><thead><tr><th scope="col">Компания и режим</th><th scope="col">Доход без НДС</th><th scope="col">Налог*</th><th scope="col">НДС, сальдо*</th><th scope="col">Чистая прибыль*</th><th scope="col">Когда возникает НДС</th></tr></thead><tbody id="comparison"></tbody></table></div>
-<h3>Календарь НДС по компаниям</h3><div class="overflow"><table class="calendar"><thead><tr id="calendar-head"><th scope="col">Компания</th></tr></thead><tbody id="calendar"></tbody></table></div>
+<div class="overflow"><table class="comparison"><thead><tr><th scope="col">Компания<br>Режим в расчёте</th><th scope="col">Выручка без НДС</th><th scope="col">Расходы и взносы*</th><th scope="col">Лучший расчётный режим</th><th scope="col">Налог за год*</th><th scope="col">НДС, сальдо*</th><th scope="col">Чистая прибыль*</th><th scope="col">Когда возникает НДС</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="sub small">«Лучший» здесь означает максимум прибыли в модели среди рассчитанных вариантов, а не право применять режим. Календарь НДС ниже всегда относится к действующим режимам.</p>
+<h3>Выводы для руководителя</h3><ul id="conclusions" class="conclusions"></ul>
+<h3>Календарь НДС по действующим режимам</h3><div class="overflow"><table class="calendar"><thead><tr id="calendar-head"><th scope="col">Компания</th></tr></thead><tbody id="calendar"></tbody></table></div>
 <p class="sub small">Проценты показывают ставку, даже если в месяце нет продаж. «Утрата» означает, что дальнейший налоговый режим надо проверить. «?» — недостаточно данных или расчёт не поддерживается.</p>
 <div id="warnings" aria-live="polite"></div>
 <h3>Как читать расчёт</h3><p class="sub">* Сценарная оценка, не декларация: считаем обычные операции, цены без НДС неизменны, расходы и взносы распределены равномерно. Подтверждённый входящий НДС учитывается только при общей ставке. В суммы по группе входят все введённые компании, без исключения внутригрупповых операций; это не консолидированная отчётность.</p>
 <p class="sub">При УСН порог освобождения — 20 млн ₽ в 2026 и 2027 годах. Превышение в предыдущем году означает НДС с января, в выбранном году — со следующего месяца. При утрате УСН или АУСН модель предупреждает о дате, но не считает налог после смены режима. Не моделируются отраслевые освобождения, ставки 0%/10%, отдельно подтверждаемое освобождение ОСНО, импорт, налоговые агенты и искусственное дробление.</p>
-<p class="sub sources">Источники: <a href="https://www.nalog.gov.ru/rn11/news/activities_fts/16668026/">ФНС: порог НДС на УСН</a> · <a href="https://www.nalog.gov.ru/rn78/ifns/imns78_02/info/16681944/">ставки и лимиты</a> · <a href="https://ausn.nalog.gov.ru/">условия АУСН</a> · <a href="https://www.nalog.gov.ru/rn49/news/activities_fts/16629277/">взносы ИП</a>.</p></section></div>
+<p class="sub sources">Источники: <a href="https://www.nalog.gov.ru/rn11/news/activities_fts/16668026/">ФНС: порог НДС на УСН</a> · <a href="https://www.nalog.gov.ru/rn78/ifns/imns78_02/info/16681944/">ставки и лимиты</a> · <a href="https://ausn.nalog.gov.ru/">условия АУСН</a> · <a href="https://www.nalog.gov.ru/rn49/news/activities_fts/16629277/">взносы ИП</a>.</p><div class="signatures"><span>Финансовый директор __________________</span><span>Генеральный директор __________________</span></div></section></div>
 </main><footer class="wrap">Наталья Журавлёва · Минус лишнее</footer>
 <template id="entry"><details class="company"><summary><span data-label></span></summary><div class="fields">
 <label>Название<input data-key="name" maxlength="80" autocomplete="off"></label>
@@ -34,4 +43,4 @@
 <label class="check"><input data-key="autoOK" type="checkbox"> Право на АУСН подтверждено</label></div>
 <details class="monthly"><summary>Помесячный доход без НДС</summary><p class="sub small">12 сумм, по одной в строке с января по декабрь. Если заполнено, заменяет годовой доход.</p><textarea data-key="monthly" rows="5" inputmode="decimal" aria-label="Доход без НДС по месяцам"></textarea></details>
 <button type="button" data-remove class="button quiet">Убрать из сравнения</button></details></template>
-<script src="model.js?v=tax-years-2027-1"></script><script src="group-model.js?v=1"></script><script src="group-ui.js?v=1"></script></body></html>
+<script src="model.js?v=tax-years-2027-1"></script><script src="group-model.js?v=2"></script><script src="group-ui.js?v=2"></script></body></html>
