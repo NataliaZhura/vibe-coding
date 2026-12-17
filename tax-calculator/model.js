@@ -3,9 +3,17 @@ const STANDARD = {
   usnIncome: 6, usnProfit: 15, usnMinimum: 1, ausnIncome: 8, ausnProfit: 20, ausnMinimum: 3,
   corporate: 25, vatNormal: 22, vatLow: 5, vatHigh: 7, exemption: 20000000, priorLowLimit: 250000000, lowLimit: 272500000,
   osnoQuarterExemption: 2000000, usnLimit: 490500000, ausnLimit: 60000000, usnWorkers: 130, ausnWorkers: 5,
-  ipFixed: 57390, ipThreshold: 300000, ipAdditional: 1, ipCap: 321818, usnReduction: 50,
+  ausnAccident: 2959, ipFixed: 57390, ipThreshold: 300000, ipAdditional: 1, ipCap: 321818, usnReduction: 50,
   ndfl: [[2400000,13],[5000000,15],[20000000,18],[50000000,20],[null,22]]
 };
+// 2027: Order No. 732 (USN deflator 1.153); Art. 430; Resolution No. 1663.
+const TAX_YEARS = Object.freeze({
+  2026: STANDARD,
+  2027: Object.freeze({
+    ...STANDARD, priorLowLimit: 272500000, lowLimit: 288250000,
+    usnLimit: 518850000, ipFixed: 61154, ipCap: 342923, ausnAccident: 3160
+  })
+});
 const sum = a => a.reduce((t,n)=>t+n,0);
 const percent = (base,r) => base*r/100;
 function ndfl(base,steps) {
@@ -18,7 +26,8 @@ function ndfl(base,steps) {
   }
   return tax;
 }
-function compute(i,c=STANDARD){
+function compute(i,c=TAX_YEARS[i.year??2026]){
+  if(!c)throw new RangeError("Неподдерживаемый год расчёта.");
   const modes=[
     ["ud0","УСН · Доходы","Без НДС","ud","none"],
     ["up0","УСН · Доходы минус расходы","Без НДС","up","none"],
@@ -70,7 +79,7 @@ function compute(i,c=STANDARD){
         monthly.some((_,k)=>k>=2&&sum(monthly.slice(k-2,k+1))>c.osnoQuarterExemption+splitEPS)) reason("Превышено 2 млн ₽ выручки за три последовательных месяца; сценарий полного освобождения не показан.");
     if(result.reasons.length)return result;
     const net=sum(netMonth), op=sum(profitMonth);
-    const staff = auto ? (i.workers>0 ? i.accident : 0) : i.staff;
+    const staff = auto ? (i.workers>0 ? (i.accident??c.ausnAccident) : 0) : i.staff;
     const baseOne = taxType==="ud"?net:net-(i.variable+i.fixed-vCredit-fCredit)-staff;
     const own = i.form==="ИП"&&!auto?c.ipFixed+Math.min(c.ipCap,percent(Math.max(0,baseOne-c.ipThreshold),c.ipAdditional)):0;
     const earnings=op-staff-own;
@@ -119,4 +128,4 @@ function compute(i,c=STANDARD){
     return result;
   });
 }
-if(typeof module!=="undefined")module.exports={compute,ndfl,STANDARD};
+if(typeof module!=="undefined")module.exports={compute,ndfl,STANDARD,TAX_YEARS};

@@ -5,9 +5,26 @@ const percentText=n=>n===null?"—":new Intl.NumberFormat("ru-RU",{maximumFracti
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const inputKeys=["workers","prior","revenue","variable","variableVat","fixed","fixedVat","staff","inputRate","accident"];
 const flags=["usnOK","vatChoiceOK","autoOK","osnoFree"];
-let config=JSON.parse(JSON.stringify(STANDARD));let available=[];
+let activeYear=2027, config;let available=[];
+const chosenConfig = {};
+const accidentInputs = {};
 const params=$("settings"), outputError=$("error");
-params.value=JSON.stringify(config,null,2);
+function selectYear(year){
+ activeYear=year;
+ const official=TAX_YEARS[year];
+ config=chosenConfig[year]??official;
+ params.value=JSON.stringify(config,null,2);
+ $("year").value=String(year);
+ $("year-eyebrow").textContent="ФИНАНСЫ БИЗНЕСА · "+year;
+ $("year-chip").textContent=String(year);
+ $("prior-year").textContent=String(year-1);
+ $("restore").textContent="Вернуть параметры "+year;
+ $("accident").value=accidentInputs[year]??config.ausnAccident;
+ $("setting-error").textContent="";
+ const million=n=>(n/1000000).toLocaleString("ru-RU",{maximumFractionDigits:3})+" млн ₽";
+ $("year-rules").textContent="НДС на УСН: освобождение до "+million(official.exemption)+" включительно. Ставка 7% с января, если доход за "+(year-1)+" год выше "+million(official.priorLowLimit)+". При действующей ставке 5% переход на 7% происходит с месяца после превышения "+million(official.lowLimit)+". Лимит доходов для УСН в "+year+" году: "+million(official.usnLimit)+".";
+ $("rules-2027").hidden=year!==2027;
+}
 function parseParams(){
  const x=JSON.parse(params.value);
  for(const k of Object.keys(STANDARD).filter(x=>x!=="ndfl")){
@@ -21,7 +38,7 @@ function parseParams(){
  return x;
 }
 function read(){
- const form=$("form"), fd=new FormData(form), i={form:fd.get("form")};
+ const form=$("form"), fd=new FormData(form), i={form:fd.get("form"),year:activeYear};
  for(const k of inputKeys)i[k]=Number(fd.get(k));
  for(const k of flags)i[k]=fd.has(k);
  if(i.workers===0&&i.staff>0)throw Error("Взносы за сотрудников введены, но сотрудников указано 0. Исправь одно из полей.");
@@ -43,6 +60,10 @@ function renderPNL(){
   line.append(make("td",label),make("td",currency(amount),"amount"),make("td",percentText(row.net?100*amount/row.net:null),"amount"));
   root.append(line);
  }
+}
+function clearResults(){
+ available=[];
+ for(const id of ["highlight","rows","chart","excluded","selected","pnl"])$(id).replaceChildren();
 }
 function run(){
  try{const all=compute(read(),config);
@@ -75,10 +96,21 @@ function run(){
     details.append(ul);scope.append(details);
   }
   renderPNL();
- }catch(e){ outputError.textContent=e.message; }
+ }catch(e){ clearResults();outputError.textContent=e.message; }
 }
 $("form").addEventListener("submit",e=>{e.preventDefault();run()});
 $("selected").addEventListener("change",renderPNL);
-$("apply").addEventListener("click",()=>{try{config=parseParams();$("setting-error").textContent="";if($("form").reportValidity())run();}catch(e){$("setting-error").textContent=e.message;}});
-$("restore").addEventListener("click",()=>{config=JSON.parse(JSON.stringify(STANDARD));params.value=JSON.stringify(config,null,2);$("setting-error").textContent="";if($("form").reportValidity())run();});
+$("apply").addEventListener("click",()=>{try{config=parseParams();chosenConfig[activeYear]=config;if(accidentInputs[activeYear]===undefined)$("accident").value=config.ausnAccident;$("setting-error").textContent="";if($("form").reportValidity())run();}catch(e){$("setting-error").textContent=e.message;}});
+$("restore").addEventListener("click",()=>{delete chosenConfig[activeYear];delete accidentInputs[activeYear];selectYear(activeYear);if($("form").reportValidity())run();});
+$("accident").addEventListener("input",()=>{accidentInputs[activeYear]=$("accident").value;});
+$("year").addEventListener("change",()=>{
+ selectYear(Number($("year").value));
+ if($("form").reportValidity())run();
+ else {
+  clearResults();
+  outputError.textContent="Проверь поля и нажми «Сравнить режимы».";
+ }
+});
+const initialYear=new URLSearchParams(location.search).get("year");
+selectYear(initialYear==="2026"?2026:2027);
 run();
