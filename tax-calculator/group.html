@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Налоговый калькулятор · Группа компаний</title><link rel="stylesheet" href="group.css?v=1"></head>
+<body><header><div class="wrap bar"><a href="./" class="brand">Наталья Журавлёва <span>/</span> Минус лишнее</a><nav aria-label="Разделы калькулятора"><a href="./">Одна компания</a><a href="./group.html" aria-current="page">Группа компаний</a></nav></div></header>
+<main class="wrap"><div class="intro"><div><p class="kicker">ФИНАНСОВЫЙ АНАЛИЗ · НАЛОГИ</p><h1>Налоговый калькулятор</h1><p>Сравни компании на разных режимах и посмотри, в каком месяце возникнет НДС у каждой.</p></div><div class="year"><label for="group-year">Год расчёта</label><select id="group-year"><option value="2027" selected>2027</option><option value="2026">2026</option></select></div></div>
+<div class="layout"><section class="panel inputs"><div class="section-head"><h2>Компании и исходные данные</h2><span id="n-companies"></span></div>
+<p class="sub">Пример уже заполнен. Можно исправить цифры или добавить свои компании. Данные остаются в памяти страницы только до закрытия или обновления.</p>
+<div id="companies"></div><button id="add" type="button" class="button">＋ Добавить компанию</button></section>
+<section class="panel results" id="report"><div class="section-head"><div><p class="kicker">СРАВНЕНИЕ ГРУППЫ</p><h2>Налоги и чистая прибыль · <span id="report-year">2027</span></h2></div><button id="print" type="button" class="button">Печать справки / PDF</button></div>
+<p class="sub">Сравниваются выбранные режимы. Лимиты применяются к каждому независимому налогоплательщику, не к сумме группы.</p>
+<div id="totals" class="metrics"></div>
+<h3>Сравнение компаний</h3><div class="overflow"><table class="comparison"><thead><tr><th scope="col">Компания и режим</th><th scope="col">Доход без НДС</th><th scope="col">Налог*</th><th scope="col">НДС, сальдо*</th><th scope="col">Чистая прибыль*</th><th scope="col">Когда возникает НДС</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<h3>Календарь НДС по компаниям</h3><div class="overflow"><table class="calendar"><thead><tr id="calendar-head"><th scope="col">Компания</th></tr></thead><tbody id="calendar"></tbody></table></div>
+<p class="sub small">Проценты показывают ставку, даже если в месяце нет продаж. «Утрата» означает, что дальнейший налоговый режим надо проверить. «?» — недостаточно данных или расчёт не поддерживается.</p>
+<div id="warnings" aria-live="polite"></div>
+<h3>Как читать расчёт</h3><p class="sub">* Сценарная оценка, не декларация: считаем обычные операции, цены без НДС неизменны, расходы и взносы распределены равномерно. Подтверждённый входящий НДС учитывается только при общей ставке. В суммы по группе входят все введённые компании, без исключения внутригрупповых операций; это не консолидированная отчётность.</p>
+<p class="sub">При УСН порог освобождения — 20 млн ₽ в 2026 и 2027 годах. Превышение в предыдущем году означает НДС с января, в выбранном году — со следующего месяца. При утрате УСН или АУСН модель предупреждает о дате, но не считает налог после смены режима. Не моделируются отраслевые освобождения, ставки 0%/10%, отдельно подтверждаемое освобождение ОСНО, импорт, налоговые агенты и искусственное дробление.</p>
+<p class="sub sources">Источники: <a href="https://www.nalog.gov.ru/rn11/news/activities_fts/16668026/">ФНС: порог НДС на УСН</a> · <a href="https://www.nalog.gov.ru/rn78/ifns/imns78_02/info/16681944/">ставки и лимиты</a> · <a href="https://ausn.nalog.gov.ru/">условия АУСН</a> · <a href="https://www.nalog.gov.ru/rn49/news/activities_fts/16629277/">взносы ИП</a>.</p></section></div>
+</main><footer class="wrap">Наталья Журавлёва · Минус лишнее</footer>
+<template id="entry"><details class="company"><summary><span data-label></span></summary><div class="fields">
+<label>Название<input data-key="name" maxlength="80" autocomplete="off"></label>
+<label>Форма<select data-key="form"><option>ООО</option><option>ИП</option></select></label>
+<label>Режим отдельно для компании<select data-key="regime"></select></label>
+<label>НДС на УСН после превышения<select data-key="vatPolicy"><option value="">Не выбран</option><option value="special">Спецставка 5% / 7%</option><option value="normal">Общая ставка 22%</option></select></label>
+<label>Доход за <span data-prev-year></span>, без НДС<input data-key="prior" inputmode="decimal" min="0" type="number" step="0.01"></label>
+<label>Доход за <span data-this-year></span>, без НДС<input data-key="annual" inputmode="decimal" min="0" type="number" step="0.01"></label>
+<label>Сотрудники<input data-key="workers" min="0" type="number" step="1"></label>
+<label>Взносы за сотрудников, ₽<input data-key="staff" min="0" type="number" step="0.01"></label>
+<label>Переменные расходы с НДС, ₽<input data-key="variable" min="0" type="number" step="0.01"></label>
+<label>Из них с НДС, %<input data-key="variableVat" min="0" max="100" type="number" step="0.01"></label>
+<label>Постоянные расходы с НДС, ₽<input data-key="fixed" min="0" type="number" step="0.01"></label>
+<label>Из них с НДС, %<input data-key="fixedVat" min="0" max="100" type="number" step="0.01"></label>
+<label>Входящая ставка НДС, %<input data-key="inputRate" min="0" max="100" type="number" step="0.01"></label>
+<label class="check"><input data-key="autoOK" type="checkbox"> Право на АУСН подтверждено</label></div>
+<details class="monthly"><summary>Помесячный доход без НДС</summary><p class="sub small">12 сумм, по одной в строке с января по декабрь. Если заполнено, заменяет годовой доход.</p><textarea data-key="monthly" rows="5" inputmode="decimal" aria-label="Доход без НДС по месяцам"></textarea></details>
+<button type="button" data-remove class="button quiet">Убрать из сравнения</button></details></template>
+<script src="model.js?v=tax-years-2027-1"></script><script src="group-model.js?v=1"></script><script src="group-ui.js?v=1"></script></body></html>

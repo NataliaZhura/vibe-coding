@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+const api=require('./group-model.js');
+const b={name:'Company',form:'ООО',annual:19000000,prior:19000000,regime:'ud',workers:2,staff:600000,variable:5000000,fixed:2000000,variableVat:50,fixedVat:50,inputRate:22,vatPolicy:'special',autoOK:true};
+const same=(over,year=2027)=>api.company({...b,...over},year);
+const near=(a,b)=>assert.ok(Math.abs(a-b)<0.02,a+' vs '+b);
+const pair=api.group([{...b,prior:21000000},{...b,name:'B',prior:19000000}],2027);
+assert.equal(pair.companies[0].firstVat,0);
+assert.equal(pair.companies[1].firstVat,null);
+assert.equal(pair.companies[1].estimate.vat,0);
+near(pair.companies[0].estimate.vat,950000);
+assert.equal(pair.complete,true);
+assert.equal(same({prior:20000000}).firstVat,null);
+assert.equal(same({prior:20000000.01}).firstVat,0);
+const july=[...Array(5).fill(0),19000000,2000000,1000000,...Array(4).fill(0)];
+for(const y of [2026,2027]){
+const r=same({monthly:july},y);
+assert.equal(r.firstVat,7);assert.equal(r.rates[6],0);assert.equal(r.rates[7],5);near(r.estimate.vat,50000);
+}
+const yearEnd=same({monthly:[...Array(11).fill(0),21000000]});
+assert.equal(yearEnd.firstVat,null);assert.match(yearEnd.calendar,/2028/);assert.equal(yearEnd.estimate.vat,0);
+assert.equal(same({prior:270000000,annual:36000000},2026).rates[0],7);
+assert.equal(same({prior:270000000,annual:36000000},2027).rates[0],5);
+const change=same({prior:21000000,monthly:[288250000.01,1000000,...Array(10).fill(0)]});
+assert.deepEqual(change.rates.slice(0,2),[5,7]);
+const o=same({regime:'o',prior:null});assert.equal(o.rates[0],22);assert.ok(o.estimate);
+const a=same({regime:'ad',monthly:[...Array(5).fill(0),61000000,...Array(6).fill(0)]});assert.equal(a.loss,5);assert.equal(a.estimate,null);
+const bad=same({regime:'up',monthly:[...Array(10).fill(0),518850000.01,0]});assert.equal(bad.loss,10);assert.equal(bad.estimate,null);
+assert.equal(api.group([b,{...b,prior:null}],2027).totals,null);
+assert.equal(same({prior:null}).estimate,null);
+assert.equal(same({prior:21000000,vatPolicy:''}).estimate,null);
+assert.equal(api.plan(10.01).reduce((a,b)=>Math.round((a+b)*100)/100,0),10.01);
+console.log('Group tests: 2026/27, separate entities, dates, mixed regimes, missing inputs and regime loss passed.');
