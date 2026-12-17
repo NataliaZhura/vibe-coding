@@ -13,7 +13,7 @@ function parseParams(){
  for(const k of Object.keys(STANDARD).filter(x=>x!=="ndfl")){
    if(!Number.isFinite(x[k])||x[k]<0)throw Error("Некорректный параметр: "+k);
  }
- if(!(x.exemption<x.lowLimit&&x.lowLimit<x.usnLimit))throw Error("Проверь порядок лимитов УСН и НДС.");
+ if(!(x.exemption<x.priorLowLimit&&x.priorLowLimit<=x.lowLimit&&x.lowLimit<x.usnLimit))throw Error("Проверь порядок лимитов УСН и НДС.");
  for(const k of ["usnIncome","usnProfit","usnMinimum","ausnIncome","ausnProfit","ausnMinimum","corporate","vatNormal","vatLow","vatHigh","ipAdditional","usnReduction"]){
    if(x[k]>100)throw Error("Ставка не может превышать 100%: "+k);
  }

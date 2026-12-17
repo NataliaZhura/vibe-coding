@@ -1,7 +1,7 @@
 "use strict";
 const STANDARD = {
   usnIncome: 6, usnProfit: 15, usnMinimum: 1, ausnIncome: 8, ausnProfit: 20, ausnMinimum: 3,
-  corporate: 25, vatNormal: 22, vatLow: 5, vatHigh: 7, exemption: 20000000, lowLimit: 272500000,
+  corporate: 25, vatNormal: 22, vatLow: 5, vatHigh: 7, exemption: 20000000, priorLowLimit: 250000000, lowLimit: 272500000,
   osnoQuarterExemption: 2000000, usnLimit: 490500000, ausnLimit: 60000000, usnWorkers: 130, ausnWorkers: 5,
   ipFixed: 57390, ipThreshold: 300000, ipAdditional: 1, ipCap: 321818, usnReduction: 50,
   ndfl: [[2400000,13],[5000000,15],[20000000,18],[50000000,20],[null,22]]
@@ -49,7 +49,7 @@ function compute(i,c=STANDARD){
       const vatActive=!usn || reference>c.exemption+splitEPS;
       if(usn && vatActive)obligation=true; let rate=0;
       if(vatActive && policy==="normal") rate=c.vatNormal;
-      if(vatActive && policy==="special") rate=reference>c.lowLimit+splitEPS?c.vatHigh:c.vatLow;
+      if(vatActive && policy==="special") rate=(i.prior>c.priorLowLimit+splitEPS || accumulated>c.lowLimit+splitEPS)?c.vatHigh:c.vatLow;
       const net=gross/(1+rate/100);
       if(usn && accumulated+net>c.usnLimit+splitEPS)lost=true;
       accumulated+=net;
