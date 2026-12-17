@@ -87,7 +87,18 @@ function compute(i,c=STANDARD){
       tax=percent(net,c.ausnIncome);
     } else {
       minTax=percent(net,c.ausnMinimum);
-      tax=sum(profitMonth.map((p,k)=>Math.max(percent(Math.max(0,p-staff/12),c.ausnProfit),percent(netMonth[k],c.ausnMinimum))));
+      let taxCarry=0;
+      for(let k=0; k<profitMonth.length; k++){
+        const pnl=profitMonth[k]-staff/12;
+        const adjusted=pnl-taxCarry;
+        const regular=percent(Math.max(0,adjusted),c.ausnProfit);
+        const minimum=percent(netMonth[k],c.ausnMinimum);
+        const due=Math.max(regular,minimum);
+        tax+=due;
+        // No opening losses. The minimum-tax difference is recognized in the next period, assuming timely payment.
+        taxCarry=Math.max(0,-adjusted)+(due-regular);
+      }
+      result.ausnCarry=taxCarry;
     }
     const rates=[...new Set(result.rates.filter((n,k)=>monthly[k]>0 || policy==="none"))];
     if(policy!=="none"&&rates.length)result.sub=rates.map(n=>n===0?"без НДС":n+"%").join(" → ");
@@ -102,7 +113,7 @@ function compute(i,c=STANDARD){
         ["Постоянные расходы: без НДС",fNo],["Операционная прибыль до взносов",op],
         ["Взносы за сотрудников",staff],["Взносы ИП за себя",own],
         ["Прибыль до налога",earnings],[osno?(i.form==="ИП"?"НДФЛ ИП":"Налог на прибыль ООО"):"Налог по режиму",tax],
-        ["Чистая прибыль по модели",earnings-tax],["Принятый к вычету входящий НДС",vatIn],
+        ["Чистая прибыль по модели",earnings-tax], ...(taxType==="ap" ? [["АУСН: остаток убытка и разницы минимального налога",result.ausnCarry]] : []),["Принятый к вычету входящий НДС",vatIn],
         ["Сальдо НДС (отрицательное не означает автоматический возврат)",vatOut-vatIn]
       ]});
     return result;
