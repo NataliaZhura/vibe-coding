@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Налоговый калькулятор для ИП и ООО · 2026</title><meta name="description" content="Сценарное сравнение УСН, АУСН и ОСНО по чистой прибыли в 2026 году."><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap"><p class="brand">НАТАЛЬЯ ЖУРАВЛЁВА <span>/</span> МИНУС ЛИШНЕЕ</p><div class="hero"><div><p class="eyebrow">ФИНАНСЫ БИЗНЕСА · 2026</p><h1>Сколько останется<br>после налогов?</h1><p class="intro">Одна выручка и одни расходы. Сравни, как меняется чистая прибыль ИП или ООО на УСН, АУСН и ОСНО.</p></div><aside><strong>Сценарный расчёт</strong><p>Для планирования, не для декларации. На выбор влияют условия применения режима, регион и документы по расходам.</p></aside></div></div></header>
+<main class="wrap workstation">
+<form id="form" autocomplete="off"><h2>Данные бизнеса</h2><p class="muted">Годовые суммы в рублях. Расходы укажи с НДС, без страховых взносов.</p>
+<div class="fields">
+<label>Форма бизнеса<select name="form"><option>ИП</option><option>ООО</option></select></label>
+<label>Число сотрудников<input required type="number" min="0" step="1" name="workers" value="3"></label>
+<label>Поступления от покупателей<input required type="number" min="0" max="10000000000" step="0.01" name="revenue" value="36000000"></label>
+<label>Налоговый доход за 2025 год<input required type="number" min="0" max="10000000000" step="0.01" name="prior" value="32000000"></label>
+<label>Переменные расходы<input required type="number" min="0" max="10000000000" step="0.01" name="variable" value="18500000"></label>
+<label>Из них с НДС, %<input required type="number" min="0" max="100" step="0.01" name="variableVat" value="65"></label>
+<label>Постоянные расходы<input required type="number" min="0" max="10000000000" step="0.01" name="fixed" value="6200000"></label>
+<label>Из них с НДС, %<input required type="number" min="0" max="100" step="0.01" name="fixedVat" value="40"></label>
+<label>Страховые взносы за сотрудников<input required type="number" min="0" max="1000000000" step="0.01" name="staff" value="770000"></label>
+<label>Ставка входящего НДС, %<input required type="number" min="0" max="100" step="0.01" name="inputRate" value="22"></label>
+</div>
+<details open><summary>Условия применения</summary><div class="checks">
+<label><input type="checkbox" name="usnOK" checked>Право на УСН проверено</label>
+<label><input type="checkbox" name="vatChoiceOK" checked>Сравнивать ставки НДС на УСН (выбор допустим)</label>
+<label><input type="checkbox" name="autoOK">Право на АУСН проверено, включая регион</label>
+<label><input type="checkbox" name="osnoFree">Освобождение по ст. 145 НК РФ подтверждено</label></div>
+<label>АУСН: взнос на травматизм за год, ₽<input required type="number" min="0" max="1000000" step="0.01" name="accident" value="2959"></label>
+</details>
+<details><summary>Сезонность: продажи по месяцам</summary><label>12 сумм от января до декабря, по одной в строке<textarea name="monthly" rows="5" inputmode="decimal"></textarea></label><p class="muted">Если заполнить, эти суммы заменят годовую строку поступлений. Расходы и взносы по модели распределяются равномерно.</p></details>
+<button class="primary" type="submit">Сравнить режимы</button><p id="error" role="alert"></p>
+<p class="muted small">В полях стартовый пример. Введённые цифры не отправляются и не сохраняются.</p>
+</form>
+<section class="results" aria-labelledby="results-title"><div class="results-head"><div><p class="eyebrow">ПРИБЫЛЬ ПО СЦЕНАРИЯМ</p><h2 id="results-title">Что показывает расчёт</h2></div><span class="chip">2026</span></div>
+<div id="highlight" class="highlight" aria-live="polite"></div>
+<div id="chart" class="chart" aria-label="Диаграмма чистой прибыли"></div>
+<h3>Сравнительная таблица</h3><div class="scroll"><table><thead><tr><th>Режим / НДС</th><th>Налог</th><th>НДС, сальдо</th><th>Чистая прибыль</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="excluded"></div>
+<h3>Подробный P&amp;L</h3><label>Сценарий<select id="selected" aria-label="Детальный отчёт по сценарию"></select></label>
+<div class="scroll"><table><thead><tr><th>Строка</th><th>Сумма, ₽</th><th>% выручки</th></tr></thead><tbody id="pnl"></tbody></table></div>
+<details class="method"><summary>Допущения и источники</summary><ul>
+<li>Период модели: 2026 год. При пустых помесячных данных продажи, расходы и взносы распределены равномерно. Для УСН новый порог меняет ставку с соответствующего месяца; утрата права на режим в течение года не рассчитывается.</li>
+<li>Закупки с НДС имеют единую вводимую ставку. Вычет предполагает подтверждающие документы и только в периоде с общей ставкой. НДС в результате не вычитается из прибыли повторно. Освобождение от НДС и ставка 0% — не одно и то же.</li>
+<li>Расходы предполагаются подтверждёнными и принимаемыми к расчёту. Для ИП годовые взносы учитываются как затрата; для целей модели они полностью относятся к расчётному году. Для 1% на прибыльных режимах приняты доходы за минусом моделируемых операционных расходов и взносов за работников, без вычета взносов ИП за себя. Не учитываются особые вычеты, перенос убытков, сроки уплаты и другие доходы для НДФЛ.</li>
+<li>Минимальный налог АУСН рассчитывается помесячно по допущениям о распределении расходов. Для УСН/ОСНО/АУСН могут быть дополнительные критерии, в том числе ограничения по активам, деятельности и сделкам; флажки подтверждаешь ты. Общая ставка НДС не отражает операции по ставке 10%/0%, импорт и функции налогового агента. ПСН и НПД не входят в этот калькулятор.</li></ul>
+<p>Источники: <a href="https://www.nalog.gov.ru/rn77/promo/new2026/">ФНС: правила на 2026 год</a>, <a href="https://www.nalog.gov.ru/rn77/taxation/taxes/nds/16594328/">методические рекомендации по НДС при УСН</a>, <a href="https://ausn.nalog.gov.ru/">условия АУСН</a>, <a href="https://www.nalog.gov.ru/rn14/news/tax_doc_news/16682870/">взносы ИП</a>.</p>
+</details><details class="method"><summary>Параметры модели · открыть при необходимости</summary><p class="muted">Для проверки чувствительности. Изменение цифр здесь не обновляет закон и не меняет год калькулятора.</p><textarea id="settings" rows="12" aria-label="Параметры расчёта в JSON" spellcheck="false"></textarea><div class="actionrow"><button type="button" id="apply">Применить параметры</button><button type="button" id="restore">Вернуть 2026</button></div><p id="setting-error" role="alert"></p></details>
+</section></main><footer class="wrap">Наталья Журавлёва · Финансы без лишнего</footer><script src="model.js"></script><script src="ui.js"></script>
+</body></html>
